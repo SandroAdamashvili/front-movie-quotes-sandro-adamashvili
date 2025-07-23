@@ -1,4 +1,6 @@
 import { FC } from 'react';
+import TickIcon from '@/public/assets/tick-icon.svg';
+import Image from 'next/image';
 
 const Checkbox: FC<{ label: string }> = ({ label, ...props }) => {
   return (
@@ -11,16 +13,8 @@ const Checkbox: FC<{ label: string }> = ({ label, ...props }) => {
             id='check-custom-style'
             {...props}
           />
-          <span className='absolute text-black opacity-0 peer-checked:opacity-100 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2'>
-            <svg
-              xmlns='http://www.w3.org/2000/svg'
-              className='h-3.5 w-3.5'
-              viewBox='0 0 20 20'
-              fill='currentColor'
-              stroke='currentColor'
-            >
-              <path d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z'></path>
-            </svg>
+          <span className='absolute text-black opacity-0 peer-checked:opacity-100 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5'>
+            <Image src={TickIcon} alt='tick icon' />
           </span>
         </label>
       </div>

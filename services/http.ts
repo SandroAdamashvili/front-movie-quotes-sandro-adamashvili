@@ -36,17 +36,13 @@ export const verifyEmail = async (
   expires: string,
   signature: string,
 ) => {
-  try {
-    const url = `/api/email/verify/${id}/${hash}`;
-    return await api.get(url, {
-      params: {
-        expires,
-        signature,
-      },
-    });
-  } catch (error) {
-    throw error;
-  }
+  const url = `/api/email/verify/${id}/${hash}`;
+  return await api.get(url, {
+    params: {
+      expires,
+      signature,
+    },
+  });
 };
 
 export const resendEmail = async () => {
