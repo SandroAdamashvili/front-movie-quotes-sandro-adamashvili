@@ -1,0 +1,65 @@
+import { resetPassword } from '@/services/http';
+import { AuthModalType } from '@/types/formTypes';
+import { useMutation } from '@tanstack/react-query';
+import { useRouter } from 'next/router';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
+
+export const useResetPassword = (
+  setAuthModal: Dispatch<SetStateAction<AuthModalType>>,
+) => {
+  const router = useRouter();
+
+  const [token, setToken] = useState<string | null>(null);
+  const [email, setEmail] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!router.isReady) return;
+
+    const resetToken = router.query.resetToken;
+    const emailParam = router.query.email;
+
+    if (typeof resetToken === 'string' && typeof emailParam === 'string') {
+      setToken(resetToken);
+      setEmail(emailParam);
+
+      router.replace('/', undefined, { shallow: true });
+    }
+  }, [router.isReady, router.query]);
+
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm<{ password: string; password_confirmation: string }>({
+    mode: 'onChange',
+  });
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: resetPassword,
+    onSuccess: () => {
+      console.log('success');
+      setAuthModal('password-reset-success');
+    },
+    onError: () => {
+      console.log('reset password email failed');
+      setAuthModal('password-reset-failed');
+    },
+  });
+
+  const onSubmit = (data: {
+    password: string;
+    password_confirmation: string;
+  }) => {
+    if (!token || !email) return;
+
+    mutate({
+      token: token,
+      email: email,
+      ...data,
+    });
+  };
+
+  return { register, handleSubmit, errors, watch, onSubmit, isPending };
+};

@@ -1,0 +1,48 @@
+import { getUser, logout } from '@/services/http';
+import { UserContextType } from '@/types/contextTypes';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useRouter } from 'next/router';
+import { createContext, useContext } from 'react';
+
+const UserContext = createContext<UserContextType | null>(null);
+
+export const UserProvider = ({ children }: { children: React.ReactNode }) => {
+  const queryClient = useQueryClient();
+  const router = useRouter();
+
+  const {
+    data: user,
+    isLoading,
+    refetch,
+  } = useQuery({
+    queryKey: ['user'],
+    queryFn: getUser,
+    retry: false,
+  });
+
+  const logoutUser = () => {
+    logout();
+    queryClient.removeQueries({ queryKey: ['user'] });
+    router.push('/');
+  };
+
+  return (
+    <UserContext.Provider
+      value={{
+        user: user || null,
+        isLoading,
+        isVerified: !!user?.email_verified_at,
+        refetchUser: refetch,
+        logoutUser,
+      }}
+    >
+      {children}
+    </UserContext.Provider>
+  );
+};
+
+export const useUser = () => {
+  const context = useContext(UserContext);
+  if (!context) throw new Error('useUser must be used inside UserProvider');
+  return context;
+};
