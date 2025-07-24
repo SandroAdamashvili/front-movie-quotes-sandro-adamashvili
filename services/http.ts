@@ -2,7 +2,7 @@ import { api } from './axios';
 
 const getCSRF = () => api.get('/sanctum/csrf-cookie');
 
-export const register = async (data: {
+export const signup = async (data: {
   name: string;
   email: string;
   password: string;
@@ -23,4 +23,43 @@ export const login = async (data: {
 
 export const logout = async () => {
   await api.post('/api/logout');
+};
+
+export const getUser = async () => {
+  const response = await api.get('/api/user');
+  return response.data;
+};
+
+export const verifyEmail = async (
+  id: string,
+  hash: string,
+  expires: string,
+  signature: string,
+) => {
+  const url = `/api/email/verify/${id}/${hash}`;
+  return await api.get(url, {
+    params: {
+      expires,
+      signature,
+    },
+  });
+};
+
+export const resendEmail = async () => {
+  await api.post('/api/email/resend');
+};
+
+export const forgotPassword = async (data: { email: string }) => {
+  await getCSRF();
+  return await api.post('/api/forgot-password', data);
+};
+
+export const resetPassword = async (data: {
+  email: string;
+  token: string;
+  password: string;
+  password_confirmation: string;
+}) => {
+  await getCSRF();
+  return await api.post('/api/reset-password', data);
 };
