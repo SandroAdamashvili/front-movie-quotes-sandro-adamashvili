@@ -4,6 +4,7 @@ import Input from '../shared/Input';
 import MainButton from '../shared/MainButton';
 import { useSignup } from '@/hooks/auth/useSignup';
 import Loader from '../shared/Loader';
+import GoogleAuthButton from './GoogleAuthButton';
 
 const SignupForm: FC<{
   setAuthModal: Dispatch<SetStateAction<AuthModalType>>;
@@ -89,13 +90,10 @@ const SignupForm: FC<{
         <span className='mt-2'>
           <MainButton btnText='Get started' isSmaller={true} />
         </span>
-        <button
-          type='button'
-          className='w-full flex flex-row items-center justify-center gap-2 border border-white rounded-sm py-1.75'
-        >
-          <i className='bi bi-google'></i>
-          <p>Sign up with Google</p>
-        </button>
+        <GoogleAuthButton
+          btnText='Sign up with Google'
+          setAuthModal={props.setAuthModal}
+        />
       </form>
       <p className='text-[#6C757D] mt-8'>
         Already have an account?{' '}

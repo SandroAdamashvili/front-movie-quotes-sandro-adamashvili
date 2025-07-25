@@ -63,3 +63,10 @@ export const resetPassword = async (data: {
   await getCSRF();
   return await api.post('/api/reset-password', data);
 };
+
+export const handleGoogleAuth = async (access_token: any) => {
+  await getCSRF();
+  await api.post('/api/auth/google', {
+    access_token,
+  });
+};
