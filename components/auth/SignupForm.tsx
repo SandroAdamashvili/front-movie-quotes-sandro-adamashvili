@@ -90,10 +90,7 @@ const SignupForm: FC<{
         <span className='mt-2'>
           <MainButton btnText='Get started' isSmaller={true} />
         </span>
-        <GoogleAuthButton
-          btnText='Sign up with Google'
-          setAuthModal={props.setAuthModal}
-        />
+        <GoogleAuthButton btnText='Sign up with Google' />
       </form>
       <p className='text-[#6C757D] mt-8'>
         Already have an account?{' '}

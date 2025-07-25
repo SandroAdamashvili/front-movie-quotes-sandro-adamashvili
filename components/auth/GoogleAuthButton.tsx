@@ -1,17 +1,13 @@
 import { useGoogleAuth } from '@/hooks/auth/useGoogleAuth';
-import { Dispatch, FC, SetStateAction } from 'react';
-import Loader from '../shared/Loader';
-import { AuthModalType } from '@/types/formTypes';
+import { FC } from 'react';
 
 const GoogleAuthButton: FC<{
   btnText: string;
-  setAuthModal: Dispatch<SetStateAction<AuthModalType>>;
 }> = (props) => {
-  const { signInWithGoogle, isPending } = useGoogleAuth(props.setAuthModal);
+  const { signInWithGoogle } = useGoogleAuth();
 
   return (
     <>
-      {isPending && <Loader />}
       <button
         type='button'
         onClick={() => signInWithGoogle()}

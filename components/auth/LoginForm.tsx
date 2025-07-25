@@ -64,10 +64,7 @@ const LoginForm: FC<{
           </p>
         </div>
         <MainButton btnText='Sign in' isSmaller={true} />
-        <GoogleAuthButton
-          btnText='Sign in with Google'
-          setAuthModal={props.setAuthModal}
-        />
+        <GoogleAuthButton btnText='Sign in with Google' />
       </form>
       <p className='text-[#6C757D] mt-8'>
         Don&apos;t have an account?{' '}
