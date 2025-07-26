@@ -63,3 +63,8 @@ export const resetPassword = async (data: {
   await getCSRF();
   return await api.post('/api/reset-password', data);
 };
+
+export const googleRedirect = async () => {
+  const res = await api.get('/api/auth/google/redirect');
+  return res.data.url;
+};

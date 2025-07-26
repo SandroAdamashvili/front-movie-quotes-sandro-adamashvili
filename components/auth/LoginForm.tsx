@@ -5,6 +5,7 @@ import Input from '../shared/Input';
 import Checkbox from './Checkbox';
 import { useLogin } from '@/hooks/auth/useLogin';
 import Loader from '../shared/Loader';
+import GoogleAuthButton from './GoogleAuthButton';
 
 const LoginForm: FC<{
   setAuthModal: Dispatch<SetStateAction<AuthModalType>>;
@@ -63,13 +64,7 @@ const LoginForm: FC<{
           </p>
         </div>
         <MainButton btnText='Sign in' isSmaller={true} />
-        <button
-          type='button'
-          className='w-full flex flex-row items-center justify-center gap-2 border border-white rounded-sm py-1.75'
-        >
-          <i className='bi bi-google'></i>
-          <p>Sign in with Google</p>
-        </button>
+        <GoogleAuthButton btnText='Sign in with Google' />
       </form>
       <p className='text-[#6C757D] mt-8'>
         Don&apos;t have an account?{' '}

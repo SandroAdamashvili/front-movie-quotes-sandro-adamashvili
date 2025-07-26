@@ -19,6 +19,7 @@ export const useAuthModal = (
       verificationError,
       resetToken,
       email,
+      error,
     } = router.query;
 
     if (verificationSuccess === 'true') {
@@ -29,6 +30,8 @@ export const useAuthModal = (
       setAuthModal('verification-failed');
     } else if (resetToken && email) {
       setAuthModal('reset-password');
+    } else if (error === 'email_exists') {
+      setAuthModal('account-exists');
     }
 
     if (Object.keys(router.query).length > 0) {

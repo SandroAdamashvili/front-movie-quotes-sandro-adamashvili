@@ -192,6 +192,23 @@ to your email'
           />
         </AuthModal>
       )}
+      {authModal === 'account-exists' && (
+        <AuthModal
+          title='Something went wrong!'
+          paragraph='User with this email already exists, please log in with the email from form.'
+          isForm={false}
+          onClose={() => setAuthModal(null)}
+          image={
+            <i className='bi bi-exclamation-circle text-[3.125rem] text-[#E31221]'></i>
+          }
+        >
+          <MainButton
+            btnText='Log in'
+            isSmaller={true}
+            onClick={() => setAuthModal('login')}
+          />
+        </AuthModal>
+      )}
     </>
   );
 };
