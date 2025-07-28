@@ -1,3 +1,4 @@
+import Loader from '@/components/shared/Loader';
 import { getUser, logout } from '@/services/http';
 import { UserContextType } from '@/types/contextTypes';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -36,6 +37,7 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
         logoutUser,
       }}
     >
+      {isLoading && <Loader />}
       {children}
     </UserContext.Provider>
   );

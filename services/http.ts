@@ -68,3 +68,8 @@ export const googleRedirect = async () => {
   const res = await api.get('/api/auth/google/redirect');
   return res.data.url;
 };
+
+export const googleCallback = async (code: string) => {
+  await getCSRF();
+  return api.post('/api/auth/google/callback', { code });
+};
