@@ -27,5 +27,5 @@ jobs:
             git pull
             npm ci
             npm run build
-            pm2 restart movie_quotes_front
+            pm2 restart movie-quotes-front
           EOF
