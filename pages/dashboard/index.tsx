@@ -1,10 +1,10 @@
-import Header from '@/components/shared/Header';
+import PageLayout from '@/components/shared/PageLayout';
 
 const Dashboard = () => {
   return (
-    <>
-      <Header />
-    </>
+    <PageLayout>
+      <h1>Hello</h1>
+    </PageLayout>
   );
 };
 

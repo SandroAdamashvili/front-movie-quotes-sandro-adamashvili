@@ -1,0 +1,53 @@
+import { FC, ReactNode } from 'react';
+import Header from './Header';
+import Image from 'next/image';
+import { useUser } from '@/store/UserContext';
+import { useRouter } from 'next/router';
+import Link from 'next/link';
+
+const PageLayout: FC<{ children: ReactNode }> = (props) => {
+  const { user } = useUser();
+  const router = useRouter();
+
+  return (
+    <div className='min-h-screen bg-gradient-to-b from-[#181623] via-[#191725] to-[#0D0B14]'>
+      <Header isLanding={false} />
+      <div className='w-full h-full mt-8 px-17.5 flex flex-row justify-start'>
+        <div className='flex flex-col gap-10 w-75'>
+          <Link href='/profile'>
+            <div className='flex flex-row gap-6'>
+              <Image
+                src={user ? `${user?.avatar}` : ''}
+                alt='user image'
+                width={60}
+                height={60}
+                className={`w-15 h-15 rounded-full border-2 ${router.pathname === '/profile' ? 'border-[#E31221]' : 'border-transparent'}`}
+              />
+              <div>
+                <h5 className='text-2xl leading-[150%]'>{user?.name}</h5>
+                <p className='text-[#CED4DA] leading-[150%]'>
+                  Edit your profile
+                </p>
+              </div>
+            </div>
+          </Link>
+          <Link href='/dashboard'>
+            <div className='flex flex-row gap-10.5 items-center px-2.25'>
+              <i className='bi bi-house text-3xl'></i>
+              <p className='text-2xl'>News feed</p>
+            </div>
+          </Link>
+          <Link href='/dashboard'>
+            <div className='flex flex-row gap-10.5 items-center px-2.25'>
+              <i className='bi bi-camera-reels text-3xl'></i>
+              <p className='text-2xl'>List of movies</p>
+            </div>
+          </Link>
+        </div>
+        {props.children}
+      </div>
+    </div>
+  );
+};
+
+export default PageLayout;
