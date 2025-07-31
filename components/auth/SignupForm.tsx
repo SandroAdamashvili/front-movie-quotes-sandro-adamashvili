@@ -72,7 +72,7 @@ const SignupForm: FC<{
             },
             validate: (value) =>
               /^[a-z\d]+$/.test(value) ||
-              'Name must contain only lowercase letters or numbers',
+              'Password must contain only lowercase letters or numbers',
           })}
         />
         <Input
