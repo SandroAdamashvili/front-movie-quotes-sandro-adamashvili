@@ -1,5 +1,19 @@
-import { InputHTMLAttributes, ReactNode } from 'react';
-import { FieldError } from 'react-hook-form';
+import {
+  Dispatch,
+  InputHTMLAttributes,
+  ReactNode,
+  RefObject,
+  SetStateAction,
+} from 'react';
+import {
+  FieldError,
+  FieldErrors,
+  useForm,
+  UseFormRegister,
+  UseFormWatch,
+} from 'react-hook-form';
+import { User } from './contextTypes';
+import { ProfileInputs } from './formTypes';
 
 export type MovieSlideProps = {
   image: string;
@@ -29,3 +43,32 @@ export type InputProps = {
   placeholder: string;
   errorName?: FieldError;
 } & InputHTMLAttributes<HTMLInputElement>;
+
+export type ProfilePasswordProps = {
+  user: User | null;
+  isEditingPassword: boolean;
+  setIsEditingPassword: React.Dispatch<React.SetStateAction<boolean>>;
+  register: UseFormRegister<ProfileInputs>;
+  watch: UseFormWatch<ProfileInputs>;
+  errors: FieldErrors<ProfileInputs>;
+};
+
+export type ProfileNameProps = {
+  user: User | null;
+  setIsEditingName: Dispatch<SetStateAction<boolean>>;
+  isEditingName: boolean;
+  register: ReturnType<typeof useForm>['register'];
+  errors: {
+    name?: {
+      message?: string;
+      type: string;
+    };
+  };
+};
+
+export type AvatarUploadProps = {
+  inputRef: RefObject<HTMLInputElement | null>;
+  avatarPreview: string | null;
+  user: User | null;
+  handleAvatarChange: () => void;
+};

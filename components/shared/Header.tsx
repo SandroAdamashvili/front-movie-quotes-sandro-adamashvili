@@ -4,13 +4,16 @@ import { AuthModalType } from '@/types/formTypes';
 import { useUser } from '@/store/UserContext';
 import Loader from './Loader';
 
-const Header: FC<{ setAuthModal?: Dispatch<SetStateAction<AuthModalType>> }> = (
-  props,
-) => {
+const Header: FC<{
+  setAuthModal?: Dispatch<SetStateAction<AuthModalType>>;
+  isLanding?: boolean;
+}> = ({ setAuthModal, isLanding = true }) => {
   const { user, logoutUser, isLoading } = useUser();
 
   return (
-    <header className='fixed w-full flex flex-row items-center justify-between px-17.5 mt-6 z-20'>
+    <header
+      className={`${isLanding ? 'fixed' : 'bg-[#24222F]'} w-full flex flex-row items-center justify-between px-17.5 py-6 z-20`}
+    >
       {isLoading && <Loader />}
       <h4 className='text-[#DDCCAA] font-medium'>MOVIE QUOTES</h4>
       <div className='flex flex-row gap-4 items-center'>
@@ -24,12 +27,12 @@ const Header: FC<{ setAuthModal?: Dispatch<SetStateAction<AuthModalType>> }> = (
               <MainButton
                 isSmaller={true}
                 btnText='Sign Up'
-                onClick={() => props.setAuthModal?.('signup')}
+                onClick={() => setAuthModal?.('signup')}
               />
             </span>
             <button
               className='leading-[150%] py-1.75 px-3.75 border border-white rounded-sm'
-              onClick={() => props.setAuthModal?.('login')}
+              onClick={() => setAuthModal?.('login')}
             >
               Log in
             </button>

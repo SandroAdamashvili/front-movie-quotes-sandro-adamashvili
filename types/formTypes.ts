@@ -25,3 +25,10 @@ export type LogInInputs = {
   password: string;
   remember: boolean;
 };
+
+export type ProfileInputs = {
+  name?: string;
+  password?: string;
+  password_confirmation?: string;
+  avatar?: FileList;
+};

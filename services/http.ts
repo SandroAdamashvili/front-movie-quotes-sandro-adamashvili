@@ -73,3 +73,11 @@ export const googleCallback = async (code: string) => {
   await getCSRF();
   return api.post('/api/auth/google/callback', { code });
 };
+
+export const updateUser = async (data: FormData) => {
+  await getCSRF();
+
+  data.append('_method', 'PATCH');
+
+  await api.post('/api/profile', data);
+};

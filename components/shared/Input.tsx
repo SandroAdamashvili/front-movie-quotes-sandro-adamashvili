@@ -26,7 +26,7 @@ const Input: FC<InputProps> = ({
           id={props.name}
           placeholder={placeholder}
           {...props}
-          className='w-full py-1.75 pl-3.25 text-black placeholder:text-[#6C757D] placeholder:leading-[150%] focus:outline-none'
+          className='w-full py-1.75 pl-3.25 text-[#212529] placeholder:text-[#6C757D] placeholder:leading-[150%] focus:outline-none'
         />
         {type === 'password' && (
           <i
