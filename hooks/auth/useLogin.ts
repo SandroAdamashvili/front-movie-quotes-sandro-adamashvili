@@ -3,12 +3,15 @@ import { useUser } from '@/store/UserContext';
 import { LogInInputs } from '@/types/formTypes';
 import { useMutation } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
+import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { useForm } from 'react-hook-form';
 
 export const useLogin = () => {
   const router = useRouter();
   const { refetchUser } = useUser();
+  const t = useTranslations('landing.login');
+  const v = useTranslations('validations');
 
   const {
     register,
@@ -39,5 +42,5 @@ export const useLogin = () => {
     mutate(data);
   };
 
-  return { register, handleSubmit, errors, onSubmit, isPending };
+  return { register, handleSubmit, errors, onSubmit, isPending, t, v };
 };

@@ -1,15 +1,17 @@
 import { FC } from 'react';
 import Input from '../shared/Input';
 import { ProfilePasswordProps } from '@/types/props';
+import { useTranslations } from 'next-intl';
 
 const ProfilePassword: FC<ProfilePasswordProps> = (props) => {
+  const t = useTranslations('profile');
+  const v = useTranslations('validations');
+
   return (
     <>
-      <div
-        className={`w-full flex flex-row gap-4 items-end ${props.user?.google_id && 'pr-19.5'}`}
-      >
+      <div className='w-full flex flex-row gap-4 items-end relative'>
         <Input
-          label='Password'
+          label={t('password')}
           isRequired={false}
           placeholder='password'
           value='••••••••'
@@ -18,57 +20,56 @@ const ProfilePassword: FC<ProfilePasswordProps> = (props) => {
         />
         {!props.user?.google_id && (
           <button
-            className='px-4.25 py-2.25'
+            className='py-2.25 absolute -right-20'
             type='button'
             onClick={() => props.setIsEditingPassword((prev) => !prev)}
           >
-            Edit
+            {t('edit')}
           </button>
         )}
       </div>
       {props.isEditingPassword && !props.user?.google_id && (
-        <div className='w-full pr-19.5 flex flex-col gap-10 animate-fade-down animate-once animate-duration-500 animate-ease-in-out'>
+        <div className='w-full flex flex-col gap-10 animate-fade-down animate-once animate-duration-500 animate-ease-in-out'>
           <div className='w-full p-6 border border-[#CED4DA33] rounded-sm'>
-            <p className='mb-4'>Passwords should contain</p>
-            <li className='text-sm text-[#9C9A9A]'>8 or more characters</li>
-            <li className='text-sm text-[#9C9A9A]'>
-              lower than 15 lowercase character
-            </li>
+            <p className='mb-4'>{t('passwords_should_contain')}</p>
+            <li className='text-sm text-[#9C9A9A]'>{t('min_characters')}</li>
+            <li className='text-sm text-[#9C9A9A]'>{t('max_characters')}</li>
           </div>
           <div className='w-full'>
             <Input
-              label='New password'
+              label={t('new_password')}
               isRequired={false}
-              placeholder='Enter new password'
+              placeholder={t('new_password_placeholder')}
               type='password'
               errorName={props.errors.password}
               {...props.register('password', {
-                required: 'Password is required',
+                required: v('password.required'),
                 minLength: {
                   value: 8,
-                  message: 'Password must be at least 8 characterss',
+                  message: v('password.min_length'),
                 },
                 maxLength: {
                   value: 15,
-                  message: "Password mustn't be longer than 15 characterss",
+                  message: v('password.max_length'),
                 },
                 validate: (value) =>
                   (value && /^[a-z\d]+$/.test(value)) ||
-                  'Password must contain only lowercase letters or numbers',
+                  v('password.lowercase_or_numbers'),
               })}
             />
           </div>
           <div className='w-full'>
             <Input
-              label='Confirm password'
+              label={t('confirm_password')}
               isRequired={false}
-              placeholder='Confirm new password'
+              placeholder={t('confirm_password_placeholder')}
               type='password'
               errorName={props.errors.password_confirmation}
               {...props.register('password_confirmation', {
-                required: 'Password is required',
+                required: v('confirm_password.required'),
                 validate: (value) =>
-                  value === props.watch('password') || 'Passwords do not match',
+                  value === props.watch('password') ||
+                  v('confirm_password.password_match'),
               })}
             />
           </div>

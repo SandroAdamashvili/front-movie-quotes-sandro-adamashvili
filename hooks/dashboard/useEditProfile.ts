@@ -4,6 +4,7 @@ import { ProfileInputs } from '@/types/formTypes';
 import { useMutation } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 
 export const useEditProfile = () => {
   const { user, isLoading, refetchUser } = useUser();
@@ -15,6 +16,7 @@ export const useEditProfile = () => {
     user?.avatar || null,
   );
   const avatarInputRef = useRef<HTMLInputElement | null>(null);
+  const t = useTranslations('profile');
 
   const {
     register,
@@ -87,5 +89,6 @@ export const useEditProfile = () => {
     isEditingPassword,
     setIsEditingName,
     setIsEditingPassword,
+    t,
   };
 };

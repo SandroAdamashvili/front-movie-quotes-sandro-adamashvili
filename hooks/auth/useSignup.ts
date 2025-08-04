@@ -3,6 +3,7 @@ import { useUser } from '@/store/UserContext';
 import { AuthModalType, SignUpInputs } from '@/types/formTypes';
 import { useMutation } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
+import { useTranslations } from 'next-intl';
 import { Dispatch, SetStateAction } from 'react';
 import { useForm } from 'react-hook-form';
 
@@ -10,6 +11,8 @@ export const useSignup = (
   setAuthModal: Dispatch<SetStateAction<AuthModalType>>,
 ) => {
   const { refetchUser } = useUser();
+  const t = useTranslations('landing.signup');
+  const v = useTranslations('validations');
 
   const {
     register,
@@ -41,5 +44,5 @@ export const useSignup = (
     mutate(data);
   };
 
-  return { register, handleSubmit, watch, errors, onSubmit, isPending };
+  return { register, handleSubmit, watch, errors, onSubmit, isPending, t, v };
 };

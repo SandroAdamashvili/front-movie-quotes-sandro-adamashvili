@@ -4,10 +4,12 @@ import Image from 'next/image';
 import { useUser } from '@/store/UserContext';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 
 const PageLayout: FC<{ children: ReactNode }> = (props) => {
   const { user } = useUser();
   const router = useRouter();
+  const t = useTranslations('common');
 
   return (
     <div className='min-h-screen bg-gradient-to-b from-[#181623] via-[#191725] to-[#0D0B14]'>
@@ -26,7 +28,7 @@ const PageLayout: FC<{ children: ReactNode }> = (props) => {
               <div>
                 <h5 className='text-2xl leading-[150%]'>{user?.name}</h5>
                 <p className='text-[#CED4DA] leading-[150%]'>
-                  Edit your profile
+                  {t('edit_profile')}
                 </p>
               </div>
             </div>
@@ -34,13 +36,13 @@ const PageLayout: FC<{ children: ReactNode }> = (props) => {
           <Link href='/dashboard'>
             <div className='flex flex-row gap-10.5 items-center px-2.25'>
               <i className='bi bi-house text-3xl'></i>
-              <p className='text-2xl'>News feed</p>
+              <p className='text-2xl'>{t('news_feed')}</p>
             </div>
           </Link>
           <Link href='/dashboard'>
             <div className='flex flex-row gap-10.5 items-center px-2.25'>
               <i className='bi bi-camera-reels text-3xl'></i>
-              <p className='text-2xl'>List of movies</p>
+              <p className='text-2xl'>{t('list_of_movies')}</p>
             </div>
           </Link>
         </div>

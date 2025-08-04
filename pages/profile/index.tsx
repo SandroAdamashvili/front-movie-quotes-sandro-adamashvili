@@ -5,6 +5,8 @@ import Input from '@/components/shared/Input';
 import Loader from '@/components/shared/Loader';
 import PageLayout from '@/components/shared/PageLayout';
 import { useEditProfile } from '@/hooks/dashboard/useEditProfile';
+import { loadMessages } from '@/services/http';
+import { GetStaticPropsContext } from 'next';
 import { FC } from 'react';
 
 const Profile: FC = () => {
@@ -24,16 +26,19 @@ const Profile: FC = () => {
     isEditingPassword,
     setIsEditingName,
     setIsEditingPassword,
+    t,
   } = useEditProfile();
 
   return (
     <PageLayout>
-      <form onSubmit={handleSubmit(onSubmit)} className='ml-30'>
-        <h3 className='text-2xl font-medium ml-15 mb-13.5'>My profile</h3>
+      <form onSubmit={handleSubmit(onSubmit)} className='ml-30 mb-30'>
+        <h3 className='text-2xl font-medium ml-15 mb-13.5'>
+          {t('my_profile')}
+        </h3>
         {isLoading ? (
           <Loader />
         ) : (
-          <div className='w-250 flex flex-col items-center gap-10 my-18.25 px-48 py-30.75 bg-[#11101A] rounded-xl'>
+          <div className='w-250 flex flex-col items-center gap-10 my-18.25 px-51.25 py-30.75 bg-[#11101A] rounded-xl'>
             <AvatarUpload
               avatarPreview={avatarPreview}
               inputRef={avatarInputRef}
@@ -47,9 +52,9 @@ const Profile: FC = () => {
               setIsEditingName={setIsEditingName}
               user={user}
             />
-            <div className='w-full flex flex-row gap-4 items-end pr-19.5'>
+            <div className='w-full flex flex-row gap-4 items-end'>
               <Input
-                label='Email'
+                label={t('email')}
                 isRequired={false}
                 placeholder={`${user?.email}`}
                 value={`${user?.email}`}
@@ -76,13 +81,13 @@ const Profile: FC = () => {
               type='button'
               onClick={handleCancel}
             >
-              Cancel
+              {t('cancel')}
             </button>
             <button
               className='text-2xl px-4.25 py-2.25 bg-[#E31221] rounded-md leading-[150%]'
               type='submit'
             >
-              Save changes
+              {t('save_changes')}
             </button>
           </div>
         )}
@@ -92,3 +97,8 @@ const Profile: FC = () => {
 };
 
 export default Profile;
+
+export async function getStaticProps({ locale }: GetStaticPropsContext) {
+  const messages = await loadMessages(locale!);
+  return { props: { messages } };
+}

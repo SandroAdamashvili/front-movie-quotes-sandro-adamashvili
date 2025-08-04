@@ -10,7 +10,8 @@ import GoogleAuthButton from './GoogleAuthButton';
 const LoginForm: FC<{
   setAuthModal: Dispatch<SetStateAction<AuthModalType>>;
 }> = (props) => {
-  const { register, handleSubmit, errors, onSubmit, isPending } = useLogin();
+  const { register, handleSubmit, errors, onSubmit, isPending, t, v } =
+    useLogin();
 
   return (
     <>
@@ -20,59 +21,58 @@ const LoginForm: FC<{
         className='w-full mt-6 flex flex-col gap-4'
       >
         <Input
-          label='Email'
+          label={t('email.label')}
           isRequired={true}
           type='text'
-          placeholder='Enter your email'
+          placeholder={t('email.placeholder')}
           errorName={errors.email}
           {...register('email', {
-            required: 'Email is required',
+            required: v('email.required'),
             pattern: {
               value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-              message: 'Invalid email format',
+              message: v('email.invalid_email'),
             },
           })}
         />
         <Input
-          label='Password'
+          label={t('password.label')}
           isRequired={true}
           type='password'
-          placeholder='Password'
+          placeholder={t('password.placeholder')}
           errorName={errors.password}
           {...register('password', {
-            required: 'Password is required',
+            required: v('password.required'),
             minLength: {
               value: 8,
-              message: 'Password must be at least 8 characterss',
+              message: v('password.min_length'),
             },
             maxLength: {
               value: 15,
-              message: "Password mustn't be longer than 15 characterss",
+              message: v('password.max_length'),
             },
             validate: (value) =>
-              /^[a-z\d]+$/.test(value) ||
-              'Name must contain only lowercase letters or numbers',
+              /^[a-z\d]+$/.test(value) || v('password.lowercase_or_numbers'),
           })}
         />
         <div className='w-full flex flex-row items-center justify-between'>
-          <Checkbox label='Remember me' {...register('remember')} />
+          <Checkbox label={t('remember_me')} {...register('remember')} />
           <p
             className='text-[#0D6EFD] underline hover:cursor-pointer'
             onClick={() => props.setAuthModal('forgot-password')}
           >
-            Forgot password
+            {t('forgot_password')}
           </p>
         </div>
-        <MainButton btnText='Sign in' isSmaller={true} />
-        <GoogleAuthButton btnText='Sign in with Google' />
+        <MainButton btnText={t('button')} isSmaller={true} />
+        <GoogleAuthButton btnText={t('google_btn')} />
       </form>
       <p className='text-[#6C757D] mt-8'>
-        Don&apos;t have an account?{' '}
+        {t('footer')}{' '}
         <span
           className='text-[#0D6EFD] underline hover:cursor-pointer'
           onClick={() => props.setAuthModal('signup')}
         >
-          Sign up
+          {t('signup')}
         </span>
       </p>
     </>

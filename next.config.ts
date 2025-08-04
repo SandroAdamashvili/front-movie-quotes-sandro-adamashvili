@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   images: {
     domains: ['lh3.googleusercontent.com', 'localhost'],
   },
+  i18n: {
+    locales: ['en', 'ka'],
+    defaultLocale: 'en',
+  },
 };
 
 export default nextConfig;

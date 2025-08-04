@@ -11,10 +11,10 @@ const MovieSlide: FC<MovieSlideProps> = (props) => {
         <div className='flex flex-row gap-4 ml-42.5'>
           <span className='mt-10 w-13.25 h-0.5 border-y border-white' />
           <div className='flex flex-col items-start gap-4'>
-            <h1 className='text-[3.125rem] leading-[150%] montserrat-bold'>
+            <h1 className='text-[3.125rem] leading-[150%] montserrat-bold whitespace-break-spaces'>
               {props.quote}
             </h1>
-            <h4 className='text-3xl text-[#D9D9D9] font-bold leading-[150%]'>
+            <h4 className='text-3xl text-[#D9D9D9] font-bold leading-[150%] whitespace-break-spaces'>
               {props.movieName}
             </h4>
           </div>

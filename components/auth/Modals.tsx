@@ -9,6 +9,7 @@ import ForgotPasswordForm from '@/components/auth/ForgotPasswordForm';
 import PasswordResetForm from '@/components/auth/PasswordResetForm';
 import { useAuthModal } from '@/hooks/auth/useAuthModal';
 import { AuthModalType } from '@/types/formTypes';
+import { useTranslations } from 'next-intl';
 
 const Modals: FC<{
   authModal: AuthModalType;
@@ -18,13 +19,14 @@ const Modals: FC<{
     props.authModal,
     props.setAuthModal,
   );
+  const t = useTranslations('landing');
 
   return (
     <>
       {authModal === 'signup' && (
         <AuthModal
-          title='Create an account'
-          paragraph='start your journey!'
+          title={t('signup.title')}
+          paragraph={t('signup.paragraph')}
           isForm={true}
           onClose={() => setAuthModal(null)}
         >
@@ -33,8 +35,8 @@ const Modals: FC<{
       )}
       {authModal === 'login' && (
         <AuthModal
-          title='Log in to your account'
-          paragraph='Welcome back! Please enter your details.'
+          title={t('login.title')}
+          paragraph={t('login.paragraph')}
           isForm={true}
           onClose={() => setAuthModal(null)}
         >
@@ -43,15 +45,14 @@ const Modals: FC<{
       )}
       {authModal === 'email-sent' && (
         <AuthModal
-          title='Thank you!'
-          paragraph='Please check your email and follow the instructions to
-activate your account.'
+          title={t('email_sent.title')}
+          paragraph={t('email_sent.paragraph')}
           isForm={false}
           onClose={() => setAuthModal(null)}
           image={<i className='bi bi-send-check-fill text-[3.563rem]'></i>}
         >
           <MainButton
-            btnText='Go to my email'
+            btnText={t('email_sent.button')}
             isSmaller={true}
             onClick={() => {
               window.open(
@@ -64,14 +65,14 @@ activate your account.'
       )}
       {authModal === 'verification-success' && (
         <AuthModal
-          title='Thank you!'
-          paragraph='Your account has been activated.'
+          title={t('verification_success.title')}
+          paragraph={t('verification_success.paragraph')}
           isForm={false}
           onClose={() => setAuthModal(null)}
           image={<i className='bi bi-check2-circle text-[3.125rem]'></i>}
         >
           <MainButton
-            btnText='Log in'
+            btnText={t('verification_success.button')}
             isSmaller={true}
             onClick={() => setAuthModal('login')}
           />
@@ -79,8 +80,8 @@ activate your account.'
       )}
       {authModal === 'verification-expired' && (
         <AuthModal
-          title='Link expired!'
-          paragraph="Login link has expired, because you haven't used it"
+          title={t('verification_expired.title')}
+          paragraph={t('verification_expired.paragraph')}
           isForm={false}
           onClose={() => setAuthModal(null)}
           image={
@@ -88,7 +89,7 @@ activate your account.'
           }
         >
           <MainButton
-            btnText='Request another link'
+            btnText={t('verification_expired.button')}
             isSmaller={true}
             onClick={handleResendEmail}
           />
@@ -96,8 +97,8 @@ activate your account.'
       )}
       {authModal === 'verification-failed' && (
         <AuthModal
-          title='Something went wrong!'
-          paragraph='Your email is already verified or there is some other problem, please log in and try again.'
+          title={t('verification_failed.title')}
+          paragraph={t('verification_failed.paragraph')}
           isForm={false}
           onClose={() => setAuthModal(null)}
           image={
@@ -105,7 +106,7 @@ activate your account.'
           }
         >
           <MainButton
-            btnText='login'
+            btnText={t('verification_failed.button')}
             isSmaller={true}
             onClick={() => setAuthModal('login')}
           />
@@ -113,9 +114,8 @@ activate your account.'
       )}
       {authModal === 'forgot-password' && (
         <AuthModal
-          title='Forgot password?'
-          paragraph="Enter the email and we'll send an email with
-instructions to reset your password"
+          title={t('forgot_password.title')}
+          paragraph={t('forgot_password.paragraph')}
           isForm={true}
           onClose={() => setAuthModal(null)}
         >
@@ -124,9 +124,8 @@ instructions to reset your password"
       )}
       {authModal === 'reset-password' && (
         <AuthModal
-          title='Create new password'
-          paragraph='Your new password must be different from 
-previous used passwords'
+          title={t('reset_password.title')}
+          paragraph={t('reset_password.paragraph')}
           isForm={true}
           onClose={() => setAuthModal(null)}
         >
@@ -135,15 +134,14 @@ previous used passwords'
       )}
       {authModal === 'password-recover-email' && (
         <AuthModal
-          title='Check your email'
-          paragraph='We have sent a password recover instructions 
-to your email'
+          title={t('password_recover_email.title')}
+          paragraph={t('password_recover_email.paragraph')}
           isForm={false}
           onClose={() => setAuthModal(null)}
           image={<i className='bi bi-send-check-fill text-[3.563rem]'></i>}
         >
           <MainButton
-            btnText='Go to my email'
+            btnText={t('password_recover_email.button')}
             isSmaller={true}
             onClick={() => {
               window.open(
@@ -156,20 +154,20 @@ to your email'
             className='text-[#6C757D] hover:cursor-pointer mt-8'
             onClick={() => setAuthModal(null)}
           >
-            Skip, I&apos;ll confirm later
+            {t('password_recover_email.footer')}
           </p>
         </AuthModal>
       )}
       {authModal === 'password-reset-success' && (
         <AuthModal
-          title='Success!'
-          paragraph='Your Password changed successfully'
+          title={t('password_reset_success.title')}
+          paragraph={t('password_reset_success.paragraph')}
           isForm={false}
           onClose={() => setAuthModal(null)}
           image={<i className='bi bi-check2-circle text-[3.125rem]'></i>}
         >
           <MainButton
-            btnText='Log in'
+            btnText={t('password_reset_success.button')}
             isSmaller={true}
             onClick={() => setAuthModal('login')}
           />
@@ -177,8 +175,8 @@ to your email'
       )}
       {authModal === 'password-reset-failed' && (
         <AuthModal
-          title='Something went wrong!'
-          paragraph='This password reset link is already used or there is some other problem. Please try again.'
+          title={t('password_reset_failed.title')}
+          paragraph={t('password_reset_failed.paragraph')}
           isForm={false}
           onClose={() => setAuthModal(null)}
           image={
@@ -186,7 +184,7 @@ to your email'
           }
         >
           <MainButton
-            btnText='got to forgot password'
+            btnText={t('password_reset_failed.button')}
             isSmaller={true}
             onClick={() => setAuthModal('forgot-password')}
           />
@@ -194,8 +192,8 @@ to your email'
       )}
       {authModal === 'account-exists' && (
         <AuthModal
-          title='Something went wrong!'
-          paragraph='User with this email already exists, please log in with the email from form.'
+          title={t('account_exists.title')}
+          paragraph={t('account_exists.paragraph')}
           isForm={false}
           onClose={() => setAuthModal(null)}
           image={
@@ -203,7 +201,7 @@ to your email'
           }
         >
           <MainButton
-            btnText='Log in'
+            btnText={t('account_exists.button')}
             isSmaller={true}
             onClick={() => setAuthModal('login')}
           />

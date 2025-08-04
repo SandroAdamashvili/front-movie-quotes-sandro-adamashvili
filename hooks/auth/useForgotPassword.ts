@@ -2,6 +2,7 @@ import { forgotPassword } from '@/services/http';
 import { AuthModalType } from '@/types/formTypes';
 import { useMutation } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
+import { useTranslations } from 'next-intl';
 import { Dispatch, SetStateAction } from 'react';
 import { useForm } from 'react-hook-form';
 
@@ -16,6 +17,8 @@ export const useForgotPassword = (
   } = useForm<{ email: string }>({
     mode: 'onChange',
   });
+  const t = useTranslations('landing.forgot_password');
+  const v = useTranslations('validations');
 
   const { mutate, isPending } = useMutation({
     mutationFn: forgotPassword,
@@ -39,5 +42,5 @@ export const useForgotPassword = (
     mutate(data);
   };
 
-  return { register, handleSubmit, errors, onSubmit, isPending };
+  return { register, handleSubmit, errors, onSubmit, isPending, t, v };
 };
