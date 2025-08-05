@@ -1,6 +1,7 @@
 import { resetPassword } from '@/services/http';
 import { AuthModalType } from '@/types/formTypes';
 import { useMutation } from '@tanstack/react-query';
+import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -12,6 +13,9 @@ export const useResetPassword = (
 
   const [token, setToken] = useState<string | null>(null);
   const [email, setEmail] = useState<string | null>(null);
+
+  const t = useTranslations('landing.reset_password');
+  const v = useTranslations('validations');
 
   useEffect(() => {
     if (!router.isReady) return;
@@ -61,5 +65,5 @@ export const useResetPassword = (
     });
   };
 
-  return { register, handleSubmit, errors, watch, onSubmit, isPending };
+  return { register, handleSubmit, errors, watch, onSubmit, isPending, t, v };
 };

@@ -1,8 +1,10 @@
+import { GetStaticPropsContext } from 'next';
 import Header from '@/components/shared/Header';
 import { AuthModalType } from '@/types/formTypes';
 import { useState } from 'react';
 import Slides from '@/components/landing/Slides';
 import Modals from '@/components/auth/Modals';
+import { loadMessages } from '@/services/http';
 
 export default function Home() {
   const [authModal, setAuthModal] = useState<AuthModalType>(null);
@@ -14,4 +16,9 @@ export default function Home() {
       <Slides />
     </div>
   );
+}
+
+export async function getStaticProps({ locale }: GetStaticPropsContext) {
+  const messages = await loadMessages(locale!);
+  return { props: { messages } };
 }

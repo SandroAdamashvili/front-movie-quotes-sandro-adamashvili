@@ -1,8 +1,11 @@
 import { AvatarUploadProps } from '@/types/props';
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { FC } from 'react';
 
 const AvatarUpload: FC<AvatarUploadProps> = (props) => {
+  const t = useTranslations('profile');
+
   return (
     <div
       className='relative w-47 text-center cursor-pointer'
@@ -23,7 +26,7 @@ const AvatarUpload: FC<AvatarUploadProps> = (props) => {
         accept='image/*'
         onChange={props.handleAvatarChange}
       />
-      <p>Upload new photo</p>
+      <p className='text-nowrap'>{t('upload_photo')}</p>
     </div>
   );
 };

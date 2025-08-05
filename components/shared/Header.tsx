@@ -1,14 +1,24 @@
-import { Dispatch, FC, SetStateAction } from 'react';
+import { Dispatch, FC, SetStateAction, useState } from 'react';
 import MainButton from './MainButton';
 import { AuthModalType } from '@/types/formTypes';
 import { useUser } from '@/store/UserContext';
 import Loader from './Loader';
+import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/router';
 
 const Header: FC<{
   setAuthModal?: Dispatch<SetStateAction<AuthModalType>>;
   isLanding?: boolean;
 }> = ({ setAuthModal, isLanding = true }) => {
   const { user, logoutUser, isLoading } = useUser();
+  const [langModalOpen, setLangModalOpen] = useState(false);
+  const t = useTranslations('common');
+  const router = useRouter();
+
+  const changeLocale = (newLocale: string) => {
+    router.push(router.pathname, router.asPath, { locale: newLocale });
+    setLangModalOpen(true);
+  };
 
   return (
     <header
@@ -17,16 +27,39 @@ const Header: FC<{
       {isLoading && <Loader />}
       <h4 className='text-[#DDCCAA] font-medium'>MOVIE QUOTES</h4>
       <div className='flex flex-row gap-4 items-center'>
-        <div className='flex flex-row gap-2 items-center px-5.5 py-1.75'>
-          <p className='leading-[150%]'>Eng</p>
-          <i className='bi bi-caret-down-fill'></i>
+        <div
+          className='flex flex-row gap-2 items-center px-5.5 py-1.75 relative hover:cursor-pointer'
+          onClick={() => setLangModalOpen((prev) => !prev)}
+        >
+          <p className='leading-[150%]'>
+            {router.locale === 'ka' ? 'ქარ' : 'Eng'}
+          </p>
+          <i
+            className={`bi ${langModalOpen ? 'bi-caret-up-fill' : 'bi-caret-down-fill'}`}
+          ></i>
+          {langModalOpen && (
+            <div className='absolute bg-[#181623] top-15 flex flex-col gap-4 w-40 -right-10 p-4 rounded-lg border border-white'>
+              <p
+                className='cursor-pointer hover:font-medium w-full'
+                onClick={() => changeLocale('en')}
+              >
+                Eng
+              </p>
+              <p
+                className='cursor-pointer hover:font-medium w-full'
+                onClick={() => changeLocale('ka')}
+              >
+                ქარ
+              </p>
+            </div>
+          )}
         </div>
         {!user && (
           <>
             <span>
               <MainButton
                 isSmaller={true}
-                btnText='Sign Up'
+                btnText={t('signup')}
                 onClick={() => setAuthModal?.('signup')}
               />
             </span>
@@ -34,7 +67,7 @@ const Header: FC<{
               className='leading-[150%] py-1.75 px-3.75 border border-white rounded-sm'
               onClick={() => setAuthModal?.('login')}
             >
-              Log in
+              {t('login')}
             </button>
           </>
         )}
@@ -43,7 +76,7 @@ const Header: FC<{
             className='leading-[150%] py-1.75 px-3.75 border border-white rounded-sm'
             onClick={logoutUser}
           >
-            Log out
+            {t('logout')}
           </button>
         )}
       </div>

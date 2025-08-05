@@ -17,7 +17,7 @@ import { ProfileInputs } from './formTypes';
 
 export type MovieSlideProps = {
   image: string;
-  quote: ReactNode;
+  quote: string;
   movieName: string;
 };
 

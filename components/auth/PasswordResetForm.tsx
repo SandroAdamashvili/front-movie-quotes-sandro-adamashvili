@@ -8,7 +8,7 @@ import Loader from '../shared/Loader';
 const PasswordResetForm: FC<{
   setAuthModal: Dispatch<SetStateAction<AuthModalType>>;
 }> = (props) => {
-  const { register, watch, errors, onSubmit, handleSubmit, isPending } =
+  const { register, watch, errors, onSubmit, handleSubmit, isPending, t, v } =
     useResetPassword(props.setAuthModal);
 
   return (
@@ -19,46 +19,46 @@ const PasswordResetForm: FC<{
         className='w-full flex flex-col gap-6 mt-6.25'
       >
         <Input
-          label='Password'
+          label={t('password.label')}
           isRequired={true}
           type='password'
-          placeholder='At least 8 & max.15 lower case characters'
+          placeholder={t('password.placeholder')}
           errorName={errors.password}
           {...register('password', {
-            required: 'Password is required',
+            required: v('password.required'),
             minLength: {
               value: 8,
-              message: 'Password must be at least 8 characterss',
+              message: v('password.min_length'),
             },
             maxLength: {
               value: 15,
-              message: "Password mustn't be longer than 15 characterss",
+              message: v('password.max_length'),
             },
             validate: (value) =>
-              /^[a-z\d]+$/.test(value) ||
-              'Name must contain only lowercase letters or numbers',
+              /^[a-z\d]+$/.test(value) || v('password.lowercase_or_numbers'),
           })}
         />
         <Input
-          label='Confirm password'
+          label={t('confirm_password.label')}
           isRequired={true}
           type='password'
-          placeholder='Confirm password'
+          placeholder={t('confirm_password.placeholder')}
           errorName={errors.password_confirmation}
           {...register('password_confirmation', {
-            required: 'Password is required',
+            required: v('confirm_password.required'),
             validate: (value) =>
-              value === watch('password') || 'Passwords do not match',
+              value === watch('password') ||
+              v('confirm_password.password_match'),
           })}
         />
-        <MainButton btnText='Reset password' />
+        <MainButton btnText={t('button')} />
       </form>
       <button
         className='flex flex-row gap-2.75 items-center mt-8'
         onClick={() => props.setAuthModal('login')}
       >
         <i className='bi bi-arrow-left'></i>
-        <p className='text-[#6C757D]'>Back to log in</p>
+        <p className='text-[#6C757D]'>{t('footer')}</p>
       </button>
     </>
   );

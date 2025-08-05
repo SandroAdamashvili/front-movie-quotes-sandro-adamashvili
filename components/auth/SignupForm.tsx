@@ -9,7 +9,7 @@ import GoogleAuthButton from './GoogleAuthButton';
 const SignupForm: FC<{
   setAuthModal: Dispatch<SetStateAction<AuthModalType>>;
 }> = (props) => {
-  const { register, handleSubmit, watch, errors, onSubmit, isPending } =
+  const { register, handleSubmit, watch, errors, onSubmit, isPending, t, v } =
     useSignup(props.setAuthModal);
 
   return (
@@ -20,85 +20,84 @@ const SignupForm: FC<{
         className='w-full mt-6 flex flex-col gap-4'
       >
         <Input
-          label='Name'
+          label={t('name.label')}
           isRequired={true}
           type='text'
-          placeholder='At least 3 & max.15 lower case characters'
+          placeholder={t('name.placeholder')}
           errorName={errors.name}
           {...register('name', {
-            required: 'Name is required',
+            required: v('name.required'),
             minLength: {
               value: 3,
-              message: 'Name must be at least 3 characterss',
+              message: v('name.min_length'),
             },
             maxLength: {
               value: 15,
-              message: "Name mustn't be longer than 15 characterss",
+              message: v('name.max_length'),
             },
             validate: (value) =>
-              /^[a-z\d]+$/.test(value) ||
-              'Name must contain only lowercase letters or numbers',
+              /^[a-z\d]+$/.test(value) || v('name.lowercase_or_numbers'),
           })}
         />
         <Input
-          label='Email'
+          label={t('email.label')}
           isRequired={true}
           type='text'
-          placeholder='Enter your email'
+          placeholder={t('email.placeholder')}
           errorName={errors.email}
           {...register('email', {
-            required: 'Email is required',
+            required: v('email.required'),
             pattern: {
               value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-              message: 'Invalid email format',
+              message: v('email.invalid_email'),
             },
           })}
         />
         <Input
-          label='Password'
+          label={t('password.label')}
           isRequired={true}
           type='password'
-          placeholder='At least 8 & max.15 lower case characters'
+          placeholder={t('password.placeholder')}
           errorName={errors.password}
           {...register('password', {
-            required: 'Password is required',
+            required: v('password.required'),
             minLength: {
               value: 8,
-              message: 'Password must be at least 8 characterss',
+              message: v('password.min_length'),
             },
             maxLength: {
               value: 15,
-              message: "Password mustn't be longer than 15 characterss",
+              message: v('password.max_length'),
             },
             validate: (value) =>
-              /^[a-z\d]+$/.test(value) ||
-              'Password must contain only lowercase letters or numbers',
+              /^[a-z\d]+$/.test(value) || v('password.lowercase_or_numbers'),
           })}
         />
         <Input
-          label='Confirm password'
+          label={t('confirm_password.label')}
           isRequired={true}
           type='password'
-          placeholder='Confirm password'
+          placeholder={t('confirm_password.placeholder')}
           errorName={errors.password_confirmation}
           {...register('password_confirmation', {
-            required: 'Password is required',
+            required: v('confirm_password.required'),
             validate: (value) =>
-              value === watch('password') || 'Passwords do not match',
+              value === watch('password') ||
+              v('confirm_password.password_match'),
           })}
         />
         <span className='mt-2'>
-          <MainButton btnText='Get started' isSmaller={true} />
+          <MainButton btnText={t('button')} isSmaller={true} />
         </span>
-        <GoogleAuthButton btnText='Sign up with Google' />
+        <GoogleAuthButton btnText={t('google_btn')} />
       </form>
       <p className='text-[#6C757D] mt-8'>
-        Already have an account?{' '}
+        {t('footer')}{' '}
         <span
           className='text-[#0D6EFD] underline hover:cursor-pointer'
           onClick={() => props.setAuthModal('login')}
         >
-          Log in
+          {t('login')}
         </span>
       </p>
     </>

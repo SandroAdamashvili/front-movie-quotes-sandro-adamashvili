@@ -1,13 +1,17 @@
 import { FC } from 'react';
 import Input from '../shared/Input';
 import { ProfileNameProps } from '@/types/props';
+import { useTranslations } from 'next-intl';
 
 const ProfileName: FC<ProfileNameProps> = (props) => {
+  const t = useTranslations('profile');
+  const v = useTranslations('validations');
+
   return (
     <>
-      <div className='w-full flex flex-row gap-4 items-end'>
+      <div className='w-full flex flex-row gap-4 items-end relative'>
         <Input
-          label='Username'
+          label={t('username')}
           isRequired={false}
           placeholder={`${props.user?.name}`}
           value={`${props.user?.name}`}
@@ -15,34 +19,34 @@ const ProfileName: FC<ProfileNameProps> = (props) => {
           disabled
         />
         <button
-          className='px-4.25 py-2.25'
+          className='py-2.25 absolute -right-20'
           type='button'
           onClick={() => props.setIsEditingName((prev) => !prev)}
         >
-          Edit
+          {t('edit')}
         </button>
       </div>
       {props.isEditingName && (
-        <div className='w-full flex flex-row gap-4 items-end pr-19.5 animate-fade animate-once animate-duration-500 animate-ease-in'>
+        <div className='w-full flex flex-row gap-4 items-end animate-fade animate-once animate-duration-500 animate-ease-in'>
           <Input
-            label='New username'
+            label={t('new_username')}
             isRequired={false}
-            placeholder='Enter new username'
+            placeholder={t('new_username_placeholder')}
             type='text'
             errorName={props.errors.name}
             {...props.register('name', {
-              required: 'Name is required',
+              required: v('name.required'),
               minLength: {
                 value: 3,
-                message: 'Name must be at least 3 characterss',
+                message: v('name.min_length'),
               },
               maxLength: {
                 value: 15,
-                message: "Name mustn't be longer than 15 characterss",
+                message: v('name.max_length'),
               },
               validate: (value) =>
                 (value && /^[a-z\d]+$/.test(value)) ||
-                'Name must contain only lowercase letters or numbers',
+                v('name.lowercase_or_numbers'),
             })}
           />
         </div>

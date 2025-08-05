@@ -81,3 +81,8 @@ export const updateUser = async (data: FormData) => {
 
   await api.post('/api/profile', data);
 };
+
+export const loadMessages = async (locale: string) => {
+  const response = await api.get(`/api/translations/${locale}`);
+  return response.data;
+};
