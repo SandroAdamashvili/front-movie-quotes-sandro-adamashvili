@@ -86,3 +86,12 @@ export const loadMessages = async (locale: string) => {
   const response = await api.get(`/api/translations/${locale}`);
   return response.data;
 };
+
+export const getMovies = async (locale: string) => {
+  const response = await api.get('/api/movies', {
+    headers: {
+      'X-Locale': locale,
+    },
+  });
+  return response.data;
+};

@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   devIndicators: false,
   images: {
-    domains: ['lh3.googleusercontent.com', 'localhost'],
+    domains: ['lh3.googleusercontent.com', 'localhost', 'dummyimage.com'],
   },
   i18n: {
     locales: ['en', 'ka'],
