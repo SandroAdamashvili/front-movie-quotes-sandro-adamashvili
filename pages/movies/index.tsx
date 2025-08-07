@@ -1,3 +1,4 @@
+import AddMovieModal from '@/components/movies/AddMovieModal';
 import Loader from '@/components/shared/Loader';
 import PageLayout from '@/components/shared/PageLayout';
 import { getMovies, loadMessages } from '@/services/http';
@@ -6,35 +7,43 @@ import { useQuery } from '@tanstack/react-query';
 import { GetStaticPropsContext } from 'next';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import { FC } from 'react';
+import { FC, useState } from 'react';
 
 const Movies: FC = () => {
   const { locale } = useRouter();
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, refetch } = useQuery({
     queryKey: ['movies', locale],
     queryFn: () => getMovies(locale as string),
   });
-
-  console.log(data);
+  const [addMovieModalOpen, setAddMovieModalOpen] = useState(false);
 
   return (
     <PageLayout>
       {isLoading ? (
         <Loader />
       ) : (
-        <div className='ml-20'>
+        <div className='ml-20 relative'>
+          {addMovieModalOpen && (
+            <AddMovieModal
+              onClose={() => setAddMovieModalOpen(false)}
+              refetchMovies={refetch}
+            />
+          )}
           <div className='mb-14 flex flex-row justify-between'>
             <p className='text-2xl font-medium'>
               My list of movies (Total {data.movie_count})
             </p>
             <div>
-              <button className='flex flex-row items-center gap-2 px-4.25 py-2.25 bg-[#E31221] rounded-sm'>
+              <button
+                className='flex flex-row items-center gap-2 px-4.25 py-2.25 bg-[#E31221] rounded-sm'
+                onClick={() => setAddMovieModalOpen(true)}
+              >
                 <i className='bi bi-plus-square'></i>
                 <p className='text-xl'>Add movie</p>
               </button>
             </div>
           </div>
-          <ol className='flex flex-row flex-wrap justify-between'>
+          <ol className='flex flex-row flex-wrap gap-10'>
             {data.movies.map((movie: Movie) => (
               <li key={movie.id} className='mb-15 flex flex-col gap-4 w-110'>
                 <Image
@@ -42,7 +51,7 @@ const Movies: FC = () => {
                   alt='movie poster'
                   width={440}
                   height={371}
-                  className='w-110 h-92.75 rounded-xl'
+                  className='w-110 h-92.75 rounded-xl object-cover'
                 />
                 <p className='text-2xl font-medium'>
                   {movie.title} ({movie.release_year})

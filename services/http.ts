@@ -95,3 +95,13 @@ export const getMovies = async (locale: string) => {
   });
   return response.data;
 };
+
+export const getGenres = async () => {
+  const response = await api.get('/api/genres');
+  return response.data.genres;
+};
+
+export const addMovie = async (data: FormData) => {
+  await getCSRF();
+  await api.post('/api/movies', data);
+};

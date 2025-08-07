@@ -32,3 +32,14 @@ export type ProfileInputs = {
   password_confirmation?: string;
   avatar?: FileList;
 };
+
+export type AddMovieInputs = {
+  name_eng: string;
+  name_geo: string;
+  genres: string[];
+  release_year: string;
+  director_eng: string;
+  director_geo: string;
+  description_eng: string;
+  description_geo: string;
+};

@@ -72,3 +72,12 @@ export type AvatarUploadProps = {
   user: User | null;
   handleAvatarChange: () => void;
 };
+
+export type TextInputProps = {
+  placeholder: string;
+  label: string;
+  lang?: string;
+  errorName?: FieldError;
+  inputValue: string;
+  isTextarea?: boolean;
+};
