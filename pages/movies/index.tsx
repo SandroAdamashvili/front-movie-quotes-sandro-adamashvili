@@ -6,6 +6,7 @@ import { Movie } from '@/types/dataTypes';
 import { useQuery } from '@tanstack/react-query';
 import { GetStaticPropsContext } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FC, useState } from 'react';
 
@@ -43,23 +44,25 @@ const Movies: FC = () => {
               </button>
             </div>
           </div>
-          <ol className='flex flex-row flex-wrap gap-10'>
+          <ol className='flex flex-row flex-wrap gap-10 justify-center'>
             {data.movies.map((movie: Movie) => (
               <li key={movie.id} className='mb-15 flex flex-col gap-4 w-110'>
-                <Image
-                  src={movie.poster}
-                  alt='movie poster'
-                  width={440}
-                  height={371}
-                  className='w-110 h-92.75 rounded-xl object-cover'
-                />
-                <p className='text-2xl font-medium'>
-                  {movie.title} ({movie.release_year})
-                </p>
-                <div className='flex flex-row gap-3 items-center'>
-                  <p className='text-xl font-medium'>10</p>
-                  <i className='bi bi-chat-quote text-[2rem]'></i>
-                </div>
+                <Link href={`/movies/${movie.id}`}>
+                  <Image
+                    src={movie.poster}
+                    alt='movie poster'
+                    width={440}
+                    height={371}
+                    className='w-110 h-92.75 rounded-xl object-cover'
+                  />
+                  <p className='text-2xl font-medium'>
+                    {movie.title} ({movie.release_year})
+                  </p>
+                  <div className='flex flex-row gap-3 items-center'>
+                    <p className='text-xl font-medium'>10</p>
+                    <i className='bi bi-chat-quote text-[2rem]'></i>
+                  </div>
+                </Link>
               </li>
             ))}
           </ol>

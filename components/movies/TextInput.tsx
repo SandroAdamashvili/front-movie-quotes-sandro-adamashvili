@@ -8,6 +8,7 @@ const TextInput: FC<TextInputProps> = ({
   errorName,
   inputValue,
   isTextarea = false,
+  value,
   ...props
 }) => {
   return (
@@ -23,6 +24,7 @@ const TextInput: FC<TextInputProps> = ({
         {isTextarea ? (
           <textarea
             placeholder={placeholder}
+            defaultValue={value}
             className='w-full text-xl resize-none placeholder:text-white focus:placeholder-transparent focus:outline-none'
             {...props}
           />
@@ -30,6 +32,7 @@ const TextInput: FC<TextInputProps> = ({
           <input
             type='text'
             placeholder={placeholder}
+            defaultValue={value}
             className='movie-input w-full text-xl placeholder:text-white focus:placeholder-transparent focus:outline-none'
             {...props}
           />

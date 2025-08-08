@@ -80,4 +80,5 @@ export type TextInputProps = {
   errorName?: FieldError;
   inputValue: string;
   isTextarea?: boolean;
+  value?: string;
 };

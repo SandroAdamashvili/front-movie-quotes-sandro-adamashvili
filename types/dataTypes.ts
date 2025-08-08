@@ -3,7 +3,7 @@ export type Movie = {
   title: string;
   release_year: number;
   poster: string;
-  genre: string;
+  genres: string[];
   description: string;
   director: string;
 };
