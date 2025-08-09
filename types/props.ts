@@ -82,3 +82,10 @@ export type TextInputProps = {
   isTextarea?: boolean;
   value?: string;
 };
+
+export type MovieSearchProps = {
+  searchOpen: boolean;
+  searchValue: string;
+  setSearchOpen: Dispatch<SetStateAction<boolean>>;
+  setSearchValue: Dispatch<SetStateAction<string>>;
+};

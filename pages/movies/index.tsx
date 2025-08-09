@@ -1,4 +1,5 @@
 import AddMovieModal from '@/components/movies/AddMovieModal';
+import MovieSearch from '@/components/movies/MovieSearch';
 import Loader from '@/components/shared/Loader';
 import PageLayout from '@/components/shared/PageLayout';
 import { getMovies, loadMessages } from '@/services/http';
@@ -8,35 +9,54 @@ import { GetStaticPropsContext } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FC, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 
 const Movies: FC = () => {
   const { locale } = useRouter();
-  const { data, isLoading, refetch } = useQuery({
-    queryKey: ['movies', locale],
-    queryFn: () => getMovies(locale as string),
-  });
   const [addMovieModalOpen, setAddMovieModalOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchValue, setSearchValue] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchValue);
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [searchValue]);
+
+  const { data, isLoading, refetch } = useQuery({
+    queryKey: ['movies', locale, debouncedSearch],
+    queryFn: () => getMovies(locale as string, debouncedSearch),
+  });
 
   return (
     <PageLayout>
       {isLoading ? (
         <Loader />
       ) : (
-        <div className='ml-20 relative'>
+        <div className='ml-20 relative w-full'>
           {addMovieModalOpen && (
             <AddMovieModal
               onClose={() => setAddMovieModalOpen(false)}
               refetchMovies={refetch}
             />
           )}
-          <div className='mb-14 flex flex-row justify-between'>
+          <div className='mb-14 flex flex-row justify-between w-full'>
             <p className='text-2xl font-medium'>
               My list of movies (Total {data.movie_count})
             </p>
-            <div>
+            <div className='flex flex-row gap-8 items-center'>
+              <MovieSearch
+                searchOpen={searchOpen}
+                searchValue={searchValue}
+                setSearchOpen={setSearchOpen}
+                setSearchValue={setSearchValue}
+              />
+
               <button
-                className='flex flex-row items-center gap-2 px-4.25 py-2.25 bg-[#E31221] rounded-sm'
+                className='flex flex-row items-center gap-2 px-4.25 py-2.25 bg-[#E31221] rounded-sm shrink-0'
                 onClick={() => setAddMovieModalOpen(true)}
               >
                 <i className='bi bi-plus-square'></i>
