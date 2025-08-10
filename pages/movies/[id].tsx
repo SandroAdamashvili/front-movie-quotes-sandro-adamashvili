@@ -1,4 +1,5 @@
 import EditMovieModal from '@/components/movies/EditMovieModal';
+import MovieQuotes from '@/components/movies/MovieQuotes';
 import Loader from '@/components/shared/Loader';
 import PageLayout from '@/components/shared/PageLayout';
 import { useMovieDetail } from '@/hooks/movies/useMovieDetail';
@@ -10,18 +11,21 @@ const MovieDetailPage = () => {
   const {
     editMovieModalOpen,
     setEditMovieModalOpen,
-    movie,
+    data,
     isLoading,
     movieObj,
     handleDeleteMovie,
     deletionPending,
   } = useMovieDetail();
 
+  const movie = data?.movie;
+  const quotes = data?.quotes;
+
   if (isLoading || deletionPending) return <Loader />;
 
   return (
     <PageLayout>
-      <div className='ml-20 w-full'>
+      <div className='ml-20 mb-20 w-full'>
         {editMovieModalOpen && (
           <EditMovieModal
             onClose={() => setEditMovieModalOpen(false)}
@@ -37,7 +41,7 @@ const MovieDetailPage = () => {
             height={441}
             className='w-202.25 h-110.25 rounded-xl object-cover'
           />
-          <div className='flex-1 flex-col items-start'>
+          <div className='flex-1 min-w-0 flex-col items-start'>
             <div className='flex flex-row justify-between items-center mb-6'>
               <h1 className='text-2xl font-medium'>
                 {movie.title} ({movie.release_year})
@@ -69,16 +73,21 @@ const MovieDetailPage = () => {
               <p className='text-lg text-[#CED4DA] font-bold'>Director:</p>
               <p className='text-lg font-medium'>{movie.director}</p>
             </div>
-            <p className='text-[#CED4DA] text-lg'>{movie.description}</p>
+            <p className='text-[#CED4DA] text-lg break-words'>
+              {movie.description}
+            </p>
           </div>
         </div>
-        <div className='flex flex-row gap-4 mt-10 items-center'>
-          <p className='text-2xl'>Quotes (total 10)</p>
-          <span className='border-r border-[#6C757D] h-6.5' />
-          <button className='flex flex-row items-center gap-2 px-4.25 py-2.25 bg-[#E31221] rounded-sm'>
-            <i className='bi bi-plus-square'></i>
-            <p className='text-xl'>Add quote</p>
-          </button>
+        <div className='flex flex-col gap-15'>
+          <div className='flex flex-row gap-4 mt-10 items-center'>
+            <p className='text-2xl'>Quotes (total {movie.quotes_count})</p>
+            <span className='border-r border-[#6C757D] h-6.5' />
+            <button className='flex flex-row items-center gap-2 px-4.25 py-2.25 bg-[#E31221] rounded-sm'>
+              <i className='bi bi-plus-square'></i>
+              <p className='text-xl'>Add quote</p>
+            </button>
+          </div>
+          <MovieQuotes quotes={quotes} />
         </div>
       </div>
     </PageLayout>

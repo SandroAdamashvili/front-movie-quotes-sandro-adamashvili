@@ -9,7 +9,7 @@ export const useMovieDetail = () => {
 
   const [editMovieModalOpen, setEditMovieModalOpen] = useState(false);
 
-  const { data: movie, isLoading } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ['movie', id, router.locale],
     queryFn: () => getMovie(id as string, router.locale as string),
     enabled: !!id,
@@ -35,7 +35,7 @@ export const useMovieDetail = () => {
   return {
     editMovieModalOpen,
     setEditMovieModalOpen,
-    movie,
+    data,
     isLoading,
     movieObj,
     handleDeleteMovie,

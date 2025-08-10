@@ -1,32 +1,18 @@
+import { useMovieImageUpload } from '@/hooks/movies/useMovieImageUpload';
+import { MovieImageUploadProps } from '@/types/props';
 import Image from 'next/image';
-import { FC, RefObject, useCallback } from 'react';
+import { FC } from 'react';
 
-const MovieImageUpload: FC<{
-  imagePreview: string | null;
-  handleImageChange: (file?: File) => void;
-  imageInputRef: RefObject<HTMLInputElement | null>;
-}> = ({ imagePreview, handleImageChange, imageInputRef }) => {
-  const handleDrop = useCallback(
-    (e: React.DragEvent<HTMLDivElement>) => {
-      e.preventDefault();
-      e.stopPropagation();
-
-      const file = e.dataTransfer.files?.[0];
-      if (file && file.type.startsWith('image/')) {
-        handleImageChange(file);
-      }
-    },
-    [handleImageChange],
+const MovieImageUpload: FC<MovieImageUploadProps> = ({
+  imagePreview,
+  handleImageChange,
+  imageInputRef,
+}) => {
+  const { handleDragOver, handleDrop, triggerFileInput } = useMovieImageUpload(
+    imagePreview,
+    handleImageChange,
+    imageInputRef,
   );
-
-  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
-  };
-
-  const triggerFileInput = () => {
-    imageInputRef.current?.click();
-  };
 
   return (
     <>

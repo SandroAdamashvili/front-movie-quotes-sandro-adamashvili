@@ -2,34 +2,26 @@ import AddMovieModal from '@/components/movies/AddMovieModal';
 import MovieSearch from '@/components/movies/MovieSearch';
 import Loader from '@/components/shared/Loader';
 import PageLayout from '@/components/shared/PageLayout';
-import { getMovies, loadMessages } from '@/services/http';
+import { useMovieList } from '@/hooks/movies/useMovieList';
+import { loadMessages } from '@/services/http';
 import { Movie } from '@/types/dataTypes';
-import { useQuery } from '@tanstack/react-query';
 import { GetStaticPropsContext } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
-import { FC, useEffect, useState } from 'react';
+import { FC } from 'react';
 
 const Movies: FC = () => {
-  const { locale } = useRouter();
-  const [addMovieModalOpen, setAddMovieModalOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchValue, setSearchValue] = useState('');
-  const [debouncedSearch, setDebouncedSearch] = useState('');
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedSearch(searchValue);
-    }, 500);
-
-    return () => clearTimeout(timer);
-  }, [searchValue]);
-
-  const { data, isLoading, refetch } = useQuery({
-    queryKey: ['movies', locale, debouncedSearch],
-    queryFn: () => getMovies(locale as string, debouncedSearch),
-  });
+  const {
+    addMovieModalOpen,
+    setAddMovieModalOpen,
+    searchOpen,
+    setSearchOpen,
+    searchValue,
+    setSearchValue,
+    data,
+    isLoading,
+    refetch,
+  } = useMovieList();
 
   return (
     <PageLayout>
@@ -79,7 +71,7 @@ const Movies: FC = () => {
                     {movie.title} ({movie.release_year})
                   </p>
                   <div className='flex flex-row gap-3 items-center'>
-                    <p className='text-xl font-medium'>10</p>
+                    <p className='text-xl font-medium'>{movie.quotes_count}</p>
                     <i className='bi bi-chat-quote text-[2rem]'></i>
                   </div>
                 </Link>

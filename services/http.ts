@@ -113,7 +113,7 @@ export const getMovie = async (id: string, locale: string) => {
       'X-Locale': locale,
     },
   });
-  return response.data.movie;
+  return response.data;
 };
 
 export const deleteMovie = async (id: string) => {

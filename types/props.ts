@@ -47,7 +47,7 @@ export type InputProps = {
 export type ProfilePasswordProps = {
   user: User | null;
   isEditingPassword: boolean;
-  setIsEditingPassword: React.Dispatch<React.SetStateAction<boolean>>;
+  setIsEditingPassword: Dispatch<SetStateAction<boolean>>;
   register: UseFormRegister<ProfileInputs>;
   watch: UseFormWatch<ProfileInputs>;
   errors: FieldErrors<ProfileInputs>;
@@ -88,4 +88,11 @@ export type MovieSearchProps = {
   searchValue: string;
   setSearchOpen: Dispatch<SetStateAction<boolean>>;
   setSearchValue: Dispatch<SetStateAction<string>>;
+};
+
+export type MovieImageUploadProps = {
+  imagePreview: string | null;
+  // eslint-disable-next-line @/no-unused-vars
+  handleImageChange: (file?: File) => void;
+  imageInputRef: RefObject<HTMLInputElement | null>;
 };
