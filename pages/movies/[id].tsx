@@ -1,0 +1,111 @@
+import EditMovieModal from '@/components/movies/EditMovieModal';
+import MovieQuotes from '@/components/movies/MovieQuotes';
+import Loader from '@/components/shared/Loader';
+import PageLayout from '@/components/shared/PageLayout';
+import { useMovieDetail } from '@/hooks/movies/useMovieDetail';
+import { loadMessages } from '@/services/http';
+import { GetStaticPropsContext } from 'next';
+import Image from 'next/image';
+
+const MovieDetailPage = () => {
+  const {
+    editMovieModalOpen,
+    setEditMovieModalOpen,
+    data,
+    isLoading,
+    movieObj,
+    handleDeleteMovie,
+    deletionPending,
+  } = useMovieDetail();
+
+  const movie = data?.movie;
+  const quotes = data?.quotes;
+
+  if (isLoading || deletionPending) return <Loader />;
+
+  return (
+    <PageLayout>
+      <div className='ml-20 mb-20 w-full'>
+        {editMovieModalOpen && (
+          <EditMovieModal
+            onClose={() => setEditMovieModalOpen(false)}
+            movie={movieObj}
+          />
+        )}
+        <h1 className='text-2xl font-medium mb-8.25'>Movie description</h1>
+        <div className='w-full flex flex-row gap-5.25'>
+          <Image
+            src={movie.poster}
+            alt='movie poster'
+            width={809}
+            height={441}
+            className='w-202.25 h-110.25 rounded-xl object-cover'
+          />
+          <div className='flex-1 min-w-0 flex-col items-start'>
+            <div className='flex flex-row justify-between items-center mb-6'>
+              <h1 className='text-2xl font-medium'>
+                {movie.title} ({movie.release_year})
+              </h1>
+              <div className='flex flex-row gap-6.25 items-center px-6.75 py-2.5 bg-[#24222F] rounded-[0.625rem]'>
+                <button>
+                  <i
+                    className='bi bi-pencil text-xl'
+                    onClick={() => setEditMovieModalOpen(true)}
+                  ></i>
+                </button>
+                <span className='border-r border-[#6C757D] h-4' />
+                <button onClick={() => handleDeleteMovie()}>
+                  <i className='bi bi-trash3 text-xl'></i>
+                </button>
+              </div>
+            </div>
+            <ol className='flex flex-row gap-2 items-center flex-wrap mb-5'>
+              {movie.genres.map((genre: string) => (
+                <li
+                  key={genre}
+                  className='px-3 py-1.5 bg-[#6C757D] rounded-sm text-lg text-white font-bold'
+                >
+                  {genre}
+                </li>
+              ))}
+            </ol>
+            <div className='flex flex-row gap-2.5 items-center mb-5'>
+              <p className='text-lg text-[#CED4DA] font-bold'>Director:</p>
+              <p className='text-lg font-medium'>{movie.director}</p>
+            </div>
+            <p className='text-[#CED4DA] text-lg break-words'>
+              {movie.description}
+            </p>
+          </div>
+        </div>
+        <div className='flex flex-col gap-15'>
+          <div className='flex flex-row gap-4 mt-10 items-center'>
+            <p className='text-2xl'>Quotes (total {movie.quotes_count})</p>
+            <span className='border-r border-[#6C757D] h-6.5' />
+            <button className='flex flex-row items-center gap-2 px-4.25 py-2.25 bg-[#E31221] rounded-sm'>
+              <i className='bi bi-plus-square'></i>
+              <p className='text-xl'>Add quote</p>
+            </button>
+          </div>
+          <MovieQuotes quotes={quotes} />
+        </div>
+      </div>
+    </PageLayout>
+  );
+};
+
+export default MovieDetailPage;
+
+export async function getStaticProps({ locale }: GetStaticPropsContext) {
+  const messages = await loadMessages(locale!);
+  return {
+    props: { messages },
+  };
+}
+
+export async function getStaticPaths() {
+  return {
+    paths: [],
+    fallback: 'blocking',
+  };
+}

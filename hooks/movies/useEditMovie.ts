@@ -1,0 +1,87 @@
+import { useUser } from '@/store/UserContext';
+import { useRef, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { AddMovieInputs } from '@/types/formTypes';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { updateMovie } from '@/services/http';
+import { useRouter } from 'next/router';
+
+export const useEditMovie = (onClose: () => void, movie: any) => {
+  const { user } = useUser();
+  const router = useRouter();
+  const { id } = router.query;
+  const queryClient = useQueryClient();
+
+  const {
+    setValue,
+    register,
+    watch,
+    formState: { errors },
+    handleSubmit,
+  } = useForm<AddMovieInputs>({
+    mode: 'onChange',
+    defaultValues: {
+      genres: movie.genres || [],
+    },
+  });
+
+  const { mutate } = useMutation({
+    mutationFn: (formData: FormData) => updateMovie(id as string, formData),
+    onSuccess: () => {
+      console.log('successfully updated');
+      queryClient.invalidateQueries({ queryKey: ['movie', id] });
+      onClose();
+    },
+    onError: (e) => console.log('failed to update', e),
+  });
+
+  const [imagePreview, setImagePreview] = useState<string | null>(movie.poster);
+  const imageInputRef = useRef<HTMLInputElement | null>(null);
+
+  const handleImageChange = (file?: File) => {
+    const selectedFile = file || imageInputRef.current?.files?.[0] || undefined;
+    if (selectedFile) {
+      setImagePreview(URL.createObjectURL(selectedFile));
+    }
+  };
+
+  const onSubmit = (data: AddMovieInputs) => {
+    const formData = new FormData();
+
+    formData.append('title[en]', data.name_eng);
+    formData.append('title[ka]', data.name_geo);
+    formData.append('release_year', data.release_year);
+    formData.append('description[en]', data.description_eng);
+    formData.append('description[ka]', data.description_geo);
+    formData.append('director[en]', data.director_eng);
+    formData.append('director[ka]', data.director_geo);
+
+    data.genres.forEach((genre) => {
+      formData.append('genres[]', genre);
+    });
+
+    const file = imageInputRef.current?.files?.[0];
+    if (file) {
+      formData.append('poster', file);
+    }
+
+    for (const pair of formData.entries()) {
+      console.log(`${pair[0]}:`, pair[1]);
+    }
+    mutate(formData);
+  };
+
+  return {
+    user,
+    setValue,
+    register,
+    watch,
+    errors,
+    handleSubmit,
+    imagePreview,
+    handleImageChange,
+    onSubmit,
+    imageInputRef,
+    movie,
+  };
+};

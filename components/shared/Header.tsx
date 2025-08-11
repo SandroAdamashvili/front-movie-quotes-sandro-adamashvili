@@ -38,7 +38,7 @@ const Header: FC<{
             className={`bi ${langModalOpen ? 'bi-caret-up-fill' : 'bi-caret-down-fill'}`}
           ></i>
           {langModalOpen && (
-            <div className='absolute bg-[#181623] top-15 flex flex-col gap-4 w-40 -right-10 p-4 rounded-lg border border-white'>
+            <div className='absolute bg-[#181623] top-15 flex flex-col gap-4 w-40 -right-10 p-4 rounded-lg border border-white z-50'>
               <p
                 className='cursor-pointer hover:font-medium w-full'
                 onClick={() => changeLocale('en')}

@@ -86,3 +86,47 @@ export const loadMessages = async (locale: string) => {
   const response = await api.get(`/api/translations/${locale}`);
   return response.data;
 };
+
+export const getMovies = async (locale: string, title?: string) => {
+  const response = await api.get('/api/movies', {
+    headers: {
+      'X-Locale': locale,
+    },
+    params: title ? { 'filter[title]': title } : {},
+  });
+  return response.data;
+};
+
+export const getGenres = async () => {
+  const response = await api.get('/api/genres');
+  return response.data.genres;
+};
+
+export const addMovie = async (data: FormData) => {
+  await getCSRF();
+  await api.post('/api/movies', data);
+};
+
+export const getMovie = async (id: string, locale: string) => {
+  const response = await api.get(`/api/movies/${id}`, {
+    headers: {
+      'X-Locale': locale,
+    },
+  });
+  return response.data;
+};
+
+export const deleteMovie = async (id: string) => {
+  await api.delete(`/api/movies/${id}`);
+};
+
+export const getMovieObj = async (id: string) => {
+  const response = await api.get(`/api/movies/${id}/edit`);
+  return response.data.movie;
+};
+
+export const updateMovie = async (id: string, data: FormData) => {
+  data.append('_method', 'PATCH');
+
+  await api.post(`/api/movies/${id}/edit`, data);
+};

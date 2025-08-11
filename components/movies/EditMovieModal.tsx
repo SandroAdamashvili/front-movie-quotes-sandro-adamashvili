@@ -1,0 +1,177 @@
+import Image from 'next/image';
+import { FC } from 'react';
+import TextInput from './TextInput';
+import GenresDropdown from './GenresDropdown';
+import MainButton from '../shared/MainButton';
+import MovieImageUpload from './MovieImageUpload';
+import { useEditMovie } from '@/hooks/movies/useEditMovie';
+
+const EditMovieModal: FC<{
+  onClose: () => void;
+  movie: any;
+}> = ({ onClose, movie }) => {
+  const {
+    user,
+    setValue,
+    register,
+    watch,
+    errors,
+    handleSubmit,
+    imagePreview,
+    handleImageChange,
+    onSubmit,
+    imageInputRef,
+  } = useEditMovie(onClose, movie);
+
+  return (
+    <>
+      <div className='fixed inset-0 bg-black/20 z-30' onClick={onClose} />
+      <div className='fixed w-240 ml-24 bg-[#11101A] py-9 rounded-xl z-40 animate-fade-up animate-once animate-duration-300'>
+        <i
+          className='bi bi-x absolute right-9 top-9 text-[2rem]'
+          onClick={onClose}
+        ></i>
+        <h1 className='text-center text-2xl font-medium mb-6'>Add Movie</h1>
+        <div className='border-t border-[#EFEFEF33] w-full' />
+        <div className='px-9 mt-7.5'>
+          <div className='flex flex-row gap-4 items-center text-xl mb-7'>
+            <Image
+              src={user?.avatar || ''}
+              alt='user avatar'
+              width={60}
+              height={60}
+              className='rounded-full'
+            />
+            <p>{user?.name}</p>
+          </div>
+          <form
+            className='flex flex-col gap-6'
+            onSubmit={handleSubmit(onSubmit)}
+          >
+            <TextInput
+              placeholder='Movie name'
+              label='Movie name:'
+              lang='Eng'
+              errorName={errors.name_eng}
+              inputValue={watch('name_eng')}
+              value={movie.title.en}
+              {...register('name_eng', {
+                required: 'Name in English is required',
+                pattern: {
+                  value:
+                    /^[A-Za-z0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
+                  message: 'Please enter only English letters',
+                },
+              })}
+            />
+            <TextInput
+              placeholder='ფილმის სახელი'
+              label='ფილმის სახელი:'
+              lang='ქარ'
+              errorName={errors.name_geo}
+              inputValue={watch('name_geo')}
+              value={movie.title.ka}
+              {...register('name_geo', {
+                required: 'Name in Georgian is required',
+                pattern: {
+                  value:
+                    /^[\u10A0-\u10FF0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
+                  message: 'Please enter only Georgian letters',
+                },
+              })}
+            />
+            <GenresDropdown setValue={setValue} watch={watch} />
+            <TextInput
+              placeholder='წელი/Year'
+              label='წელი/Year:'
+              inputValue={watch('release_year')}
+              errorName={errors.release_year}
+              value={`${movie.release_year}`}
+              {...register('release_year', {
+                required: 'Year is required',
+                pattern: {
+                  value: /^\d{4}$/,
+                  message: 'Please enter valid year',
+                },
+              })}
+            />
+            <TextInput
+              placeholder='Director'
+              label='Director:'
+              lang='Eng'
+              errorName={errors.director_eng}
+              inputValue={watch('director_eng')}
+              value={movie.director.en}
+              {...register('director_eng', {
+                required: 'Director in English is required',
+                pattern: {
+                  value:
+                    /^[A-Za-z0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
+                  message: 'Please enter only English letters',
+                },
+              })}
+            />
+            <TextInput
+              placeholder='რეჟისორი'
+              label='რეჟისორი:'
+              lang='ქარ'
+              errorName={errors.director_geo}
+              inputValue={watch('director_geo')}
+              value={movie.director.ka}
+              {...register('director_geo', {
+                required: 'Director in Georgian is required',
+                pattern: {
+                  value:
+                    /^[\u10A0-\u10FF0-9\s!@#$%^&*()_+\-=\[\]{};':"„\\|,.<>\/?`~]*$/,
+                  message: 'Please enter only Georgian letters',
+                },
+              })}
+            />
+            <TextInput
+              placeholder='Movie description'
+              label='description:'
+              lang='Eng'
+              isTextarea={true}
+              errorName={errors.description_eng}
+              inputValue={watch('description_eng')}
+              value={movie.description.en}
+              {...register('description_eng', {
+                required: 'Description in English is required',
+                pattern: {
+                  value:
+                    /^[A-Za-z0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
+                  message: 'Please enter only English letters',
+                },
+              })}
+            />
+            <TextInput
+              placeholder='ფილმის აღწერა'
+              label='ფილმის აღწერა:'
+              lang='ქარ'
+              isTextarea={true}
+              errorName={errors.description_geo}
+              inputValue={watch('description_geo')}
+              value={movie.description.ka}
+              {...register('description_geo', {
+                required: 'Description in Georgian is required',
+                pattern: {
+                  value:
+                    /^[\u10A0-\u10FF0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
+                  message: 'Please enter only Georgian letters',
+                },
+              })}
+            />
+            <MovieImageUpload
+              imagePreview={imagePreview}
+              imageInputRef={imageInputRef}
+              handleImageChange={handleImageChange}
+            />
+            <MainButton btnText='Save changes' />
+          </form>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default EditMovieModal;
