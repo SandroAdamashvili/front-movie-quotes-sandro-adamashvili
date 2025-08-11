@@ -9,7 +9,6 @@ const ImageUpload: FC<ImageUploadProps> = ({
   imageInputRef,
 }) => {
   const { handleDragOver, handleDrop, triggerFileInput } = useImageUpload(
-    imagePreview,
     handleImageChange,
     imageInputRef,
   );

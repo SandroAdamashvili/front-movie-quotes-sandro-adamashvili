@@ -1,6 +1,7 @@
 import EditMovieModal from '@/components/movies/EditMovieModal';
 import MovieGenres from '@/components/movies/MovieGenres';
 import AddQuoteModal from '@/components/quotes/AddQuoteModal';
+import EditQuoteModal from '@/components/quotes/EditQuoteModal';
 import QuoteCard from '@/components/quotes/QuoteCard';
 import ViewQuoteModal from '@/components/quotes/ViewQuoteModal';
 import Loader from '@/components/shared/Loader';
@@ -23,6 +24,8 @@ const MovieDetailPage = () => {
     quoteModal,
     setQuoteModal,
     handleQuoteModalClose,
+    quoteMenuId,
+    setQuoteMenuId,
   } = useMovieDetail();
 
   const movie = data?.movie;
@@ -41,6 +44,12 @@ const MovieDetailPage = () => {
       )}
       {quoteModal.modal === 'add' && (
         <AddQuoteModal onClose={handleQuoteModalClose} movie={movie} />
+      )}
+      {quoteModal.modal === 'edit' && (
+        <EditQuoteModal
+          onClose={handleQuoteModalClose}
+          id={`${quoteModal.id}`}
+        />
       )}
       <div className='ml-20 mb-20 w-full'>
         {editMovieModalOpen && (
@@ -104,6 +113,8 @@ const MovieDetailPage = () => {
                 key={quote.id}
                 quote={quote}
                 setQuoteModal={setQuoteModal}
+                quoteMenuId={quoteMenuId}
+                setQuoteMenuId={setQuoteMenuId}
               />
             ))}
           </ol>

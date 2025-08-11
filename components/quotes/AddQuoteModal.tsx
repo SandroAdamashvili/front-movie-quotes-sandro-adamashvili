@@ -3,9 +3,9 @@ import MainButton from '../shared/MainButton';
 import Image from 'next/image';
 import { Movie } from '@/types/dataTypes';
 import MovieGenres from '../movies/MovieGenres';
-import ImageUpload from '../movies/ImageUpload';
 import QuoteTextInput from './QuoteTextInput';
 import { useAddQuote } from '@/hooks/quotes/useAddQuote';
+import QuoteImageUpload from './QuoteImageUpload';
 
 const AddQuoteModal: FC<{ onClose: () => void; movie: Movie }> = (props) => {
   const {
@@ -89,7 +89,7 @@ const AddQuoteModal: FC<{ onClose: () => void; movie: Movie }> = (props) => {
                 })}
               />
               <div className='mt-5.5'>
-                <ImageUpload
+                <QuoteImageUpload
                   handleImageChange={handleImageChange}
                   imageInputRef={imageInputRef}
                   imagePreview={imagePreview}

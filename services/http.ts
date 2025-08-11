@@ -143,3 +143,9 @@ export const viewQuote = async (id: string) => {
   const response = await api.get(`/api/quotes/${id}/view`);
   return response.data.quote;
 };
+
+export const updateQuote = async (id: string, data: FormData) => {
+  data.append('_method', 'PATCH');
+
+  await api.post(`/api/quotes/${id}/edit`, data);
+};

@@ -36,11 +36,13 @@ export const useEditMovie = (onClose: () => void, movie: any) => {
   });
 
   const [imagePreview, setImagePreview] = useState<string | null>(movie.poster);
+  const [imageFile, setImageFile] = useState<File | null>(null);
   const imageInputRef = useRef<HTMLInputElement | null>(null);
 
   const handleImageChange = (file?: File) => {
-    const selectedFile = file || imageInputRef.current?.files?.[0] || undefined;
+    const selectedFile = file ?? imageInputRef.current?.files?.[0] ?? null;
     if (selectedFile) {
+      setImageFile(selectedFile);
       setImagePreview(URL.createObjectURL(selectedFile));
     }
   };
@@ -60,9 +62,8 @@ export const useEditMovie = (onClose: () => void, movie: any) => {
       formData.append('genres[]', genre);
     });
 
-    const file = imageInputRef.current?.files?.[0];
-    if (file) {
-      formData.append('poster', file);
+    if (imageFile) {
+      formData.append('poster', imageFile);
     }
 
     for (const pair of formData.entries()) {

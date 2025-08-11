@@ -8,6 +8,7 @@ import { AddQuoteInputs } from '@/types/formTypes';
 export const useAddQuote = (id: string, onClose: () => void) => {
   const { user } = useUser();
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
   const imageInputRef = useRef<HTMLInputElement | null>(null);
   const queryClient = useQueryClient();
 
@@ -32,8 +33,9 @@ export const useAddQuote = (id: string, onClose: () => void) => {
   });
 
   const handleImageChange = (file?: File) => {
-    const selectedFile = file || imageInputRef.current?.files?.[0] || undefined;
+    const selectedFile = file ?? imageInputRef.current?.files?.[0] ?? null;
     if (selectedFile) {
+      setImageFile(selectedFile);
       setImagePreview(URL.createObjectURL(selectedFile));
     }
   };
@@ -45,9 +47,8 @@ export const useAddQuote = (id: string, onClose: () => void) => {
     formData.append('text[ka]', data.quote_geo);
     formData.append('movie_id', id);
 
-    const file = imageInputRef.current?.files?.[0];
-    if (file) {
-      formData.append('image', file);
+    if (imageFile) {
+      formData.append('image', imageFile);
     }
 
     mutate(formData);
