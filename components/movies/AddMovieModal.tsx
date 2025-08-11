@@ -4,7 +4,7 @@ import TextInput from './TextInput';
 import GenresDropdown from './GenresDropdown';
 import MainButton from '../shared/MainButton';
 import { useAddMovie } from '@/hooks/movies/useAddMovie';
-import MovieImageUpload from './MovieImageUpload';
+import ImageUpload from './ImageUpload';
 
 const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
   const {
@@ -151,7 +151,7 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
                 },
               })}
             />
-            <MovieImageUpload
+            <ImageUpload
               imagePreview={imagePreview}
               imageInputRef={imageInputRef}
               handleImageChange={handleImageChange}

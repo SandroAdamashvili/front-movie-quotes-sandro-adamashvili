@@ -1,5 +1,6 @@
 import { QUERY_KEYS } from '@/config/queryKeys';
 import { deleteMovie, getMovie, getMovieObj } from '@/services/http';
+import { QuoteModal } from '@/types/props';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
@@ -9,6 +10,10 @@ export const useMovieDetail = () => {
   const { id } = router.query;
 
   const [editMovieModalOpen, setEditMovieModalOpen] = useState(false);
+  const [quoteModal, setQuoteModal] = useState<QuoteModal>({
+    modal: null,
+    id: null,
+  });
 
   const { data, isLoading } = useQuery({
     queryKey: QUERY_KEYS.movie(id as string, router.locale as string),
@@ -33,6 +38,10 @@ export const useMovieDetail = () => {
     },
   );
 
+  const handleQuoteModalClose = () => {
+    setQuoteModal({ modal: null, id: null });
+  };
+
   return {
     editMovieModalOpen,
     setEditMovieModalOpen,
@@ -41,5 +50,8 @@ export const useMovieDetail = () => {
     movieObj,
     handleDeleteMovie,
     deletionPending,
+    quoteModal,
+    setQuoteModal,
+    handleQuoteModalClose,
   };
 };

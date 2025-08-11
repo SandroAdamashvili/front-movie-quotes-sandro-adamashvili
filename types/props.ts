@@ -90,9 +90,21 @@ export type MovieSearchProps = {
   setSearchValue: Dispatch<SetStateAction<string>>;
 };
 
-export type MovieImageUploadProps = {
+export type ImageUploadProps = {
   imagePreview: string | null;
   // eslint-disable-next-line @/no-unused-vars
   handleImageChange: (file?: File) => void;
   imageInputRef: RefObject<HTMLInputElement | null>;
+};
+
+export type QuoteModal = {
+  modal: 'view' | 'edit' | 'add' | null;
+  id?: string | null;
+};
+
+export type QuoteTextInputProps = {
+  placeholder: string;
+  lang: string;
+  errorName?: FieldError;
+  value?: string;
 };

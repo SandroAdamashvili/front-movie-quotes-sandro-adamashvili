@@ -130,3 +130,16 @@ export const updateMovie = async (id: string, data: FormData) => {
 
   await api.post(`/api/movies/${id}/edit`, data);
 };
+
+export const addQuote = async (data: FormData) => {
+  await api.post('/api/quotes', data);
+};
+
+export const deleteQuote = async (id: string) => {
+  await api.delete(`/api/quotes/${id}`);
+};
+
+export const viewQuote = async (id: string) => {
+  const response = await api.get(`/api/quotes/${id}/view`);
+  return response.data.quote;
+};

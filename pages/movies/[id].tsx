@@ -1,9 +1,13 @@
 import EditMovieModal from '@/components/movies/EditMovieModal';
-import MovieQuotes from '@/components/movies/MovieQuotes';
+import MovieGenres from '@/components/movies/MovieGenres';
+import AddQuoteModal from '@/components/quotes/AddQuoteModal';
+import QuoteCard from '@/components/quotes/QuoteCard';
+import ViewQuoteModal from '@/components/quotes/ViewQuoteModal';
 import Loader from '@/components/shared/Loader';
 import PageLayout from '@/components/shared/PageLayout';
 import { useMovieDetail } from '@/hooks/movies/useMovieDetail';
 import { loadMessages } from '@/services/http';
+import { Quote } from '@/types/dataTypes';
 import { GetStaticPropsContext } from 'next';
 import Image from 'next/image';
 
@@ -16,6 +20,9 @@ const MovieDetailPage = () => {
     movieObj,
     handleDeleteMovie,
     deletionPending,
+    quoteModal,
+    setQuoteModal,
+    handleQuoteModalClose,
   } = useMovieDetail();
 
   const movie = data?.movie;
@@ -25,6 +32,16 @@ const MovieDetailPage = () => {
 
   return (
     <PageLayout>
+      {quoteModal.modal === 'view' && (
+        <ViewQuoteModal
+          id={`${quoteModal.id}`}
+          onClose={handleQuoteModalClose}
+          setQuoteModal={setQuoteModal}
+        />
+      )}
+      {quoteModal.modal === 'add' && (
+        <AddQuoteModal onClose={handleQuoteModalClose} movie={movie} />
+      )}
       <div className='ml-20 mb-20 w-full'>
         {editMovieModalOpen && (
           <EditMovieModal
@@ -59,17 +76,8 @@ const MovieDetailPage = () => {
                 </button>
               </div>
             </div>
-            <ol className='flex flex-row gap-2 items-center flex-wrap mb-5'>
-              {movie.genres.map((genre: string) => (
-                <li
-                  key={genre}
-                  className='px-3 py-1.5 bg-[#6C757D] rounded-sm text-lg text-white font-bold'
-                >
-                  {genre}
-                </li>
-              ))}
-            </ol>
-            <div className='flex flex-row gap-2.5 items-center mb-5'>
+            <MovieGenres movie={movie} />
+            <div className='flex flex-row gap-2.5 items-center my-5'>
               <p className='text-lg text-[#CED4DA] font-bold'>Director:</p>
               <p className='text-lg font-medium'>{movie.director}</p>
             </div>
@@ -82,12 +90,23 @@ const MovieDetailPage = () => {
           <div className='flex flex-row gap-4 mt-10 items-center'>
             <p className='text-2xl'>Quotes (total {movie.quotes_count})</p>
             <span className='border-r border-[#6C757D] h-6.5' />
-            <button className='flex flex-row items-center gap-2 px-4.25 py-2.25 bg-[#E31221] rounded-sm'>
+            <button
+              className='flex flex-row items-center gap-2 px-4.25 py-2.25 bg-[#E31221] rounded-sm'
+              onClick={() => setQuoteModal({ modal: 'add' })}
+            >
               <i className='bi bi-plus-square'></i>
               <p className='text-xl'>Add quote</p>
             </button>
           </div>
-          <MovieQuotes quotes={quotes} />
+          <ol className='flex flex-col gap-10'>
+            {quotes.map((quote: Quote) => (
+              <QuoteCard
+                key={quote.id}
+                quote={quote}
+                setQuoteModal={setQuoteModal}
+              />
+            ))}
+          </ol>
         </div>
       </div>
     </PageLayout>

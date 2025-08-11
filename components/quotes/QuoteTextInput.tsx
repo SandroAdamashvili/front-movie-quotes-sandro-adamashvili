@@ -1,0 +1,29 @@
+import { QuoteTextInputProps } from '@/types/props';
+import { FC } from 'react';
+
+const QuoteTextInput: FC<QuoteTextInputProps> = ({
+  placeholder,
+  lang,
+  errorName,
+  ...props
+}) => {
+  return (
+    <div className='relative'>
+      <div className='flex flex-row gap-4 items-start pl-3.25 pr-5 py-2.25 border border-[#6C757DB2] rounded-sm mb-6'>
+        <textarea
+          placeholder={placeholder}
+          className='text-2xl italic w-full text-wrap break-words focus:outline-none placeholder:text-white'
+          {...props}
+        />
+        <p className='text-xl text-[#6C757D]'>{lang}</p>
+      </div>
+      {errorName && (
+        <p className='absolute -bottom-5 text-sm text-[#DC3545]'>
+          {errorName.message}
+        </p>
+      )}
+    </div>
+  );
+};
+
+export default QuoteTextInput;

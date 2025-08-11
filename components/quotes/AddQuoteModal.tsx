@@ -1,0 +1,110 @@
+import { FC } from 'react';
+import MainButton from '../shared/MainButton';
+import Image from 'next/image';
+import { Movie } from '@/types/dataTypes';
+import MovieGenres from '../movies/MovieGenres';
+import ImageUpload from '../movies/ImageUpload';
+import QuoteTextInput from './QuoteTextInput';
+import { useAddQuote } from '@/hooks/quotes/useAddQuote';
+
+const AddQuoteModal: FC<{ onClose: () => void; movie: Movie }> = (props) => {
+  const {
+    user,
+    imagePreview,
+    imageInputRef,
+    register,
+    errors,
+    handleSubmit,
+    handleImageChange,
+    onSubmit,
+  } = useAddQuote(props.movie.id, props.onClose);
+
+  return (
+    <>
+      <div className='fixed inset-0 bg-black/50 z-30' onClick={props.onClose} />
+      <div className='fixed flex justify-center items-start z-40 left-1/2 -translate-x-1/2 overflow-y-auto max-h-screen'>
+        <div className='w-240 bg-[#11101A] rounded-xl py-8 mb-40 animate-fade-up animate-once animate-duration-300'>
+          <div className='flex flex-row justify-center px-8 mb-6 relative'>
+            <h1 className='text-2xl font-medium'>Add Quote</h1>
+            <button onClick={props.onClose} className='absolute right-8'>
+              <i className='bi bi-x text-[2rem] text-[#CED4DA]'></i>
+            </button>
+          </div>
+          <div className='w-full border-t border-[#EFEFEF33] mb-7.5' />
+          <div className='px-8'>
+            <div className='flex flex-row gap-4 items-center text-xl mb-7'>
+              <Image
+                src={user?.avatar || ''}
+                alt='user avatar'
+                width={60}
+                height={60}
+                className='rounded-full'
+              />
+              <p>{user?.name}</p>
+            </div>
+            <div className='flex flex-row gap-6.75 items-center'>
+              <Image
+                src={props.movie.poster}
+                alt='movie poster'
+                width={290}
+                height={158}
+                className='rounded-xl'
+              />
+              <div className='flex flex-col gap-5'>
+                <h3 className='text-2xl text-[#DDCCAA] font-medium'>
+                  {props.movie.title} ({props.movie.release_year})
+                </h3>
+                <MovieGenres movie={props.movie} />
+                <div className='flex flex-row gap-2.5 items-center text-lg leading-[150%]'>
+                  <p className='text-[#CED4DA] font-bold'>Director:</p>
+                  <p className='font-medium'>{props.movie.director}</p>
+                </div>
+              </div>
+            </div>
+            <form className='mt-7.5' onSubmit={handleSubmit(onSubmit)}>
+              <QuoteTextInput
+                placeholder='"Quote in English."'
+                lang='Eng'
+                errorName={errors.quote_eng}
+                {...register('quote_eng', {
+                  required: 'Quote in English is required',
+                  pattern: {
+                    value:
+                      /^[A-Za-z0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
+                    message: 'Please enter only English letters',
+                  },
+                })}
+              />
+              <QuoteTextInput
+                placeholder='“ციტატა ქართულ ენაზე”'
+                lang='ქარ'
+                errorName={errors.quote_geo}
+                {...register('quote_geo', {
+                  required: 'Quote in Georgian is required',
+                  pattern: {
+                    value:
+                      /^[\u10A0-\u10FF0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
+                    message: 'Please enter only Georgian letters',
+                  },
+                })}
+              />
+              <div className='mt-5.5'>
+                <ImageUpload
+                  handleImageChange={handleImageChange}
+                  imageInputRef={imageInputRef}
+                  imagePreview={imagePreview}
+                />
+              </div>
+
+              <div className='mt-15'>
+                <MainButton btnText='Add quote' />
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default AddQuoteModal;

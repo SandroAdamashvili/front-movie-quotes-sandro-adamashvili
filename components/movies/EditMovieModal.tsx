@@ -3,7 +3,7 @@ import { FC } from 'react';
 import TextInput from './TextInput';
 import GenresDropdown from './GenresDropdown';
 import MainButton from '../shared/MainButton';
-import MovieImageUpload from './MovieImageUpload';
+import ImageUpload from './ImageUpload';
 import { useEditMovie } from '@/hooks/movies/useEditMovie';
 
 const EditMovieModal: FC<{
@@ -161,7 +161,7 @@ const EditMovieModal: FC<{
                 },
               })}
             />
-            <MovieImageUpload
+            <ImageUpload
               imagePreview={imagePreview}
               imageInputRef={imageInputRef}
               handleImageChange={handleImageChange}
