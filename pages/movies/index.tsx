@@ -20,7 +20,6 @@ const Movies: FC = () => {
     setSearchValue,
     data,
     isLoading,
-    refetch,
   } = useMovieList();
 
   return (
@@ -30,10 +29,7 @@ const Movies: FC = () => {
       ) : (
         <div className='ml-20 relative w-full'>
           {addMovieModalOpen && (
-            <AddMovieModal
-              onClose={() => setAddMovieModalOpen(false)}
-              refetchMovies={refetch}
-            />
+            <AddMovieModal onClose={() => setAddMovieModalOpen(false)} />
           )}
           <div className='mb-14 flex flex-row justify-between w-full'>
             <p className='text-2xl font-medium'>

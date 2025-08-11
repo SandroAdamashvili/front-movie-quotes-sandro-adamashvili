@@ -1,3 +1,4 @@
+import { QUERY_KEYS } from '@/config/queryKeys';
 import { deleteMovie, getMovie, getMovieObj } from '@/services/http';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useRouter } from 'next/router';
@@ -10,7 +11,7 @@ export const useMovieDetail = () => {
   const [editMovieModalOpen, setEditMovieModalOpen] = useState(false);
 
   const { data, isLoading } = useQuery({
-    queryKey: ['movie', id, router.locale],
+    queryKey: QUERY_KEYS.movie(id as string, router.locale as string),
     queryFn: () => getMovie(id as string, router.locale as string),
     enabled: !!id,
   });

@@ -6,9 +6,7 @@ import MainButton from '../shared/MainButton';
 import { useAddMovie } from '@/hooks/movies/useAddMovie';
 import MovieImageUpload from './MovieImageUpload';
 
-const AddMovieModal: FC<{ onClose: () => void; refetchMovies: () => void }> = (
-  props,
-) => {
+const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
   const {
     user,
     setValue,
@@ -20,7 +18,7 @@ const AddMovieModal: FC<{ onClose: () => void; refetchMovies: () => void }> = (
     handleImageChange,
     onSubmit,
     imageInputRef,
-  } = useAddMovie(props.onClose, props.refetchMovies);
+  } = useAddMovie(props.onClose);
 
   return (
     <>

@@ -2,11 +2,12 @@ import { useUser } from '@/store/UserContext';
 import { useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { AddMovieInputs } from '@/types/formTypes';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { addMovie } from '@/services/http';
 
-export const useAddMovie = (onClose: () => void, refetchMovies: () => void) => {
+export const useAddMovie = (onClose: () => void) => {
   const { user } = useUser();
+  const queryClient = useQueryClient();
   const {
     setValue,
     register,
@@ -24,7 +25,9 @@ export const useAddMovie = (onClose: () => void, refetchMovies: () => void) => {
     mutationFn: addMovie,
     onSuccess: () => {
       console.log('successfully added');
-      refetchMovies();
+      queryClient.invalidateQueries({
+        queryKey: ['movies'],
+      });
       onClose();
     },
     onError: (e) => console.log('failed to add', e),
