@@ -1,3 +1,4 @@
+import { QUERY_KEYS } from '@/config/queryKeys';
 import { deleteQuote } from '@/services/http';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
@@ -9,7 +10,7 @@ export const useDeleteQuote = () => {
     onSuccess: () => {
       console.log('successfully deleted quote');
       queryClient.invalidateQueries({
-        queryKey: ['movie'],
+        queryKey: QUERY_KEYS.justMovie,
       });
     },
     onError: (error) => console.log('deletion failed:', error),

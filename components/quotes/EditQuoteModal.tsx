@@ -1,80 +1,25 @@
-import { FC, useEffect, useRef, useState } from 'react';
+import { FC } from 'react';
 import QuoteTextInput from './QuoteTextInput';
 import MainButton from '../shared/MainButton';
-import { AddQuoteInputs } from '@/types/formTypes';
-import { useForm } from 'react-hook-form';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { updateQuote, viewQuote } from '@/services/http';
-import { useUser } from '@/store/UserContext';
 import Image from 'next/image';
-import { useDeleteQuote } from '@/hooks/quotes/useDeleteQuote';
 import QuoteImageUpload from './QuoteImageUpload';
+import { useEditQuote } from '@/hooks/quotes/useEditQuote';
 
 const EditQuoteModal: FC<{
   onClose: () => void;
   id: string;
 }> = (props) => {
-  const { user } = useUser();
-  const { handleDeleteQuote } = useDeleteQuote();
-  const queryClient = useQueryClient();
-
   const {
+    user,
+    handleDeleteQuote,
     register,
-    formState: { errors },
+    errors,
     handleSubmit,
-  } = useForm<AddQuoteInputs>({
-    mode: 'onChange',
-  });
-
-  const { mutate } = useMutation({
-    mutationFn: (formData: FormData) =>
-      updateQuote(props.id as string, formData),
-    onSuccess: () => {
-      console.log('successfully added');
-      queryClient.invalidateQueries({
-        queryKey: ['movie'],
-      });
-      props.onClose();
-    },
-    onError: (e) => console.log('failed to add', e),
-  });
-
-  const { data: quote } = useQuery({
-    queryKey: ['quote', props.id],
-    queryFn: () => viewQuote(props.id),
-  });
-
-  useEffect(() => {
-    if (quote) {
-      setImagePreview(quote.image);
-    }
-  }, [quote]);
-
-  const [imagePreview, setImagePreview] = useState<string | null>(quote?.image);
-  const [imageFile, setImageFile] = useState<File | null>(null);
-  const imageInputRef = useRef<HTMLInputElement | null>(null);
-
-  const handleImageChange = (file?: File) => {
-    const selectedFile = file ?? imageInputRef.current?.files?.[0] ?? null;
-    if (selectedFile) {
-      setImageFile(selectedFile);
-      setImagePreview(URL.createObjectURL(selectedFile));
-    }
-  };
-
-  const onSubmit = (data: AddQuoteInputs) => {
-    const formData = new FormData();
-
-    formData.append('text[en]', data.quote_eng);
-    formData.append('text[ka]', data.quote_geo);
-    formData.append('movie_id', quote.movie_id);
-
-    if (imageFile) {
-      formData.append('image', imageFile);
-    }
-
-    mutate(formData);
-  };
+    imagePreview,
+    imageInputRef,
+    handleImageChange,
+    onSubmit,
+  } = useEditQuote(props.id, props.onClose);
 
   return (
     <>

@@ -1,3 +1,4 @@
+import { QUERY_KEYS } from '@/config/queryKeys';
 import { likeQuote } from '@/services/http';
 import { Quote } from '@/types/dataTypes';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -11,8 +12,8 @@ const QuoteReactionBar: FC<{
   const { mutate } = useMutation({
     mutationFn: () => likeQuote(props.quote.id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['quote'] });
-      queryClient.invalidateQueries({ queryKey: ['movie'] });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.justQuote });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.justMovie });
     },
   });
 

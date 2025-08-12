@@ -1,3 +1,4 @@
+import { QUERY_KEYS } from '@/config/queryKeys';
 import { commentOnQuote } from '@/services/http';
 import { CommentType } from '@/types/formTypes';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -10,8 +11,8 @@ export const useComment = (id: string) => {
   const { mutate } = useMutation({
     mutationFn: (data: CommentType) => commentOnQuote(id, data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['quote'] });
-      queryClient.invalidateQueries({ queryKey: ['movie'] });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.justQuote });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.justMovie });
     },
   });
 

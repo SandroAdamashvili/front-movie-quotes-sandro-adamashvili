@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { AddMovieInputs } from '@/types/formTypes';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { addMovie } from '@/services/http';
+import { QUERY_KEYS } from '@/config/queryKeys';
 
 export const useAddMovie = (onClose: () => void) => {
   const { user } = useUser();
@@ -26,7 +27,7 @@ export const useAddMovie = (onClose: () => void) => {
     onSuccess: () => {
       console.log('successfully added');
       queryClient.invalidateQueries({
-        queryKey: ['movies'],
+        queryKey: QUERY_KEYS.justMovies,
       });
       onClose();
     },

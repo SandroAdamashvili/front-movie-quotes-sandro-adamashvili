@@ -1,3 +1,4 @@
+import { QUERY_KEYS } from '@/config/queryKeys';
 import { getGenres } from '@/services/http';
 import { useQuery } from '@tanstack/react-query';
 import { FC } from 'react';
@@ -10,7 +11,7 @@ type GenresDropdownProps = {
 
 const GenresDropdown: FC<GenresDropdownProps> = ({ setValue, watch }) => {
   const { data: genres } = useQuery({
-    queryKey: ['genres'],
+    queryKey: QUERY_KEYS.genres,
     queryFn: getGenres,
   });
 

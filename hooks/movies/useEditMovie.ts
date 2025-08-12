@@ -5,6 +5,7 @@ import { AddMovieInputs } from '@/types/formTypes';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { updateMovie } from '@/services/http';
 import { useRouter } from 'next/router';
+import { QUERY_KEYS } from '@/config/queryKeys';
 
 export const useEditMovie = (onClose: () => void, movie: any) => {
   const { user } = useUser();
@@ -29,7 +30,9 @@ export const useEditMovie = (onClose: () => void, movie: any) => {
     mutationFn: (formData: FormData) => updateMovie(id as string, formData),
     onSuccess: () => {
       console.log('successfully updated');
-      queryClient.invalidateQueries({ queryKey: ['movie', id] });
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.movieId(id as string),
+      });
       onClose();
     },
     onError: (e) => console.log('failed to update', e),

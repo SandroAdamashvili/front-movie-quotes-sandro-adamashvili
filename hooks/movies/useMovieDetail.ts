@@ -23,7 +23,7 @@ export const useMovieDetail = () => {
   });
 
   const { data: movieObj } = useQuery({
-    queryKey: ['movie', id],
+    queryKey: QUERY_KEYS.movieId(id as string),
     queryFn: () => getMovieObj(id as string),
     enabled: !!id,
   });

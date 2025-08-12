@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { addQuote } from '@/services/http';
 import { AddQuoteInputs } from '@/types/formTypes';
+import { QUERY_KEYS } from '@/config/queryKeys';
 
 export const useAddQuote = (id: string, onClose: () => void) => {
   const { user } = useUser();
@@ -25,7 +26,7 @@ export const useAddQuote = (id: string, onClose: () => void) => {
     onSuccess: () => {
       console.log('successfully added');
       queryClient.invalidateQueries({
-        queryKey: ['movie'],
+        queryKey: QUERY_KEYS.justMovie,
       });
       onClose();
     },
