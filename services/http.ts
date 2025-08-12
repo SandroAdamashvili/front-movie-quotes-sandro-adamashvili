@@ -149,3 +149,11 @@ export const updateQuote = async (id: string, data: FormData) => {
 
   await api.post(`/api/quotes/${id}/edit`, data);
 };
+
+export const likeQuote = async (id: string) => {
+  await api.post(`/api/quotes/${id}/likes`);
+};
+
+export const commentOnQuote = async (id: string, data: { text: string }) => {
+  await api.post(`/api/quotes/${id}/comments`, data);
+};

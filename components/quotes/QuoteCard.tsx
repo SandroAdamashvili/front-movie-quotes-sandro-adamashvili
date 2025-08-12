@@ -1,16 +1,10 @@
-import { Quote } from '@/types/dataTypes';
 import Image from 'next/image';
-import { Dispatch, FC, SetStateAction } from 'react';
+import { FC } from 'react';
 import QuoteCardMenu from './QuoteCardMenu';
 import QuoteReactionBar from './QuoteReactionBar';
-import { QuoteModal } from '@/types/props';
+import { QuoteCardProps } from '@/types/props';
 
-const QuoteCard: FC<{
-  quote: Quote;
-  setQuoteModal: Dispatch<SetStateAction<QuoteModal>>;
-  quoteMenuId: string | null;
-  setQuoteMenuId: Dispatch<SetStateAction<string | null>>;
-}> = (props) => {
+const QuoteCard: FC<QuoteCardProps> = (props) => {
   return (
     <li className='bg-[#11101A] px-8 py-6 w-202.25 flex flex-col gap-6 rounded-[0.625rem] relative'>
       <div className='absolute right-8 top-6'>
@@ -47,7 +41,7 @@ const QuoteCard: FC<{
         </p>
       </div>
       <span className='w-full border-t border-[#EFEFEF33]' />
-      <QuoteReactionBar />
+      <QuoteReactionBar quote={props.quote} />
     </li>
   );
 };

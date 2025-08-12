@@ -1,14 +1,11 @@
 import Image from 'next/image';
-import { Dispatch, FC, SetStateAction } from 'react';
+import { FC } from 'react';
 import QuoteReactionBar from './QuoteReactionBar';
-import { QuoteModal } from '@/types/props';
+import { ViewQuoteModalProps } from '@/types/props';
 import { useViewQuote } from '@/hooks/quotes/useViewQuote';
+import CommentsSection from './CommentsSection';
 
-const ViewQuoteModal: FC<{
-  id: string;
-  onClose: () => void;
-  setQuoteModal: Dispatch<SetStateAction<QuoteModal>>;
-}> = (props) => {
+const ViewQuoteModal: FC<ViewQuoteModalProps> = (props) => {
   const { user, handleDeleteQuote, quote } = useViewQuote(props.id);
 
   return (
@@ -72,21 +69,9 @@ const ViewQuoteModal: FC<{
               className='rounded-[0.625rem] mb-8 w-224.25 h-128.25 object-cover'
             />
             <div className='mb-11'>
-              <QuoteReactionBar />
+              <QuoteReactionBar quote={quote} />
             </div>
-            <div className='flex flex-row gap-6 items-center'>
-              <Image
-                src={user?.avatar || ''}
-                alt='user avatar'
-                width={52}
-                height={52}
-                className='rounded-full'
-              />
-              <input
-                placeholder='Write a comment'
-                className='w-full px-6.75 py-2.75 text-xl bg-[#24222F] rounded-[0.625rem] focus:outline-none'
-              />
-            </div>
+            <CommentsSection quote={quote} user={user} />
           </div>
         </div>
       </div>
