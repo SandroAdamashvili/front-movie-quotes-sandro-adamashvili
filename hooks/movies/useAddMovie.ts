@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { AddMovieInputs } from '@/types/formTypes';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { addMovie } from '@/services/http';
+import { QUERY_KEYS } from '@/config/queryKeys';
 
 export const useAddMovie = (onClose: () => void) => {
   const { user } = useUser();
@@ -26,7 +27,7 @@ export const useAddMovie = (onClose: () => void) => {
     onSuccess: () => {
       console.log('successfully added');
       queryClient.invalidateQueries({
-        queryKey: ['movies'],
+        queryKey: QUERY_KEYS.justMovies,
       });
       onClose();
     },
@@ -34,11 +35,13 @@ export const useAddMovie = (onClose: () => void) => {
   });
 
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
   const imageInputRef = useRef<HTMLInputElement | null>(null);
 
   const handleImageChange = (file?: File) => {
-    const selectedFile = file || imageInputRef.current?.files?.[0] || undefined;
+    const selectedFile = file ?? imageInputRef.current?.files?.[0] ?? null;
     if (selectedFile) {
+      setImageFile(selectedFile);
       setImagePreview(URL.createObjectURL(selectedFile));
     }
   };
@@ -58,9 +61,8 @@ export const useAddMovie = (onClose: () => void) => {
       formData.append('genres[]', genre);
     });
 
-    const file = imageInputRef.current?.files?.[0];
-    if (file) {
-      formData.append('poster', file);
+    if (imageFile) {
+      formData.append('poster', imageFile);
     }
 
     mutate(formData);

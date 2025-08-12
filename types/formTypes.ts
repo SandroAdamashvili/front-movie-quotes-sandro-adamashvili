@@ -43,3 +43,10 @@ export type AddMovieInputs = {
   description_eng: string;
   description_geo: string;
 };
+
+export type AddQuoteInputs = {
+  quote_eng: string;
+  quote_geo: string;
+};
+
+export type CommentType = { text: string };

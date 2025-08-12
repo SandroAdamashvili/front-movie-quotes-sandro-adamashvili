@@ -14,6 +14,7 @@ import {
 } from 'react-hook-form';
 import { User } from './contextTypes';
 import { ProfileInputs } from './formTypes';
+import { Quote } from './dataTypes';
 
 export type MovieSlideProps = {
   image: string;
@@ -90,9 +91,34 @@ export type MovieSearchProps = {
   setSearchValue: Dispatch<SetStateAction<string>>;
 };
 
-export type MovieImageUploadProps = {
+export type ImageUploadProps = {
   imagePreview: string | null;
   // eslint-disable-next-line @/no-unused-vars
   handleImageChange: (file?: File) => void;
   imageInputRef: RefObject<HTMLInputElement | null>;
+};
+
+export type QuoteModal = {
+  modal: 'view' | 'edit' | 'add' | null;
+  id?: string | null;
+};
+
+export type QuoteTextInputProps = {
+  placeholder: string;
+  lang: string;
+  errorName?: FieldError;
+  value?: string;
+};
+
+export type ViewQuoteModalProps = {
+  id: string;
+  onClose: () => void;
+  setQuoteModal: Dispatch<SetStateAction<QuoteModal>>;
+};
+
+export type QuoteCardProps = {
+  quote: Quote;
+  setQuoteModal: Dispatch<SetStateAction<QuoteModal>>;
+  quoteMenuId: string | null;
+  setQuoteMenuId: Dispatch<SetStateAction<string | null>>;
 };

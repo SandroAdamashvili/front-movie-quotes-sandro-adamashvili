@@ -1,3 +1,5 @@
+import { User } from './contextTypes';
+
 export type Movie = {
   id: string;
   title: string;
@@ -14,4 +16,16 @@ export type Quote = {
   movie_id: string;
   text: string;
   image: string;
+  likes_count: number;
+  comments_count: number;
+  has_liked: boolean;
+  comments: Comment[];
+};
+
+export type Comment = {
+  id: string;
+  user_id: string;
+  quote_id: string;
+  text: string;
+  user: User;
 };

@@ -1,0 +1,103 @@
+import { FC } from 'react';
+import QuoteTextInput from './QuoteTextInput';
+import MainButton from '../shared/MainButton';
+import Image from 'next/image';
+import QuoteImageUpload from './QuoteImageUpload';
+import { useEditQuote } from '@/hooks/quotes/useEditQuote';
+
+const EditQuoteModal: FC<{
+  onClose: () => void;
+  id: string;
+}> = (props) => {
+  const {
+    user,
+    handleDeleteQuote,
+    register,
+    errors,
+    handleSubmit,
+    imagePreview,
+    imageInputRef,
+    handleImageChange,
+    onSubmit,
+  } = useEditQuote(props.id, props.onClose);
+
+  return (
+    <>
+      <div className='fixed inset-0 bg-black/50 z-30' onClick={props.onClose} />
+      <div className='fixed flex justify-center items-start z-40 left-1/2 -translate-x-1/2 overflow-y-auto max-h-screen'>
+        <div className='w-240 bg-[#11101A] rounded-xl py-8 mb-40 animate-fade-up animate-once animate-duration-300'>
+          <div className='flex flex-row justify-between items-center px-8 mb-6'>
+            <button
+              className='flex flex-row gap-2 items-center'
+              onClick={() => {
+                handleDeleteQuote(props.id);
+                props.onClose();
+              }}
+            >
+              <i className='bi bi-trash3 text-xl'></i>
+              <p>Delete</p>
+            </button>
+            <h1 className='text-2xl font-medium'>Edit Quote</h1>
+            <button onClick={props.onClose}>
+              <i className='bi bi-x text-[2rem] text-[#CED4DA]'></i>
+            </button>
+          </div>
+          <div className='w-full border-t border-[#EFEFEF33] mb-7.5' />
+          <div className='px-8'>
+            <div className='flex flex-row gap-4 items-center text-xl mb-7'>
+              <Image
+                src={user?.avatar || ''}
+                alt='user avatar'
+                width={60}
+                height={60}
+                className='rounded-full'
+              />
+              <p>{user?.name}</p>
+            </div>
+            <form className='mt-7.5' onSubmit={handleSubmit(onSubmit)}>
+              <QuoteTextInput
+                placeholder='"Quote in English."'
+                lang='Eng'
+                errorName={errors.quote_eng}
+                {...register('quote_eng', {
+                  required: 'Quote in English is required',
+                  pattern: {
+                    value:
+                      /^[A-Za-z0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
+                    message: 'Please enter only English letters',
+                  },
+                })}
+              />
+              <QuoteTextInput
+                placeholder='“ციტატა ქართულ ენაზე”'
+                lang='ქარ'
+                errorName={errors.quote_geo}
+                {...register('quote_geo', {
+                  required: 'Quote in Georgian is required',
+                  pattern: {
+                    value:
+                      /^[\u10A0-\u10FF0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
+                    message: 'Please enter only Georgian letters',
+                  },
+                })}
+              />
+              <div className='mt-5.5'>
+                <QuoteImageUpload
+                  handleImageChange={handleImageChange}
+                  imageInputRef={imageInputRef}
+                  imagePreview={imagePreview}
+                />
+              </div>
+
+              <div className='mt-15'>
+                <MainButton btnText='Save changes' />
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default EditQuoteModal;

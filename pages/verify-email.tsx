@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { verifyEmail } from '@/services/http';
 import { useUser } from '@/store/UserContext';
 import { AxiosError } from 'axios';
+import { QUERY_KEYS } from '@/config/queryKeys';
 
 const VerifyEmail = () => {
   const router = useRouter();
@@ -12,7 +13,7 @@ const VerifyEmail = () => {
   const { id, hash, expires, signature } = router.query;
 
   const query = useQuery({
-    queryKey: ['verify-email', id, hash],
+    queryKey: QUERY_KEYS.verifyEmail(id as string, hash as string),
     queryFn: () => {
       if (
         typeof id !== 'string' ||

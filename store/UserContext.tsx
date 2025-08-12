@@ -1,4 +1,5 @@
 import Loader from '@/components/shared/Loader';
+import { QUERY_KEYS } from '@/config/queryKeys';
 import { getUser, logout } from '@/services/http';
 import { UserContextType } from '@/types/contextTypes';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -16,14 +17,14 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
     isLoading,
     refetch,
   } = useQuery({
-    queryKey: ['user'],
+    queryKey: QUERY_KEYS.user,
     queryFn: getUser,
     retry: false,
   });
 
   const logoutUser = () => {
     logout();
-    queryClient.removeQueries({ queryKey: ['user'] });
+    queryClient.removeQueries({ queryKey: QUERY_KEYS.user });
     router.push('/');
   };
 

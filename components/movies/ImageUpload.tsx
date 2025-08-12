@@ -1,15 +1,14 @@
-import { useMovieImageUpload } from '@/hooks/movies/useMovieImageUpload';
-import { MovieImageUploadProps } from '@/types/props';
+import { useImageUpload } from '@/hooks/movies/useImageUpload';
+import { ImageUploadProps } from '@/types/props';
 import Image from 'next/image';
 import { FC } from 'react';
 
-const MovieImageUpload: FC<MovieImageUploadProps> = ({
+const ImageUpload: FC<ImageUploadProps> = ({
   imagePreview,
   handleImageChange,
   imageInputRef,
 }) => {
-  const { handleDragOver, handleDrop, triggerFileInput } = useMovieImageUpload(
-    imagePreview,
+  const { handleDragOver, handleDrop, triggerFileInput } = useImageUpload(
     handleImageChange,
     imageInputRef,
   );
@@ -25,7 +24,7 @@ const MovieImageUpload: FC<MovieImageUploadProps> = ({
           <>
             <Image
               src={imagePreview}
-              alt='Movie image'
+              alt='image'
               width={433}
               height={147}
               className='object-cover w-108.25 h-36.75'
@@ -33,7 +32,7 @@ const MovieImageUpload: FC<MovieImageUploadProps> = ({
             <div className='flex flex-col gap-4 items-center'>
               <p className='mb-1 text-[#DDCCAA] font-bold'>Replace photo</p>
               <div className='flex flex-row gap-2 items-center'>
-                <i className='bi bi-camera text-2xl'></i>
+                <i className='bi bi-camera text-2xl pt-1'></i>
                 <p className='text-xl'>Drag & drop your image here or</p>
               </div>
               <button
@@ -46,9 +45,9 @@ const MovieImageUpload: FC<MovieImageUploadProps> = ({
             </div>
           </>
         ) : (
-          <>
+          <div className='flex flex-row gap-4 items-center'>
             <div className='flex flex-row gap-2 items-center'>
-              <i className='bi bi-camera text-2xl'></i>
+              <i className='bi bi-camera text-2xl pt-1'></i>
               <p className='text-xl'>Drag & drop your image here or</p>
             </div>
             <button
@@ -58,7 +57,7 @@ const MovieImageUpload: FC<MovieImageUploadProps> = ({
             >
               Choose file
             </button>
-          </>
+          </div>
         )}
         <input
           type='file'
@@ -72,4 +71,4 @@ const MovieImageUpload: FC<MovieImageUploadProps> = ({
   );
 };
 
-export default MovieImageUpload;
+export default ImageUpload;

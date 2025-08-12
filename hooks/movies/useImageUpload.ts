@@ -1,7 +1,6 @@
 import { RefObject, useCallback } from 'react';
 
-export const useMovieImageUpload = (
-  imagePreview: string | null,
+export const useImageUpload = (
   // eslint-disable-next-line @/no-unused-vars
   handleImageChange: (file?: File) => void,
   imageInputRef: RefObject<HTMLInputElement | null>,

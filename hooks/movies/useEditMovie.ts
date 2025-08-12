@@ -5,6 +5,7 @@ import { AddMovieInputs } from '@/types/formTypes';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { updateMovie } from '@/services/http';
 import { useRouter } from 'next/router';
+import { QUERY_KEYS } from '@/config/queryKeys';
 
 export const useEditMovie = (onClose: () => void, movie: any) => {
   const { user } = useUser();
@@ -29,18 +30,22 @@ export const useEditMovie = (onClose: () => void, movie: any) => {
     mutationFn: (formData: FormData) => updateMovie(id as string, formData),
     onSuccess: () => {
       console.log('successfully updated');
-      queryClient.invalidateQueries({ queryKey: ['movie', id] });
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.movieId(id as string),
+      });
       onClose();
     },
     onError: (e) => console.log('failed to update', e),
   });
 
   const [imagePreview, setImagePreview] = useState<string | null>(movie.poster);
+  const [imageFile, setImageFile] = useState<File | null>(null);
   const imageInputRef = useRef<HTMLInputElement | null>(null);
 
   const handleImageChange = (file?: File) => {
-    const selectedFile = file || imageInputRef.current?.files?.[0] || undefined;
+    const selectedFile = file ?? imageInputRef.current?.files?.[0] ?? null;
     if (selectedFile) {
+      setImageFile(selectedFile);
       setImagePreview(URL.createObjectURL(selectedFile));
     }
   };
@@ -60,9 +65,8 @@ export const useEditMovie = (onClose: () => void, movie: any) => {
       formData.append('genres[]', genre);
     });
 
-    const file = imageInputRef.current?.files?.[0];
-    if (file) {
-      formData.append('poster', file);
+    if (imageFile) {
+      formData.append('poster', imageFile);
     }
 
     for (const pair of formData.entries()) {
