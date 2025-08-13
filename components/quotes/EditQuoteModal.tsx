@@ -11,6 +11,7 @@ const EditQuoteModal: FC<{
 }> = (props) => {
   const {
     user,
+    quote,
     handleDeleteQuote,
     register,
     errors,
@@ -59,6 +60,7 @@ const EditQuoteModal: FC<{
                 placeholder='"Quote in English."'
                 lang='Eng'
                 errorName={errors.quote_eng}
+                value={quote?.text.en}
                 {...register('quote_eng', {
                   required: 'Quote in English is required',
                   pattern: {
@@ -72,6 +74,7 @@ const EditQuoteModal: FC<{
                 placeholder='“ციტატა ქართულ ენაზე”'
                 lang='ქარ'
                 errorName={errors.quote_geo}
+                value={quote?.text.ka}
                 {...register('quote_geo', {
                   required: 'Quote in Georgian is required',
                   pattern: {
