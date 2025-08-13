@@ -6,7 +6,7 @@ import { addQuote } from '@/services/http';
 import { AddQuoteInputs } from '@/types/formTypes';
 import { QUERY_KEYS } from '@/config/queryKeys';
 
-export const useAddQuote = (id: string, onClose: () => void) => {
+export const useAddQuote = (onClose: () => void, id?: string) => {
   const { user } = useUser();
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -28,6 +28,9 @@ export const useAddQuote = (id: string, onClose: () => void) => {
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.justMovie,
       });
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.justQuotes,
+      });
       onClose();
     },
     onError: (e) => console.log('failed to add', e),
@@ -46,13 +49,17 @@ export const useAddQuote = (id: string, onClose: () => void) => {
 
     formData.append('text[en]', data.quote_eng);
     formData.append('text[ka]', data.quote_geo);
-    formData.append('movie_id', id);
+    if (id) {
+      formData.append('movie_id', id);
+    }
 
     if (imageFile) {
       formData.append('image', imageFile);
     }
 
-    mutate(formData);
+    if (id) {
+      mutate(formData);
+    }
   };
 
   return {

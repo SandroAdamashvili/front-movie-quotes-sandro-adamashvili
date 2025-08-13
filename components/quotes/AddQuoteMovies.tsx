@@ -1,0 +1,52 @@
+import { QUERY_KEYS } from '@/config/queryKeys';
+import { getMovies } from '@/services/http';
+import { Movie } from '@/types/dataTypes';
+import { useQuery } from '@tanstack/react-query';
+import { useRouter } from 'next/router';
+import { Dispatch, FC, SetStateAction, useState } from 'react';
+
+const AddQuoteMovies: FC<{
+  setMovie: Dispatch<SetStateAction<Movie | null>>;
+}> = (props) => {
+  const { locale } = useRouter();
+  const [movieSelectOpen, setMovieSelectOpen] = useState(false);
+
+  const { data } = useQuery({
+    queryKey: QUERY_KEYS.movies(locale as string, ''),
+    queryFn: () => getMovies(locale as string),
+  });
+
+  return (
+    <div
+      className='w-full flex flex-row items-center justify-between px-6 py-5 mt-5.5 relative bg-black'
+      onClick={() => setMovieSelectOpen((prev) => !prev)}
+    >
+      <div className='flex-1 flex flex-row gap-3 items-center'>
+        <i className='bi bi-camera-reels text-[2rem]'></i>
+        <p className='text-2xl'>Choose movie</p>
+      </div>
+      <i
+        className={`bi ${movieSelectOpen ? 'bi-caret-up-fill' : 'bi-caret-down-fill'} text-2xl`}
+      ></i>
+      {movieSelectOpen && (
+        <div className='absolute w-full left-0 top-25 px-6 py-5 bg-black flex flex-col gap-4 h-40 overflow-y-auto text-lg'>
+          {data &&
+            data.movies.map((movie: Movie) => (
+              <div
+                key={movie.id}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  props.setMovie(movie);
+                  setMovieSelectOpen(false);
+                }}
+              >
+                {movie.title}
+              </div>
+            ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default AddQuoteMovies;

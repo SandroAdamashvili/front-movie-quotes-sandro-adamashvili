@@ -22,9 +22,9 @@ const CommentsSection: FC<{ quote: Quote; user: User | null }> = ({
               height={52}
               className='w-13 h-13 rounded-full'
             />
-            <div className='w-full flex flex-col'>
+            <div className='w-full flex flex-col break-all'>
               <p className='text-xl font-medium py-2.75'>{comment.user.name}</p>
-              <p className='text-xl mb-6'>{comment.text}</p>
+              <p className='text-xl mb-6 break-words'>{comment.text}</p>
               <div className='border-t border-[#EFEFEF4D]' />
             </div>
           </li>

@@ -4,10 +4,16 @@ export const QUERY_KEYS = {
     ['movies', locale, search] as const,
   movie: (id: string, locale: string) => ['movie', id, locale],
   quote: (id: string) => ['quote', id],
+  quotes: (locale: string, debouncedSearch: string) => [
+    'quotes',
+    locale,
+    debouncedSearch,
+  ],
   verifyEmail: (id: string, hash: string) => ['verify-email', id, hash],
   genres: ['genres'],
   movieId: (id: string) => ['movie', id],
   justMovies: ['movies'],
   justMovie: ['movie'],
   justQuote: ['quote'],
+  justQuotes: ['quotes'],
 };

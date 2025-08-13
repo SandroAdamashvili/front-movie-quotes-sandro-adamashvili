@@ -71,6 +71,7 @@ export const useEditQuote = (id: string, onClose: () => void) => {
 
   return {
     user,
+    quote,
     handleDeleteQuote,
     register,
     errors,

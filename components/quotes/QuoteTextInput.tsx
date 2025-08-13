@@ -5,6 +5,7 @@ const QuoteTextInput: FC<QuoteTextInputProps> = ({
   placeholder,
   lang,
   errorName,
+  value,
   ...props
 }) => {
   return (
@@ -13,6 +14,7 @@ const QuoteTextInput: FC<QuoteTextInputProps> = ({
         <textarea
           placeholder={placeholder}
           className='text-2xl italic w-full text-wrap break-words focus:outline-none placeholder:text-white resize-none'
+          defaultValue={value}
           {...props}
         />
         <p className='text-xl text-[#6C757D]'>{lang}</p>
