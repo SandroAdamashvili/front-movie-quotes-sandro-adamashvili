@@ -157,3 +157,20 @@ export const likeQuote = async (id: string) => {
 export const commentOnQuote = async (id: string, data: { text: string }) => {
   await api.post(`/api/quotes/${id}/comments`, data);
 };
+
+export const getQuotes = async (
+  locale: string,
+  pageParam: number = 1,
+  search = '',
+) => {
+  const response = await api.get('/api/quotes', {
+    params: {
+      page: pageParam,
+      'filter[search]': search,
+    },
+    headers: {
+      'X-Locale': locale,
+    },
+  });
+  return response.data;
+};

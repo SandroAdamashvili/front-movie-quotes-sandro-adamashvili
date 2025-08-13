@@ -13,6 +13,7 @@ export const useComment = (id: string) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.justQuote });
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.justMovie });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.justQuotes });
     },
   });
 

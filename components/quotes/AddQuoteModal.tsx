@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, useState } from 'react';
 import MainButton from '../shared/MainButton';
 import Image from 'next/image';
 import { Movie } from '@/types/dataTypes';
@@ -6,8 +6,11 @@ import MovieGenres from '../movies/MovieGenres';
 import QuoteTextInput from './QuoteTextInput';
 import { useAddQuote } from '@/hooks/quotes/useAddQuote';
 import QuoteImageUpload from './QuoteImageUpload';
+import AddQuoteMovies from './AddQuoteMovies';
 
-const AddQuoteModal: FC<{ onClose: () => void; movie: Movie }> = (props) => {
+const AddQuoteModal: FC<{ onClose: () => void; movie?: Movie }> = (props) => {
+  const [movie, setMovie] = useState(props.movie || null);
+
   const {
     user,
     imagePreview,
@@ -17,7 +20,7 @@ const AddQuoteModal: FC<{ onClose: () => void; movie: Movie }> = (props) => {
     handleSubmit,
     handleImageChange,
     onSubmit,
-  } = useAddQuote(props.movie.id, props.onClose);
+  } = useAddQuote(props.onClose, movie?.id);
 
   return (
     <>
@@ -42,25 +45,27 @@ const AddQuoteModal: FC<{ onClose: () => void; movie: Movie }> = (props) => {
               />
               <p>{user?.name}</p>
             </div>
-            <div className='flex flex-row gap-6.75 items-center'>
-              <Image
-                src={props.movie.poster}
-                alt='movie poster'
-                width={290}
-                height={158}
-                className='rounded-xl'
-              />
-              <div className='flex flex-col gap-5'>
-                <h3 className='text-2xl text-[#DDCCAA] font-medium'>
-                  {props.movie.title} ({props.movie.release_year})
-                </h3>
-                <MovieGenres movie={props.movie} />
-                <div className='flex flex-row gap-2.5 items-center text-lg leading-[150%]'>
-                  <p className='text-[#CED4DA] font-bold'>Director:</p>
-                  <p className='font-medium'>{props.movie.director}</p>
+            {movie && (
+              <div className='flex flex-row gap-6.75 items-center'>
+                <Image
+                  src={movie.poster}
+                  alt='movie poster'
+                  width={290}
+                  height={158}
+                  className='rounded-xl h-39.5 object-cover'
+                />
+                <div className='flex flex-col gap-5'>
+                  <h3 className='text-2xl text-[#DDCCAA] font-medium'>
+                    {movie.title} ({movie.release_year})
+                  </h3>
+                  <MovieGenres movie={movie} />
+                  <div className='flex flex-row gap-2.5 items-center text-lg leading-[150%]'>
+                    <p className='text-[#CED4DA] font-bold'>Director:</p>
+                    <p className='font-medium'>{movie.director}</p>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
             <form className='mt-7.5' onSubmit={handleSubmit(onSubmit)}>
               <QuoteTextInput
                 placeholder='"Quote in English."'
@@ -95,6 +100,7 @@ const AddQuoteModal: FC<{ onClose: () => void; movie: Movie }> = (props) => {
                   imagePreview={imagePreview}
                 />
               </div>
+              {!props.movie && <AddQuoteMovies setMovie={setMovie} />}
 
               <div className='mt-15'>
                 <MainButton btnText='Add quote' />

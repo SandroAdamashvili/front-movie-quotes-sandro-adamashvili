@@ -14,6 +14,7 @@ const QuoteReactionBar: FC<{
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.justQuote });
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.justMovie });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.justQuotes });
     },
   });
 
@@ -25,9 +26,9 @@ const QuoteReactionBar: FC<{
       </div>
       <div className='flex flex-row gap-4 items-center'>
         <p className='text-xl'>{props.quote?.likes_count}</p>
-        <button onClick={() => mutate()}>
+        <button onClick={() => mutate()} className='text-[2rem] pt-1'>
           <i
-            className={`bi text-[2rem] pt-2 ${props.quote?.has_liked ? 'text-red-500 bi-heart-fill' : 'bi-heart'}`}
+            className={`bi ${props.quote?.has_liked ? 'text-red-500 bi-heart-fill' : 'bi-heart'}`}
           ></i>
         </button>
       </div>

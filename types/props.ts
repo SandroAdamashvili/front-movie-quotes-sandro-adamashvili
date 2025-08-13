@@ -122,3 +122,11 @@ export type QuoteCardProps = {
   quoteMenuId: string | null;
   setQuoteMenuId: Dispatch<SetStateAction<string | null>>;
 };
+
+export type DashboardHeaderProps = {
+  searchOpen: boolean;
+  setSearchOpen: Dispatch<SetStateAction<boolean>>;
+  searchValue: string;
+  setSearchValue: Dispatch<SetStateAction<string>>;
+  openAddQuoteModal: () => void;
+};
