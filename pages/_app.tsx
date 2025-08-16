@@ -5,10 +5,18 @@ import { useState } from 'react';
 import { UserProvider } from '@/store/UserContext';
 import { NextIntlClientProvider } from 'next-intl';
 import { useRouter } from 'next/router';
+import { configureEcho } from '@laravel/echo-react';
 
 export default function App({ Component, pageProps }: AppProps) {
   const [queryClient] = useState(() => new QueryClient());
   const router = useRouter();
+
+  configureEcho({
+    broadcaster: 'pusher',
+    key: process.env.NEXT_PUBLIC_PUSHER_APP_KEY,
+    cluster: process.env.NEXT_PUBLIC_PUSHER_APP_CLUSTER,
+    forceTLS: true,
+  });
 
   return (
     <NextIntlClientProvider
