@@ -1,19 +1,28 @@
 import { useComment } from '@/hooks/quotes/useComment';
 import { User } from '@/types/contextTypes';
 import { Comment, Quote } from '@/types/dataTypes';
+import { useEchoPublic } from '@laravel/echo-react';
 import Image from 'next/image';
-import { FC } from 'react';
+import { FC, useState } from 'react';
 
 const CommentsSection: FC<{ quote: Quote; user: User | null }> = ({
   quote,
   user,
 }) => {
   const { register, handleSubmit, onSubmit } = useComment(quote?.id);
+  const [comments, setComments] = useState([...quote?.comments]);
+
+  useEchoPublic(`quotes`, '.QuoteCommented', (event: any) => {
+    console.log('QuoteComment received:', event);
+    if (event.quote_id === quote.id && event.comments_count !== undefined) {
+      setComments((prev) => [...prev, event.comment]);
+    }
+  });
 
   return (
     <>
       <ol className='flex flex-col gap-6 mb-8'>
-        {quote?.comments.map((comment: Comment) => (
+        {comments.map((comment: Comment) => (
           <li key={comment.id} className='flex flex-row gap-6'>
             <Image
               src={comment.user.avatar}
