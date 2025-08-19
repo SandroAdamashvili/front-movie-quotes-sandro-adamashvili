@@ -5,7 +5,12 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   devIndicators: false,
   images: {
-    domains: ['lh3.googleusercontent.com', 'localhost', 'dummyimage.com'],
+    domains: [
+      'lh3.googleusercontent.com',
+      'localhost',
+      'dummyimage.com',
+      'movie-quotes.sandro-adamashvili.redberryinternship.ge',
+    ],
   },
   i18n: {
     locales: ['en', 'ka'],
