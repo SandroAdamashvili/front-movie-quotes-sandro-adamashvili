@@ -1,51 +1,13 @@
-import { likeQuote } from '@/services/http';
+import { useQuoteReaction } from '@/hooks/quotes/useQuoteReaction';
 import { Quote } from '@/types/dataTypes';
-import { useEchoPublic } from '@laravel/echo-react';
-import { useMutation } from '@tanstack/react-query';
-import { FC, useEffect, useState } from 'react';
+import { FC } from 'react';
 
 const QuoteReactionBar: FC<{
   quote: Quote;
 }> = (props) => {
-  const [likesCount, setLikesCount] = useState(props.quote.likes_count);
-  const [commentsCount, setCommentsCount] = useState(
-    props.quote.comments_count,
+  const { likesCount, commentsCount, handleLike, hasLiked } = useQuoteReaction(
+    props.quote,
   );
-  const [hasLiked, setHasLiked] = useState(props.quote.has_liked);
-
-  const { mutate } = useMutation({
-    mutationFn: () => likeQuote(props.quote.id),
-    onError: () => {
-      setLikesCount(props.quote.likes_count);
-      setHasLiked(props.quote.has_liked);
-    },
-  });
-
-  useEchoPublic(`quotes`, ['.QuoteLiked', '.QuoteCommented'], (event: any) => {
-    console.log('QuoteLiked received:', event);
-    if (event.quote_id === props.quote.id && event.likes_count !== undefined) {
-      setLikesCount(event.likes_count);
-    }
-    if (
-      event.quote_id === props.quote.id &&
-      event.comments_count !== undefined
-    ) {
-      setCommentsCount(event.comments_count);
-    }
-  });
-
-  useEffect(() => {
-    setLikesCount(props.quote.likes_count);
-    setHasLiked(props.quote.has_liked);
-  }, [props.quote.likes_count, props.quote.has_liked]);
-
-  const handleLike = () => {
-    setLikesCount((prev) => {
-      return hasLiked ? prev - 1 : prev + 1;
-    });
-    setHasLiked((prev) => !prev);
-    mutate();
-  };
 
   return (
     <div className='flex flex-row gap-8 items-center'>

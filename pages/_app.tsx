@@ -6,6 +6,7 @@ import { UserProvider } from '@/store/UserContext';
 import { NextIntlClientProvider } from 'next-intl';
 import { useRouter } from 'next/router';
 import { configureEcho } from '@laravel/echo-react';
+import { api } from '@/services/axios';
 
 export default function App({ Component, pageProps }: AppProps) {
   const [queryClient] = useState(() => new QueryClient());
@@ -16,6 +17,25 @@ export default function App({ Component, pageProps }: AppProps) {
     key: process.env.NEXT_PUBLIC_PUSHER_APP_KEY,
     cluster: process.env.NEXT_PUBLIC_PUSHER_APP_CLUSTER,
     forceTLS: true,
+    authorizer: (channel) => {
+      return {
+        authorize: (socketId, callback) => {
+          api
+            .post('/api/broadcasting/auth', {
+              socket_id: socketId,
+              channel_name: channel.name,
+            })
+
+            .then((response) => {
+              callback(null, response.data);
+            })
+
+            .catch((error) => {
+              callback(error, null);
+            });
+        },
+      };
+    },
   });
 
   return (

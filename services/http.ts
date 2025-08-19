@@ -174,3 +174,16 @@ export const getQuotes = async (
   });
   return response.data;
 };
+
+export const getNotifications = async (id: string) => {
+  const response = await api.get(`/api/users/${id}/notifications`);
+  return response.data;
+};
+
+export const readNotification = async (id: string) => {
+  await api.patch(`/api/notifications/${id}/read`);
+};
+
+export const readAllNotifications = async () => {
+  await api.patch(`/api/notifications/read-all`);
+};
