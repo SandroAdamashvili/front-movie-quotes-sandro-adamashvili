@@ -9,6 +9,7 @@ export const QUERY_KEYS = {
     locale,
     debouncedSearch,
   ],
+  notifications: (id: string) => ['notifications', id],
   verifyEmail: (id: string, hash: string) => ['verify-email', id, hash],
   genres: ['genres'],
   movieId: (id: string) => ['movie', id],
@@ -16,4 +17,5 @@ export const QUERY_KEYS = {
   justMovie: ['movie'],
   justQuote: ['quote'],
   justQuotes: ['quotes'],
+  justNotifications: ['notifications'],
 };

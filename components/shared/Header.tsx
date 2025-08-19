@@ -5,6 +5,7 @@ import { useUser } from '@/store/UserContext';
 import Loader from './Loader';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
+import QuoteNotifications from '../quotes/QuoteNotifications';
 
 const Header: FC<{
   setAuthModal?: Dispatch<SetStateAction<AuthModalType>>;
@@ -27,6 +28,8 @@ const Header: FC<{
       {isLoading && <Loader />}
       <h4 className='text-[#DDCCAA] font-medium'>MOVIE QUOTES</h4>
       <div className='flex flex-row gap-4 items-center'>
+        <QuoteNotifications id={`${user?.id}`} />
+
         <div
           className='flex flex-row gap-2 items-center px-5.5 py-1.75 relative hover:cursor-pointer'
           onClick={() => setLangModalOpen((prev) => !prev)}

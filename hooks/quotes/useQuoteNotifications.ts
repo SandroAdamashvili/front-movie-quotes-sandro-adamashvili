@@ -1,0 +1,75 @@
+import {
+  getNotifications,
+  readAllNotifications,
+  readNotification,
+} from '@/services/http';
+import { useEcho } from '@laravel/echo-react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useEffect, useState } from 'react';
+import { QuoteModal } from '@/types/props';
+import { QUERY_KEYS } from '@/config/queryKeys';
+import relativeTime from 'dayjs/plugin/relativeTime';
+import dayjs from 'dayjs';
+import { Notification } from '@/types/dataTypes';
+
+export const useQuoteNotifications = (id: string) => {
+  const queryClient = useQueryClient();
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [quoteModal, setQuoteModal] = useState<QuoteModal>({
+    modal: null,
+    id: null,
+  });
+
+  const { data } = useQuery({
+    queryKey: QUERY_KEYS.notifications(id),
+    queryFn: () => getNotifications(id),
+  });
+
+  const { mutate: markRead } = useMutation({
+    mutationFn: readNotification,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.justNotifications });
+    },
+  });
+
+  const { mutate: markAllRead } = useMutation({
+    mutationFn: readAllNotifications,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.justNotifications });
+    },
+  });
+
+  const [notifications, setNotifications] = useState<Notification[]>([]);
+
+  useEffect(() => {
+    if (data) {
+      setNotifications(data);
+    }
+  }, [data]);
+
+  useEcho(
+    `notifications.${id}`,
+    '.QuoteNotification',
+    (event: any) => {
+      setNotifications((prev) => [event, ...prev]);
+    },
+    [id],
+  );
+
+  const handleQuoteModalClose = () => {
+    setQuoteModal({ modal: null, id: null });
+  };
+
+  dayjs.extend(relativeTime);
+
+  return {
+    notificationsOpen,
+    setNotificationsOpen,
+    quoteModal,
+    setQuoteModal,
+    markRead,
+    markAllRead,
+    notifications,
+    handleQuoteModalClose,
+  };
+};

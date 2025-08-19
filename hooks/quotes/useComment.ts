@@ -1,15 +1,20 @@
 import { QUERY_KEYS } from '@/config/queryKeys';
 import { commentOnQuote } from '@/services/http';
+import { User } from '@/types/contextTypes';
+import { Comment, Quote } from '@/types/dataTypes';
 import { CommentType } from '@/types/formTypes';
+import { useEchoPublic } from '@laravel/echo-react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
-export const useComment = (id: string) => {
+export const useComment = (quote: Quote, user: User | null) => {
   const queryClient = useQueryClient();
   const { register, handleSubmit, reset } = useForm<CommentType>();
+  const [comments, setComments] = useState<Comment[]>([]);
 
   const { mutate } = useMutation({
-    mutationFn: (data: CommentType) => commentOnQuote(id, data),
+    mutationFn: (data: CommentType) => commentOnQuote(quote.id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.justQuote });
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.justMovie });
@@ -22,5 +27,19 @@ export const useComment = (id: string) => {
     reset();
   };
 
-  return { register, handleSubmit, onSubmit };
+  useEffect(() => {
+    if (quote?.comments) {
+      setComments(quote.comments);
+    }
+  }, [quote?.comments]);
+
+  useEchoPublic(`quotes`, '.QuoteCommented', (event: any) => {
+    if (event.quote_id === quote.id && event.comments_count !== undefined) {
+      if (event.comment.user.id !== user?.id) {
+        setComments((prev) => [...prev, event.comment]);
+      }
+    }
+  });
+
+  return { register, handleSubmit, onSubmit, comments };
 };

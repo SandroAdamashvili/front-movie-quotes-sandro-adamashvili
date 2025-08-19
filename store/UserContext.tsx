@@ -20,6 +20,8 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
     queryKey: QUERY_KEYS.user,
     queryFn: getUser,
     retry: false,
+    refetchOnMount: false,
+    enabled: !queryClient.getQueryData(QUERY_KEYS.user),
   });
 
   const logoutUser = () => {

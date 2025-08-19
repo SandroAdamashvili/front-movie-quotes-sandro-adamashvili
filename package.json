@@ -9,10 +9,14 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@laravel/echo-react": "^2.2.0",
     "@tanstack/react-query": "^5.83.0",
     "axios": "^1.10.0",
+    "dayjs": "^1.11.13",
+    "laravel-echo": "^2.2.0",
     "next": "15.3.5",
     "next-intl": "^4.3.4",
+    "pusher-js": "^8.4.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hook-form": "^7.60.0",

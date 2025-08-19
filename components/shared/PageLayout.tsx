@@ -18,13 +18,15 @@ const PageLayout: FC<{ children: ReactNode }> = (props) => {
         <div className='flex flex-col gap-10 w-75 shrink-0'>
           <Link href='/profile'>
             <div className='flex flex-row gap-6'>
-              <Image
-                src={user ? `${user?.avatar}` : ''}
-                alt='user image'
-                width={60}
-                height={60}
-                className={`w-15 h-15 rounded-full border-2 ${router.pathname === '/profile' ? 'border-[#E31221]' : 'border-transparent'}`}
-              />
+              {user && (
+                <Image
+                  src={user ? `${user?.avatar}` : ''}
+                  alt='user image'
+                  width={60}
+                  height={60}
+                  className={`w-15 h-15 rounded-full border-2 ${router.pathname === '/profile' ? 'border-[#E31221]' : 'border-transparent'}`}
+                />
+              )}
               <div>
                 <h5 className='text-2xl leading-[150%]'>{user?.name}</h5>
                 <p className='text-[#CED4DA] leading-[150%]'>

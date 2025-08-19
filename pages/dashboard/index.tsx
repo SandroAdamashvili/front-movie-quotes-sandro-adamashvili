@@ -84,9 +84,7 @@ const Dashboard = () => {
                       className='h-125 object-cover rounded-[0.625rem] mb-6'
                     />
                     <QuoteReactionBar quote={quote} />
-                    {quote.comments.length > 0 && (
-                      <div className='w-full border-t border-[#EFEFEF4D] my-6' />
-                    )}
+                    <div className='w-full border-t border-[#EFEFEF4D] my-6' />
                     <CommentsSection quote={quote} user={user} />
                   </div>
                 ))}

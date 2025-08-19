@@ -29,3 +29,13 @@ export type Comment = {
   text: string;
   user: User;
 };
+
+export type Notification = {
+  id: string;
+  user_id: string;
+  quote_id: string;
+  read: boolean;
+  type: 'like' | 'comment';
+  actor: User;
+  created_at: string;
+};
