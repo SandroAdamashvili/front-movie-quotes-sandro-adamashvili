@@ -34,7 +34,6 @@ export const useComment = (quote: Quote, user: User | null) => {
   }, [quote?.comments]);
 
   useEchoPublic(`quotes`, '.QuoteCommented', (event: any) => {
-    console.log('QuoteComment received:', event);
     if (event.quote_id === quote.id && event.comments_count !== undefined) {
       if (event.comment.user.id !== user?.id) {
         setComments((prev) => [...prev, event.comment]);

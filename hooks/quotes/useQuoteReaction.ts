@@ -20,7 +20,6 @@ export const useQuoteReaction = (quote: Quote) => {
   });
 
   useEchoPublic(`quotes`, ['.QuoteLiked', '.QuoteCommented'], (event: any) => {
-    console.log('QuoteLiked received:', event);
     if (
       event.quote_id === quote.id &&
       event.likes_count !== undefined &&

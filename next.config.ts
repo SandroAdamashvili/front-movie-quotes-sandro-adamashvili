@@ -5,12 +5,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   devIndicators: false,
   images: {
-    domains: [
-      'lh3.googleusercontent.com',
-      'localhost',
-      'dummyimage.com',
-      'movie-quotes.sandro-adamashvili.redberryinternship.ge',
-    ],
+    domains: process.env.NEXT_PUBLIC_IMAGE_DOMAINS?.split(',') || [],
   },
   i18n: {
     locales: ['en', 'ka'],

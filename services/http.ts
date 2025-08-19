@@ -187,3 +187,14 @@ export const readNotification = async (id: string) => {
 export const readAllNotifications = async () => {
   await api.patch(`/api/notifications/read-all`);
 };
+
+export const authorizeChannel = async (
+  socketId: string,
+  channelName: string,
+) => {
+  const response = await api.post('/api/broadcasting/auth', {
+    socket_id: socketId,
+    channel_name: channelName,
+  });
+  return response.data;
+};

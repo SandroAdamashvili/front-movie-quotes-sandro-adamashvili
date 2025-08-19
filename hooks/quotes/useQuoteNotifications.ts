@@ -51,7 +51,6 @@ export const useQuoteNotifications = (id: string) => {
     `notifications.${id}`,
     '.QuoteNotification',
     (event: any) => {
-      console.log('notifiedd:', event);
       setNotifications((prev) => [event, ...prev]);
     },
     [id],

@@ -6,7 +6,7 @@ import { UserProvider } from '@/store/UserContext';
 import { NextIntlClientProvider } from 'next-intl';
 import { useRouter } from 'next/router';
 import { configureEcho } from '@laravel/echo-react';
-import { api } from '@/services/axios';
+import { authorizeChannel } from '@/services/http';
 
 export default function App({ Component, pageProps }: AppProps) {
   const [queryClient] = useState(() => new QueryClient());
@@ -20,16 +20,10 @@ export default function App({ Component, pageProps }: AppProps) {
     authorizer: (channel) => {
       return {
         authorize: (socketId, callback) => {
-          api
-            .post('/api/broadcasting/auth', {
-              socket_id: socketId,
-              channel_name: channel.name,
-            })
-
+          authorizeChannel(socketId, channel.name)
             .then((response) => {
               callback(null, response.data);
             })
-
             .catch((error) => {
               callback(error, null);
             });
