@@ -1,5 +1,4 @@
 import { Dispatch, FC, SetStateAction, useState } from 'react';
-import MainButton from './MainButton';
 import { AuthModalType } from '@/types/formTypes';
 import { useUser } from '@/store/UserContext';
 import Loader from './Loader';
@@ -23,15 +22,15 @@ const Header: FC<{
 
   return (
     <header
-      className={`${isLanding ? 'fixed' : 'bg-[#24222F]'} w-full flex flex-row items-center justify-between px-17.5 py-6 z-20`}
+      className={`${isLanding ? 'fixed' : 'bg-[#24222F]'} w-full flex flex-row items-center justify-between md:px-17.5 px-4 py-6 z-20`}
     >
       {isLoading && <Loader />}
       <h4 className='text-[#DDCCAA] font-medium'>MOVIE QUOTES</h4>
-      <div className='flex flex-row gap-4 items-center'>
-        <QuoteNotifications id={`${user?.id}`} />
+      <div className='flex flex-row md:gap-4 gap-2 items-center'>
+        {!isLanding && <QuoteNotifications id={`${user?.id}`} />}
 
         <div
-          className='flex flex-row gap-2 items-center px-5.5 py-1.75 relative hover:cursor-pointer'
+          className='flex flex-row gap-2 items-center px-5.5 py-1.75 md:text-base text-sm relative hover:cursor-pointer'
           onClick={() => setLangModalOpen((prev) => !prev)}
         >
           <p className='leading-[150%]'>
@@ -59,15 +58,16 @@ const Header: FC<{
         </div>
         {!user && (
           <>
-            <span>
-              <MainButton
-                isSmaller={true}
-                btnText={t('signup')}
+            <span className='md:w-27.25 w-20'>
+              <button
+                className='w-full leading-[150%] md:py-1.75 md:text-base text-sm py-1.25 md:px-4 px-3.5 bg-[#E31221] rounded-sm text-nowrap'
                 onClick={() => setAuthModal?.('signup')}
-              />
+              >
+                {t('signup')}
+              </button>
             </span>
             <button
-              className='leading-[150%] py-1.75 px-3.75 border border-white rounded-sm'
+              className='leading-[150%] md:py-1.75 py-1.25 md:px-6.25 px-4 border border-white rounded-sm md:text-base text-sm text-nowrap'
               onClick={() => setAuthModal?.('login')}
             >
               {t('login')}

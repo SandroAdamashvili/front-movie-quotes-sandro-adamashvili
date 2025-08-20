@@ -8,13 +8,13 @@ const MovieSlide: FC<MovieSlideProps> = (props) => {
       style={{ backgroundImage: props.image }}
     >
       <div className='w-full h-full flex flex-col justify-center bg-gradient-to-r from-black to-transparent'>
-        <div className='flex flex-row gap-4 ml-42.5'>
-          <span className='mt-10 w-13.25 h-0.5 border-y border-white' />
+        <div className='flex flex-row gap-4 md:ml-42.5 ml-8.75'>
+          <span className='mt-10 md:w-13.25 w-4.25 h-0.5 border-y border-white' />
           <div className='flex flex-col items-start gap-4'>
-            <h1 className='text-[3.125rem] leading-[150%] montserrat-bold whitespace-break-spaces'>
+            <h1 className='md:text-[3.125rem] text-xl leading-[150%] montserrat-bold whitespace-break-spaces'>
               {props.quote}
             </h1>
-            <h4 className='text-3xl text-[#D9D9D9] font-bold leading-[150%] whitespace-break-spaces'>
+            <h4 className='md:text-3xl text-base text-[#D9D9D9] font-bold leading-[150%] whitespace-break-spaces'>
               {props.movieName}
             </h4>
           </div>
