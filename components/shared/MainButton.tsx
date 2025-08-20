@@ -8,7 +8,7 @@ const MainButton: FC<MainButtonProps> = ({
 }) => {
   return (
     <button
-      className={`w-full leading-[150%] ${isSmaller ? 'py-1.75 text-base' : 'py-2.25 text-xl'} px-4 bg-[#E31221] rounded-sm`}
+      className={`w-full leading-[150%] ${isSmaller ? 'md:py-1.75 py-1.25' : 'md:py-2.25 py-1.75 md:text-xl text-base'} md:px-4 px-3.5 bg-[#E31221] rounded-sm text-nowrap`}
       onClick={onClick}
     >
       {btnText}
