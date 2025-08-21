@@ -25,12 +25,12 @@ const AddQuoteModal: FC<{ onClose: () => void; movie?: Movie }> = (props) => {
   return (
     <>
       <div className='fixed inset-0 bg-black/50 z-30' onClick={props.onClose} />
-      <div className='fixed flex justify-center items-start z-40 left-1/2 -translate-x-1/2 overflow-y-auto max-h-screen'>
-        <div className='w-240 bg-[#11101A] rounded-xl py-8 mb-40 animate-fade-up animate-once animate-duration-300'>
+      <div className='fixed flex justify-center items-start z-40 left-1/2 -translate-x-1/2 overflow-y-auto max-h-screen hide-scroll'>
+        <div className='w-screen min-h-screen h-full lg:h-fit lg:min-h-0 lg:w-240 bg-[#11101A] rounded-xl py-8 lg:mb-40 animate-fade-up animate-once animate-duration-300'>
           <div className='flex flex-row justify-center px-8 mb-6 relative'>
-            <h1 className='text-2xl font-medium'>Add Quote</h1>
+            <h1 className='text-xl md:text-2xl font-medium'>Add Quote</h1>
             <button onClick={props.onClose} className='absolute right-8'>
-              <i className='bi bi-x text-[2rem] text-[#CED4DA]'></i>
+              <i className='bi bi-x text-2xl md:text-[2rem] text-[#CED4DA]'></i>
             </button>
           </div>
           <div className='w-full border-t border-[#EFEFEF33] mb-7.5' />
@@ -41,32 +41,44 @@ const AddQuoteModal: FC<{ onClose: () => void; movie?: Movie }> = (props) => {
                 alt='user avatar'
                 width={60}
                 height={60}
-                className='rounded-full'
+                className='w-10 h-10 md:w-15 md:h-15 rounded-full'
               />
               <p>{user?.name}</p>
             </div>
             {movie && (
-              <div className='flex flex-row gap-6.75 items-center'>
+              <div className='flex flex-row gap-6.75 items-center bg-[#000000] sm:bg-transparent sm:p-0 px-2 py-4 w-full rounded-sm'>
                 <Image
                   src={movie.poster}
                   alt='movie poster'
                   width={290}
                   height={158}
-                  className='rounded-xl h-39.5 object-cover'
+                  className='rounded-xl h-20.5 sm:h-39.5 object-cover'
                 />
-                <div className='flex flex-col gap-5'>
-                  <h3 className='text-2xl text-[#DDCCAA] font-medium'>
+                <div className='flex flex-col sm:gap-5'>
+                  <h3 className='sm:text-2xl text-[#DDCCAA] font-medium'>
                     {movie.title} ({movie.release_year})
                   </h3>
-                  <MovieGenres movie={movie} />
+                  <div className='hidden sm:block'>
+                    <MovieGenres movie={movie} />
+                  </div>
                   <div className='flex flex-row gap-2.5 items-center text-lg leading-[150%]'>
                     <p className='text-[#CED4DA] font-bold'>Director:</p>
                     <p className='font-medium'>{movie.director}</p>
+                  </div>
+                  <div className='sm:hidden mt-2'>
+                    <MovieGenres movie={movie} />
                   </div>
                 </div>
               </div>
             )}
             <form className='mt-7.5' onSubmit={handleSubmit(onSubmit)}>
+              <div className={`${!props.movie && 'hidden'} sm:hidden mb-4`}>
+                <QuoteImageUpload
+                  handleImageChange={handleImageChange}
+                  imageInputRef={imageInputRef}
+                  imagePreview={imagePreview}
+                />
+              </div>
               <QuoteTextInput
                 placeholder='"Quote in English."'
                 lang='Eng'
@@ -93,7 +105,7 @@ const AddQuoteModal: FC<{ onClose: () => void; movie?: Movie }> = (props) => {
                   },
                 })}
               />
-              <div className='mt-5.5'>
+              <div className={`${props.movie && 'hidden'} sm:block mt-5.5`}>
                 <QuoteImageUpload
                   handleImageChange={handleImageChange}
                   imageInputRef={imageInputRef}
@@ -102,7 +114,7 @@ const AddQuoteModal: FC<{ onClose: () => void; movie?: Movie }> = (props) => {
               </div>
               {!props.movie && <AddQuoteMovies setMovie={setMovie} />}
 
-              <div className='mt-15'>
+              <div className='mt-8 sm:mt-15'>
                 <MainButton btnText='Add quote' />
               </div>
             </form>

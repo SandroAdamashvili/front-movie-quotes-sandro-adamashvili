@@ -13,7 +13,7 @@ import {
   UseFormWatch,
 } from 'react-hook-form';
 import { User } from './contextTypes';
-import { ProfileInputs } from './formTypes';
+import { AuthModalType, ProfileInputs } from './formTypes';
 import { Quote } from './dataTypes';
 
 export type MovieSlideProps = {
@@ -129,4 +129,29 @@ export type DashboardHeaderProps = {
   searchValue: string;
   setSearchValue: Dispatch<SetStateAction<string>>;
   openAddQuoteModal: () => void;
+};
+
+export type PageLayoutProps = {
+  children: ReactNode;
+  searchOpen?: boolean;
+  setSearchOpen?: Dispatch<SetStateAction<boolean>>;
+  searchValue?: string;
+  setSearchValue?: Dispatch<SetStateAction<string>>;
+};
+
+export type HeaderProps = {
+  setAuthModal?: Dispatch<SetStateAction<AuthModalType>>;
+  isLanding?: boolean;
+  openMenu?: () => void;
+  searchOpen?: boolean;
+  setSearchOpen?: Dispatch<SetStateAction<boolean>>;
+  searchValue?: string;
+  setSearchValue?: Dispatch<SetStateAction<string>>;
+};
+
+export type DashboardSearchProps = {
+  searchOpen: boolean;
+  setSearchOpen: Dispatch<SetStateAction<boolean>>;
+  searchValue: string;
+  setSearchValue: Dispatch<SetStateAction<string>>;
 };

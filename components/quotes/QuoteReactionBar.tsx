@@ -13,11 +13,11 @@ const QuoteReactionBar: FC<{
     <div className='flex flex-row gap-8 items-center'>
       <div className='flex flex-row gap-4 items-center'>
         <p className='text-xl'>{commentsCount}</p>
-        <i className='bi bi-chat-square text-[2rem] pt-2'></i>
+        <i className='bi bi-chat-square text-2xl sm:text-[2rem] pt-2'></i>
       </div>
       <div className='flex flex-row gap-4 items-center'>
         <p className='text-xl'>{likesCount}</p>
-        <button onClick={handleLike} className='text-[2rem] pt-1'>
+        <button onClick={handleLike} className='text-2xl sm:text-[2rem] pt-1'>
           <i
             className={`bi ${hasLiked ? 'text-red-500 bi-heart-fill' : 'bi-heart'}`}
           ></i>

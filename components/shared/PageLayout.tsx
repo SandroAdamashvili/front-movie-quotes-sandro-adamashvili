@@ -1,22 +1,43 @@
-import { FC, ReactNode } from 'react';
+import { FC, useState } from 'react';
 import Header from './Header';
 import Image from 'next/image';
 import { useUser } from '@/store/UserContext';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import { PageLayoutProps } from '@/types/props';
 
-const PageLayout: FC<{ children: ReactNode }> = (props) => {
-  const { user } = useUser();
+const PageLayout: FC<PageLayoutProps> = (props) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { user, logoutUser } = useUser();
   const router = useRouter();
   const t = useTranslations('common');
 
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
   return (
     <div className='min-h-screen bg-gradient-to-b from-[#181623] via-[#191725] to-[#0D0B14]'>
-      <Header isLanding={false} />
-      <div className='w-full h-full mt-8 px-17.5 flex flex-row justify-start'>
-        <div className='flex flex-col gap-10 w-75 shrink-0'>
-          <Link href='/profile'>
+      <Header
+        isLanding={false}
+        openMenu={() => setMenuOpen(true)}
+        searchOpen={props.searchOpen}
+        setSearchOpen={props.setSearchOpen}
+        searchValue={props.searchValue}
+        setSearchValue={props.setSearchValue}
+      />
+      <div className='w-full h-full mt-0 lg:mt-8 px-0 lg:px-17.5 flex flex-row justify-start'>
+        {menuOpen && (
+          <div
+            className='lg:hidden fixed inset-0 bg-black/20 z-20'
+            onClick={closeMenu}
+          />
+        )}
+        <div
+          className={`fixed left-0 top-0 lg:static ${menuOpen ? 'flex' : 'hidden'} lg:flex flex-col gap-10 w-95.5 px-11.25 lg:px-0 py-10 lg:py-0 h-164.5 bg-[#11101A] rounded-r-xl lg:bg-transparent lg:w-75 shrink-0 z-30`}
+        >
+          <Link href='/profile' onClick={closeMenu}>
             <div className='flex flex-row gap-6'>
               {user && (
                 <Image
@@ -35,7 +56,7 @@ const PageLayout: FC<{ children: ReactNode }> = (props) => {
               </div>
             </div>
           </Link>
-          <Link href='/dashboard'>
+          <Link href='/dashboard' onClick={closeMenu}>
             <div className='flex flex-row gap-10.5 items-center px-2.25'>
               <i
                 className={`bi bi-house text-3xl ${router.pathname === '/dashboard' && 'text-[#E31221]'}`}
@@ -43,7 +64,7 @@ const PageLayout: FC<{ children: ReactNode }> = (props) => {
               <p className='text-2xl'>{t('news_feed')}</p>
             </div>
           </Link>
-          <Link href='/movies'>
+          <Link href='/movies' onClick={closeMenu}>
             <div className='flex flex-row gap-10.5 items-center px-2.25'>
               <i
                 className={`bi bi-camera-reels text-3xl ${router.pathname === '/movies' && 'text-[#E31221]'}`}
@@ -51,6 +72,14 @@ const PageLayout: FC<{ children: ReactNode }> = (props) => {
               <p className='text-2xl'>{t('list_of_movies')}</p>
             </div>
           </Link>
+          {user && (
+            <button
+              className='lg:hidden mt-auto leading-[150%] py-1.75 px-3.75 border border-white rounded-sm'
+              onClick={logoutUser}
+            >
+              logout
+            </button>
+          )}
         </div>
         {props.children}
       </div>

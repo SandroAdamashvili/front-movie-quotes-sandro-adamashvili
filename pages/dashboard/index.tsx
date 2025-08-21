@@ -26,7 +26,12 @@ const Dashboard = () => {
   } = useDashboard();
 
   return (
-    <PageLayout>
+    <PageLayout
+      searchOpen={searchOpen}
+      setSearchOpen={setSearchOpen}
+      searchValue={searchValue}
+      setSearchValue={setSearchValue}
+    >
       {quoteModal.modal === 'view' && (
         <ViewQuoteModal
           id={`${quoteModal.id}`}
@@ -44,7 +49,7 @@ const Dashboard = () => {
         />
       )}
       <div className='w-full flex flex-col items-center'>
-        <div className='w-234.5 flex flex-col gap-5.5'>
+        <div className='max-w-234.5 flex flex-col lg:gap-5.5'>
           <DashboardHeader
             searchOpen={searchOpen}
             setSearchOpen={setSearchOpen}
@@ -52,25 +57,25 @@ const Dashboard = () => {
             setSearchValue={setSearchValue}
             openAddQuoteModal={() => setQuoteModal({ modal: 'add' })}
           />
-          <div className='flex flex-col gap-12'>
+          <div className='flex flex-col lg:gap-12 gap-8'>
             {data?.pages.map((page, i) => (
-              <div key={i} className='flex flex-col gap-12'>
+              <div key={i} className='flex flex-col lg:gap-12 gap-8'>
                 {page.data.map((quote: any) => (
                   <div
                     key={quote.id}
-                    className='flex flex-col p-6 bg-[#11101A] rounded-xl'
+                    className='flex flex-col px-8.75 py-7 lg:p-6 bg-[#11101A] rounded-xl'
                   >
-                    <div className='flex flex-row gap-4 items-center text-xl mb-4'>
+                    <div className='flex flex-row gap-4 items-center text-base sm:text-xl mb-4'>
                       <Image
                         src={quote?.movie.user.avatar || ''}
                         alt='user avatar'
                         width={60}
                         height={60}
-                        className='rounded-full'
+                        className='rounded-full w-10 h-10 sm:w-15 sm:h-15'
                       />
                       <p>{quote?.movie.user.name}</p>
                     </div>
-                    <span className='text-xl mb-7'>
+                    <span className='sm:text-xl mb-7'>
                       {quote?.text} movie -{' '}
                       <span className='text-[#DDCCAA] font-medium'>
                         {quote?.movie.title} ({quote?.movie.release_year})
@@ -81,10 +86,10 @@ const Dashboard = () => {
                       alt='quote image'
                       width={890}
                       height={500}
-                      className='h-125 object-cover rounded-[0.625rem] mb-6'
+                      className='w-full h-50 sm:w-222.5 sm:h-125 object-cover rounded-[0.625rem] mb-6'
                     />
                     <QuoteReactionBar quote={quote} />
-                    <div className='w-full border-t border-[#EFEFEF4D] my-6' />
+                    <div className='w-full border-t border-[#EFEFEF4D] my-4 sm:my-6' />
                     <CommentsSection quote={quote} user={user} />
                   </div>
                 ))}

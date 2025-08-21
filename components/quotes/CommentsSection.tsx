@@ -17,19 +17,28 @@ const CommentsSection: FC<{ quote: Quote; user: User | null }> = ({
     <>
       <ol className='flex flex-col gap-6 mb-8'>
         {comments.map((comment: Comment) => (
-          <li key={comment.id} className='flex flex-row gap-6'>
-            {comment.user && (
-              <Image
-                src={comment.user.avatar}
-                alt='comment user avatar'
-                width={52}
-                height={52}
-                className='w-13 h-13 rounded-full'
-              />
-            )}
+          <li
+            key={comment.id}
+            className='flex flex-col gap-3 sm:flex-row sm:gap-6'
+          >
+            <div className='flex flex-row gap-4 items-center sm:block'>
+              {comment.user && (
+                <Image
+                  src={comment.user.avatar}
+                  alt='comment user avatar'
+                  width={52}
+                  height={52}
+                  className='w-10 h-10 sm:w-13 sm:h-13 rounded-full'
+                />
+              )}
+              <p className='font-medium block sm:hidden'>{comment.user.name}</p>
+            </div>
+
             <div className='w-full flex flex-col break-all'>
-              <p className='text-xl font-medium py-2.75'>{comment.user.name}</p>
-              <p className='text-xl mb-6 break-words'>{comment.text}</p>
+              <p className='text-xl font-medium py-2.75 hidden sm:block'>
+                {comment.user.name}
+              </p>
+              <p className='sm:text-xl mb-6 break-words'>{comment.text}</p>
               <div className='border-t border-[#EFEFEF4D]' />
             </div>
           </li>
@@ -42,7 +51,7 @@ const CommentsSection: FC<{ quote: Quote; user: User | null }> = ({
             alt='user avatar'
             width={52}
             height={52}
-            className='rounded-full'
+            className='w-10 h-10 sm:w-13 sm:h-13 rounded-full'
           />
         )}
         <form
@@ -51,7 +60,7 @@ const CommentsSection: FC<{ quote: Quote; user: User | null }> = ({
         >
           <input
             placeholder='Write a comment'
-            className='w-full text-xl focus:outline-none'
+            className='w-full sm:text-xl focus:outline-none'
             {...register('text', { required: true })}
           />
           <button>
