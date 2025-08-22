@@ -51,25 +51,27 @@ const MovieDetailPage = () => {
           id={`${quoteModal.id}`}
         />
       )}
-      <div className='ml-20 mb-20 w-full'>
+      <div className='lg:ml-20 mb-20 mt-31.5 lg:mt-0 w-full'>
         {editMovieModalOpen && (
           <EditMovieModal
             onClose={() => setEditMovieModalOpen(false)}
             movie={movieObj}
           />
         )}
-        <h1 className='text-2xl font-medium mb-8.25'>Movie description</h1>
-        <div className='w-full flex flex-row gap-5.25'>
+        <h1 className='hidden lg:block text-2xl font-medium mb-8.25'>
+          Movie description
+        </h1>
+        <div className='px-8.75 lg:px-0 w-full flex flex-col 2xl:flex-row gap-6 lg:gap-5.25'>
           <Image
             src={movie.poster}
             alt='movie poster'
             width={809}
             height={441}
-            className='w-202.25 h-110.25 rounded-xl object-cover'
+            className='w-full h-75.5 lg:w-202.25 sm:h-110.25 rounded-xl object-cover'
           />
           <div className='flex-1 min-w-0 flex-col items-start'>
-            <div className='flex flex-row justify-between items-center mb-6'>
-              <h1 className='text-2xl font-medium'>
+            <div className='flex flex-col [@media(min-width:105rem)]:flex-row gap-2 justify-between items-start [@media(min-width:105rem)]:items-center mb-6'>
+              <h1 className='text-2xl text-[#DDCCAA] font-medium'>
                 {movie.title} ({movie.release_year})
               </h1>
               <div className='flex flex-row gap-6.25 items-center px-6.75 py-2.5 bg-[#24222F] rounded-[0.625rem]'>
@@ -88,26 +90,39 @@ const MovieDetailPage = () => {
             <MovieGenres movie={movie} />
             <div className='flex flex-row gap-2.5 items-center my-5'>
               <p className='text-lg text-[#CED4DA] font-bold'>Director:</p>
-              <p className='text-lg font-medium'>{movie.director}</p>
+              <p className='text-lg font-medium break-all'>{movie.director}</p>
             </div>
-            <p className='text-[#CED4DA] text-lg break-words'>
+            <p className='text-[#CED4DA] md:text-lg break-words'>
               {movie.description}
             </p>
+            <button
+              className='md:hidden flex flex-row items-center gap-2 px-4.25 py-2.25 bg-[#E31221] rounded-sm my-8'
+              onClick={() => setQuoteModal({ modal: 'add' })}
+            >
+              <i className='bi bi-plus-square'></i>
+              <p className='text-xl'>Add quote</p>
+            </button>
+            <div className='md:hidden w-full border-t border-[#6C757D]' />
           </div>
         </div>
         <div className='flex flex-col gap-15'>
-          <div className='flex flex-row gap-4 mt-10 items-center'>
-            <p className='text-2xl'>Quotes (total {movie.quotes_count})</p>
-            <span className='border-r border-[#6C757D] h-6.5' />
+          <div className='px-8.75 lg:px-0 flex flex-row gap-4 mt-10 items-center'>
+            <span className='text-2xl md:block flex flex-col'>
+              Quotes{' '}
+              <span className='text-base md:text-2xl'>
+                (total {movie.quotes_count})
+              </span>
+            </span>
+            <span className='hidden md:block border-r border-[#6C757D] h-6.5' />
             <button
-              className='flex flex-row items-center gap-2 px-4.25 py-2.25 bg-[#E31221] rounded-sm'
+              className='hidden md:flex flex-row items-center gap-2 px-4.25 py-2.25 bg-[#E31221] rounded-sm'
               onClick={() => setQuoteModal({ modal: 'add' })}
             >
               <i className='bi bi-plus-square'></i>
               <p className='text-xl'>Add quote</p>
             </button>
           </div>
-          <ol className='flex flex-col gap-10'>
+          <ol className='px-0 md:px-8.75 lg:px-0 flex flex-col gap-10'>
             {quotes.map((quote: Quote) => (
               <QuoteCard
                 key={quote.id}

@@ -6,8 +6,8 @@ import { QuoteCardProps } from '@/types/props';
 
 const QuoteCard: FC<QuoteCardProps> = (props) => {
   return (
-    <li className='bg-[#11101A] px-8 py-6 w-202.25 flex flex-col gap-6 rounded-[0.625rem] relative'>
-      <div className='absolute right-8 top-6'>
+    <li className='bg-[#11101A] px-8 py-6 max-w-202.25 flex flex-col gap-6 rounded-[0.625rem] relative'>
+      <div className='absolute right-8 bottom-5 top-auto md:top-6 md:bottom-auto'>
         <button
           onClick={() =>
             props.setQuoteMenuId((prev) =>
@@ -26,13 +26,13 @@ const QuoteCard: FC<QuoteCardProps> = (props) => {
         )}
       </div>
 
-      <div className='flex flex-row gap-8.5 items-center'>
+      <div className='flex flex-col md:flex-row gap-6 md:gap-8.5 items-start md:items-center'>
         <Image
           src={props.quote.image}
           alt='quote image'
           width={226}
           height={140}
-          className='rounded-xs object-cover w-56.5 h-35'
+          className='rounded-xs object-cover w-full md:w-56.5 h-35'
         />
         <p className='text-2xl italic'>
           {props.quote.text.length > 100

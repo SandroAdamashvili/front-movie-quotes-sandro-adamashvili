@@ -43,7 +43,9 @@ const Header: FC<HeaderProps> = ({
       </button>
 
       <div className='flex flex-row md:gap-4 gap-2 items-center'>
-        <div className={`lg:hidden px-5.5 ${isLanding && 'hidden'}`}>
+        <div
+          className={`lg:hidden px-5.5 ${router.pathname === '/dashboard' ? 'block' : 'hidden'}`}
+        >
           <DashboardSearch
             searchOpen={searchOpen!}
             searchValue={searchValue!}

@@ -37,9 +37,9 @@ const GenresDropdown: FC<GenresDropdownProps> = ({ setValue, watch }) => {
         onClick={() => setValue('dropdownOpen', !watch('dropdownOpen'))}
       >
         {genresSelected.length === 0 ? (
-          <p className='text-xl w-full'>ჟანრი/genre</p>
+          <p className='md:text-xl w-full'>ჟანრი/genre</p>
         ) : (
-          <div className='flex flex-row gap-1 w-full overflow-x-hidden'>
+          <div className='flex flex-row gap-1 w-full overflow-x-scroll hide-scroll'>
             {genresSelected.map((genre: string) => (
               <div
                 key={genre}
