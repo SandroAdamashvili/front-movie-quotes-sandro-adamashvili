@@ -11,7 +11,7 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
     user,
     setValue,
     register,
-    watch,
+    control,
     errors,
     handleSubmit,
     imagePreview,
@@ -53,7 +53,8 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
                 label='Movie name:'
                 lang='Eng'
                 errorName={errors.name_eng}
-                inputValue={watch('name_eng')}
+                inputName='name_eng'
+                control={control}
                 {...register('name_eng', {
                   required: 'Name in English is required',
                   pattern: {
@@ -68,7 +69,8 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
                 label='ფილმის სახელი:'
                 lang='ქარ'
                 errorName={errors.name_geo}
-                inputValue={watch('name_geo')}
+                inputName='name_geo'
+                control={control}
                 {...register('name_geo', {
                   required: 'Name in Georgian is required',
                   pattern: {
@@ -78,11 +80,12 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
                   },
                 })}
               />
-              <GenresDropdown setValue={setValue} watch={watch} />
+              <GenresDropdown setValue={setValue} control={control} />
               <TextInput
                 placeholder='წელი/Year'
                 label='წელი/Year:'
-                inputValue={watch('release_year')}
+                inputName='release_year'
+                control={control}
                 errorName={errors.release_year}
                 {...register('release_year', {
                   required: 'Year is required',
@@ -97,7 +100,8 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
                 label='Director:'
                 lang='Eng'
                 errorName={errors.director_eng}
-                inputValue={watch('director_eng')}
+                inputName='director_eng'
+                control={control}
                 {...register('director_eng', {
                   required: 'Director in English is required',
                   pattern: {
@@ -112,7 +116,8 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
                 label='რეჟისორი:'
                 lang='ქარ'
                 errorName={errors.director_geo}
-                inputValue={watch('director_geo')}
+                inputName='director_geo'
+                control={control}
                 {...register('director_geo', {
                   required: 'Director in Georgian is required',
                   pattern: {
@@ -128,7 +133,8 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
                 lang='Eng'
                 isTextarea={true}
                 errorName={errors.description_eng}
-                inputValue={watch('description_eng')}
+                inputName='description_eng'
+                control={control}
                 {...register('description_eng', {
                   required: 'Description in English is required',
                   pattern: {
@@ -144,7 +150,8 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
                 lang='ქარ'
                 isTextarea={true}
                 errorName={errors.description_geo}
-                inputValue={watch('description_geo')}
+                inputName='description_geo'
+                control={control}
                 {...register('description_geo', {
                   required: 'Description in Georgian is required',
                   pattern: {

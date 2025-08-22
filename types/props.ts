@@ -6,14 +6,15 @@ import {
   SetStateAction,
 } from 'react';
 import {
+  Control,
   FieldError,
   FieldErrors,
   useForm,
   UseFormRegister,
-  UseFormWatch,
+  UseFormSetValue,
 } from 'react-hook-form';
 import { User } from './contextTypes';
-import { AuthModalType, ProfileInputs } from './formTypes';
+import { AddMovieInputs, AuthModalType, ProfileInputs } from './formTypes';
 import { Quote } from './dataTypes';
 
 export type MovieSlideProps = {
@@ -50,7 +51,7 @@ export type ProfilePasswordProps = {
   isEditingPassword: boolean;
   setIsEditingPassword: Dispatch<SetStateAction<boolean>>;
   register: UseFormRegister<ProfileInputs>;
-  watch: UseFormWatch<ProfileInputs>;
+  control: Control<ProfileInputs>;
   errors: FieldErrors<ProfileInputs>;
 };
 
@@ -79,9 +80,23 @@ export type TextInputProps = {
   label: string;
   lang?: string;
   errorName?: FieldError;
-  inputValue: string;
+  inputName:
+    | 'name_eng'
+    | 'name_geo'
+    | 'genres'
+    | 'release_year'
+    | 'director_eng'
+    | 'director_geo'
+    | 'description_eng'
+    | 'description_geo';
+  control: Control<AddMovieInputs>;
   isTextarea?: boolean;
   value?: string;
+};
+
+export type GenresDropdownProps = {
+  setValue: UseFormSetValue<any>;
+  control: Control<any>;
 };
 
 export type MovieSearchProps = {

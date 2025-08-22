@@ -9,8 +9,16 @@ import GoogleAuthButton from './GoogleAuthButton';
 const SignupForm: FC<{
   setAuthModal: Dispatch<SetStateAction<AuthModalType>>;
 }> = (props) => {
-  const { register, handleSubmit, watch, errors, onSubmit, isPending, t, v } =
-    useSignup(props.setAuthModal);
+  const {
+    register,
+    handleSubmit,
+    passwordValue,
+    errors,
+    onSubmit,
+    isPending,
+    t,
+    v,
+  } = useSignup(props.setAuthModal);
 
   return (
     <>
@@ -82,8 +90,7 @@ const SignupForm: FC<{
           {...register('password_confirmation', {
             required: v('confirm_password.required'),
             validate: (value) =>
-              value === watch('password') ||
-              v('confirm_password.password_match'),
+              value === passwordValue || v('confirm_password.password_match'),
           })}
         />
         <span className='mt-2'>

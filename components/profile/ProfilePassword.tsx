@@ -3,10 +3,13 @@ import Input from '../shared/Input';
 import { ProfilePasswordProps } from '@/types/props';
 import { useTranslations } from 'next-intl';
 import ProfileInput from './ProfileInput';
+import { useWatch } from 'react-hook-form';
 
 const ProfilePassword: FC<ProfilePasswordProps> = (props) => {
   const t = useTranslations('profile');
   const v = useTranslations('validations');
+
+  const passwordValue = useWatch({ control: props.control, name: 'password' });
 
   return (
     <>
@@ -71,7 +74,7 @@ const ProfilePassword: FC<ProfilePasswordProps> = (props) => {
               {...props.register('password_confirmation', {
                 required: v('confirm_password.required'),
                 validate: (value) =>
-                  value === props.watch('password') ||
+                  value === passwordValue ||
                   v('confirm_password.password_match'),
               })}
             />

@@ -14,7 +14,7 @@ const EditMovieModal: FC<{
     user,
     setValue,
     register,
-    watch,
+    control,
     errors,
     handleSubmit,
     imagePreview,
@@ -41,7 +41,7 @@ const EditMovieModal: FC<{
                 alt='user avatar'
                 width={60}
                 height={60}
-                className='rounded-full'
+                className='rounded-full w-10 h-10 md:w-15 md:h-15 object-cover'
               />
               <p>{user?.name}</p>
             </div>
@@ -54,7 +54,8 @@ const EditMovieModal: FC<{
                 label='Movie name:'
                 lang='Eng'
                 errorName={errors.name_eng}
-                inputValue={watch('name_eng')}
+                inputName='name_eng'
+                control={control}
                 value={movie.title.en}
                 {...register('name_eng', {
                   required: 'Name in English is required',
@@ -70,7 +71,8 @@ const EditMovieModal: FC<{
                 label='ფილმის სახელი:'
                 lang='ქარ'
                 errorName={errors.name_geo}
-                inputValue={watch('name_geo')}
+                inputName='name_geo'
+                control={control}
                 value={movie.title.ka}
                 {...register('name_geo', {
                   required: 'Name in Georgian is required',
@@ -81,11 +83,12 @@ const EditMovieModal: FC<{
                   },
                 })}
               />
-              <GenresDropdown setValue={setValue} watch={watch} />
+              <GenresDropdown setValue={setValue} control={control} />
               <TextInput
                 placeholder='წელი/Year'
                 label='წელი/Year:'
-                inputValue={watch('release_year')}
+                inputName='release_year'
+                control={control}
                 errorName={errors.release_year}
                 value={`${movie.release_year}`}
                 {...register('release_year', {
@@ -101,7 +104,8 @@ const EditMovieModal: FC<{
                 label='Director:'
                 lang='Eng'
                 errorName={errors.director_eng}
-                inputValue={watch('director_eng')}
+                inputName='director_eng'
+                control={control}
                 value={movie.director.en}
                 {...register('director_eng', {
                   required: 'Director in English is required',
@@ -117,7 +121,8 @@ const EditMovieModal: FC<{
                 label='რეჟისორი:'
                 lang='ქარ'
                 errorName={errors.director_geo}
-                inputValue={watch('director_geo')}
+                inputName='director_geo'
+                control={control}
                 value={movie.director.ka}
                 {...register('director_geo', {
                   required: 'Director in Georgian is required',
@@ -134,7 +139,8 @@ const EditMovieModal: FC<{
                 lang='Eng'
                 isTextarea={true}
                 errorName={errors.description_eng}
-                inputValue={watch('description_eng')}
+                inputName='description_eng'
+                control={control}
                 value={movie.description.en}
                 {...register('description_eng', {
                   required: 'Description in English is required',
@@ -151,7 +157,8 @@ const EditMovieModal: FC<{
                 lang='ქარ'
                 isTextarea={true}
                 errorName={errors.description_geo}
-                inputValue={watch('description_geo')}
+                inputName='description_geo'
+                control={control}
                 value={movie.description.ka}
                 {...register('description_geo', {
                   required: 'Description in Georgian is required',

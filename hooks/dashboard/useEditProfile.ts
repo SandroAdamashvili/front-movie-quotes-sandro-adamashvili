@@ -27,7 +27,7 @@ export const useEditProfile = () => {
     register,
     handleSubmit,
     reset,
-    watch,
+    control,
     trigger,
     formState: { errors },
   } = useForm<ProfileInputs>({
@@ -103,7 +103,7 @@ export const useEditProfile = () => {
     user,
     isLoading,
     register,
-    watch,
+    control,
     handleSubmit,
     handleCancel,
     errors,

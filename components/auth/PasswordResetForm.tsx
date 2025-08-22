@@ -8,8 +8,16 @@ import Loader from '../shared/Loader';
 const PasswordResetForm: FC<{
   setAuthModal: Dispatch<SetStateAction<AuthModalType>>;
 }> = (props) => {
-  const { register, watch, errors, onSubmit, handleSubmit, isPending, t, v } =
-    useResetPassword(props.setAuthModal);
+  const {
+    register,
+    passwordValue,
+    errors,
+    onSubmit,
+    handleSubmit,
+    isPending,
+    t,
+    v,
+  } = useResetPassword(props.setAuthModal);
 
   return (
     <>
@@ -47,8 +55,7 @@ const PasswordResetForm: FC<{
           {...register('password_confirmation', {
             required: v('confirm_password.required'),
             validate: (value) =>
-              value === watch('password') ||
-              v('confirm_password.password_match'),
+              value === passwordValue || v('confirm_password.password_match'),
           })}
         />
         <MainButton btnText={t('button')} />

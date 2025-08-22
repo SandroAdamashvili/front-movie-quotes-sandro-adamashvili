@@ -5,7 +5,7 @@ import { useMutation } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { useTranslations } from 'next-intl';
 import { Dispatch, SetStateAction } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 
 export const useSignup = (
   setAuthModal: Dispatch<SetStateAction<AuthModalType>>,
@@ -17,12 +17,14 @@ export const useSignup = (
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     setError,
     formState: { errors },
   } = useForm<SignUpInputs>({
     mode: 'onChange',
   });
+
+  const passwordValue = useWatch({ control, name: 'password' });
 
   const { mutate, isPending } = useMutation({
     mutationFn: signup,
@@ -44,5 +46,14 @@ export const useSignup = (
     mutate(data);
   };
 
-  return { register, handleSubmit, watch, errors, onSubmit, isPending, t, v };
+  return {
+    register,
+    handleSubmit,
+    passwordValue,
+    errors,
+    onSubmit,
+    isPending,
+    t,
+    v,
+  };
 };

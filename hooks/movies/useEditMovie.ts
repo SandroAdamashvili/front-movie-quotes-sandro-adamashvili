@@ -16,7 +16,7 @@ export const useEditMovie = (onClose: () => void, movie: any) => {
   const {
     setValue,
     register,
-    watch,
+    control,
     formState: { errors },
     handleSubmit,
   } = useForm<AddMovieInputs>({
@@ -79,7 +79,7 @@ export const useEditMovie = (onClose: () => void, movie: any) => {
     user,
     setValue,
     register,
-    watch,
+    control,
     errors,
     handleSubmit,
     imagePreview,

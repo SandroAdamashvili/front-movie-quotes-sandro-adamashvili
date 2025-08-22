@@ -17,7 +17,7 @@ const Profile: FC = () => {
     user,
     isLoading,
     register,
-    watch,
+    control,
     handleSubmit,
     handleCancel,
     errors,
@@ -117,7 +117,7 @@ const Profile: FC = () => {
                 register={register}
                 setIsEditingPassword={setIsEditingPassword}
                 user={user}
-                watch={watch}
+                control={control}
               />
             </div>
           </div>
