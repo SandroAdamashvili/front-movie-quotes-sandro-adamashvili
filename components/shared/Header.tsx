@@ -28,7 +28,7 @@ const Header: FC<HeaderProps> = ({
 
   return (
     <header
-      className={`${isLanding ? 'fixed' : 'bg-[#24222F]'} fixed lg:static w-full flex flex-row items-center justify-between md:px-17.5 ${isLanding ? 'px-4' : 'px-8.75'} py-6 z-20`}
+      className={`${isLanding ? 'fixed' : 'sticky top-0 bg-[#24222F]'} z-30 w-full flex flex-row items-center justify-between md:px-17.5 ${isLanding ? 'px-4' : 'px-8.75'} py-6 z-20`}
     >
       {isLoading && <Loader />}
       <h4
@@ -54,7 +54,7 @@ const Header: FC<HeaderProps> = ({
           />
         </div>
 
-        {!isLanding && <QuoteNotifications id={`${user?.id}`} />}
+        {!isLanding && user && <QuoteNotifications id={`${user?.id}`} />}
 
         <div
           className='flex flex-row gap-2 items-center px-5.5 py-1.75 text-base relative hover:cursor-pointer'

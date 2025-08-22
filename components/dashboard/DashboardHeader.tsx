@@ -4,7 +4,7 @@ import DashboardSearch from './DashboardSearch';
 
 const DashboardHeader: FC<DashboardHeaderProps> = (props) => {
   return (
-    <div className='flex flex-row gap-8 items-center mt-21.5 lg:mt-0'>
+    <div className='flex flex-row gap-8 items-center'>
       <button
         className={`${!props.searchOpen && 'flex-1'} flex flex-row gap-4 items-center lg:bg-[#24222F] rounded-[0.625rem] px-8.75 lg:px-4 py-8 lg:py-2.75 shrink-0`}
         onClick={props.openAddQuoteModal}

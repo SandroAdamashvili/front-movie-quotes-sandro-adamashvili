@@ -27,7 +27,7 @@ const Movies: FC = () => {
       {isLoading ? (
         <Loader />
       ) : (
-        <div className='px-10 lg:px-0 lg:ml-20 mt-21.5 lg:mt-0 relative w-full'>
+        <div className='px-10 lg:px-0 lg:ml-20 relative w-full'>
           {addMovieModalOpen && (
             <AddMovieModal onClose={() => setAddMovieModalOpen(false)} />
           )}

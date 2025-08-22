@@ -71,3 +71,7 @@ input:-webkit-autofill:focus {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+.Toastify__toast--success .Toastify__toast-icon svg {
+  fill: #0f5132;
+}

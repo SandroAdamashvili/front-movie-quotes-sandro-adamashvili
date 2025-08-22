@@ -2,6 +2,7 @@ import { FC } from 'react';
 import Input from '../shared/Input';
 import { ProfileNameProps } from '@/types/props';
 import { useTranslations } from 'next-intl';
+import ProfileInput from './ProfileInput';
 
 const ProfileName: FC<ProfileNameProps> = (props) => {
   const t = useTranslations('profile');
@@ -9,17 +10,19 @@ const ProfileName: FC<ProfileNameProps> = (props) => {
 
   return (
     <>
-      <div className='w-full flex flex-row gap-4 items-end relative'>
-        <Input
+      <div
+        className={`w-full flex flex-row gap-4 items-end lg:relative ${props.isEditingName && 'hidden lg:block'}`}
+      >
+        <ProfileInput
           label={t('username')}
-          isRequired={false}
           placeholder={`${props.user?.name}`}
           value={`${props.user?.name}`}
-          type='text'
+          setIsEditing={() => props.setIsEditingName((prev) => !prev)}
+          isEdited={true}
           disabled
         />
         <button
-          className='py-2.25 absolute -right-20'
+          className='hidden lg:block py-2.25 absolute -right-20 bottom-0'
           type='button'
           onClick={() => props.setIsEditingName((prev) => !prev)}
         >

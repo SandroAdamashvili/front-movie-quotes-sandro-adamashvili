@@ -2,6 +2,7 @@ import { FC } from 'react';
 import Input from '../shared/Input';
 import { ProfilePasswordProps } from '@/types/props';
 import { useTranslations } from 'next-intl';
+import ProfileInput from './ProfileInput';
 
 const ProfilePassword: FC<ProfilePasswordProps> = (props) => {
   const t = useTranslations('profile');
@@ -9,18 +10,20 @@ const ProfilePassword: FC<ProfilePasswordProps> = (props) => {
 
   return (
     <>
-      <div className='w-full flex flex-row gap-4 items-end relative'>
-        <Input
+      <div
+        className={`w-full flex flex-row gap-4 items-end relative ${props.isEditingPassword && 'hidden lg:block'}`}
+      >
+        <ProfileInput
           label={t('password')}
-          isRequired={false}
           placeholder='password'
           value='••••••••'
-          type='text'
+          setIsEditing={() => props.setIsEditingPassword((prev) => !prev)}
+          isEdited={!props.user?.google_id}
           disabled
         />
         {!props.user?.google_id && (
           <button
-            className='py-2.25 absolute -right-20'
+            className='hidden lg:block py-2.25 absolute -right-20 bottom-0'
             type='button'
             onClick={() => props.setIsEditingPassword((prev) => !prev)}
           >
@@ -29,7 +32,7 @@ const ProfilePassword: FC<ProfilePasswordProps> = (props) => {
         )}
       </div>
       {props.isEditingPassword && !props.user?.google_id && (
-        <div className='w-full flex flex-col gap-10 animate-fade-down animate-once animate-duration-500 animate-ease-in-out'>
+        <div className='w-full flex flex-col gap-5 lg:gap-10 animate-fade-down animate-once animate-duration-500 animate-ease-in-out'>
           <div className='w-full p-6 border border-[#CED4DA33] rounded-sm'>
             <p className='mb-4'>{t('passwords_should_contain')}</p>
             <li className='text-sm text-[#9C9A9A]'>{t('min_characters')}</li>

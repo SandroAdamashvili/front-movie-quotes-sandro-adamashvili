@@ -155,3 +155,10 @@ export type DashboardSearchProps = {
   searchValue: string;
   setSearchValue: Dispatch<SetStateAction<string>>;
 };
+
+export type ProfileInputProps = {
+  label: string;
+  placeholder: string;
+  setIsEditing?: () => void;
+  isEdited?: boolean;
+} & InputHTMLAttributes<HTMLInputElement>;

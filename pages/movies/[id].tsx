@@ -51,7 +51,7 @@ const MovieDetailPage = () => {
           id={`${quoteModal.id}`}
         />
       )}
-      <div className='lg:ml-20 mb-20 mt-31.5 lg:mt-0 w-full'>
+      <div className='lg:ml-20 mb-20 mt-10 lg:mt-0 w-full'>
         {editMovieModalOpen && (
           <EditMovieModal
             onClose={() => setEditMovieModalOpen(false)}

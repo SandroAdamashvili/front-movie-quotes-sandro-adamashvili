@@ -35,7 +35,7 @@ const PageLayout: FC<PageLayoutProps> = (props) => {
           />
         )}
         <div
-          className={`fixed left-0 top-0 lg:static ${menuOpen ? 'flex' : 'hidden'} lg:flex flex-col gap-10 w-95.5 px-11.25 lg:px-0 py-10 lg:py-0 h-164.5 bg-[#11101A] rounded-r-xl lg:bg-transparent lg:w-75 shrink-0 z-30`}
+          className={`fixed left-0 top-0 lg:static ${menuOpen ? 'flex' : 'hidden'} lg:flex flex-col gap-10 w-95.5 px-11.25 lg:px-0 py-10 lg:py-0 h-164.5 bg-[#11101A] rounded-r-xl lg:bg-transparent lg:w-75 shrink-0 z-30 lg:z-20`}
         >
           <Link href='/profile' onClick={closeMenu}>
             <div className='flex flex-row gap-6'>
