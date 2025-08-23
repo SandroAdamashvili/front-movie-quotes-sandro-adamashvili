@@ -5,9 +5,14 @@ import { useMutation } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { Slide, toast } from 'react-toastify';
+import { useRouter } from 'next/router';
 
 export const useEditProfile = () => {
+  const router = useRouter();
+
   const { user, isLoading, refetchUser } = useUser();
+  const [confirmModalOpen, setConfirmModalOpen] = useState(false);
 
   const [isEditingName, setIsEditingName] = useState(false);
   const [isEditingPassword, setIsEditingPassword] = useState(false);
@@ -22,7 +27,8 @@ export const useEditProfile = () => {
     register,
     handleSubmit,
     reset,
-    watch,
+    control,
+    trigger,
     formState: { errors },
   } = useForm<ProfileInputs>({
     mode: 'onChange',
@@ -38,6 +44,25 @@ export const useEditProfile = () => {
       if (avatarInputRef.current) {
         avatarInputRef.current.value = '';
       }
+      toast.success('Changes updated succsessfully', {
+        position: 'top-center',
+        autoClose: 3000,
+        hideProgressBar: true,
+        pauseOnHover: false,
+        draggable: true,
+        progress: undefined,
+        transition: Slide,
+        style: {
+          color: '#0F5132',
+          backgroundColor: '#BADBCC',
+          height: '60px',
+          padding: '0px 18px',
+          fontSize: '16px',
+          width: '400px',
+          textWrap: 'nowrap',
+          marginTop: '125px',
+        },
+      });
     },
     onError: (error) => console.log('user update failed:', error),
   });
@@ -74,13 +99,15 @@ export const useEditProfile = () => {
   };
 
   return {
+    router,
     user,
     isLoading,
     register,
-    watch,
+    control,
     handleSubmit,
     handleCancel,
     errors,
+    trigger,
     onSubmit,
     avatarPreview,
     avatarInputRef,
@@ -89,6 +116,8 @@ export const useEditProfile = () => {
     isEditingPassword,
     setIsEditingName,
     setIsEditingPassword,
+    confirmModalOpen,
+    setConfirmModalOpen,
     t,
   };
 };

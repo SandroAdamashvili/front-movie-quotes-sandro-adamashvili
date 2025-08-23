@@ -27,41 +27,52 @@ const Movies: FC = () => {
       {isLoading ? (
         <Loader />
       ) : (
-        <div className='ml-20 relative w-full'>
+        <div className='px-10 lg:px-0 lg:ml-20 relative w-full'>
           {addMovieModalOpen && (
             <AddMovieModal onClose={() => setAddMovieModalOpen(false)} />
           )}
-          <div className='mb-14 flex flex-row justify-between w-full'>
-            <p className='text-2xl font-medium'>
-              My list of movies (Total {data.movie_count})
-            </p>
+          <div className='mb-8.5 mt-5 lg:mt-0 lg:mb-14 flex flex-row items-start md:items-center justify-between w-full'>
+            <span className='text-2xl font-medium md:block flex flex-col gap-1.75'>
+              My list of movies{' '}
+              <span className='text-base md:text-2xl'>
+                (Total {data.movie_count})
+              </span>
+            </span>
             <div className='flex flex-row gap-8 items-center'>
-              <MovieSearch
-                searchOpen={searchOpen}
-                searchValue={searchValue}
-                setSearchOpen={setSearchOpen}
-                setSearchValue={setSearchValue}
-              />
+              <div className='hidden lg:block'>
+                <MovieSearch
+                  searchOpen={searchOpen}
+                  searchValue={searchValue}
+                  setSearchOpen={setSearchOpen}
+                  setSearchValue={setSearchValue}
+                />
+              </div>
 
               <button
-                className='flex flex-row items-center gap-2 px-4.25 py-2.25 bg-[#E31221] rounded-sm shrink-0'
+                className='flex flex-row items-center gap-2 px-3.25 md:px-4.25 py-1.75 md:py-2.25 bg-[#E31221] rounded-sm shrink-0'
                 onClick={() => setAddMovieModalOpen(true)}
               >
                 <i className='bi bi-plus-square'></i>
-                <p className='text-xl'>Add movie</p>
+                <p className='md:text-xl'>Add movie</p>
               </button>
             </div>
           </div>
           <ol className='flex flex-row flex-wrap gap-10 justify-center'>
             {data.movies.map((movie: Movie) => (
-              <li key={movie.id} className='mb-15 flex flex-col gap-4 w-110'>
-                <Link href={`/movies/${movie.id}`}>
+              <li
+                key={movie.id}
+                className='mb-15 flex flex-col items-center w-110'
+              >
+                <Link
+                  href={`/movies/${movie.id}`}
+                  className='flex flex-col items-start gap-4'
+                >
                   <Image
                     src={movie.poster}
                     alt='movie poster'
                     width={440}
                     height={371}
-                    className='w-110 h-92.75 rounded-xl object-cover'
+                    className='w-89.5 h-75.5 sm:w-110 sm:h-92.75 rounded-xl object-cover'
                   />
                   <p className='text-2xl font-medium'>
                     {movie.title} ({movie.release_year})

@@ -16,7 +16,7 @@ const ImageUpload: FC<ImageUploadProps> = ({
   return (
     <>
       <div
-        className='w-full border border-[#6C757D] rounded-[0.3rem] p-4 flex items-center gap-17.5'
+        className='w-full border border-[#6C757D] rounded-[0.3rem] p-4 flex items-center gap-4 md:gap-17.5'
         onDrop={handleDrop}
         onDragOver={handleDragOver}
       >
@@ -27,16 +27,18 @@ const ImageUpload: FC<ImageUploadProps> = ({
               alt='image'
               width={433}
               height={147}
-              className='object-cover w-108.25 h-36.75'
+              className='object-cover w-44.25 h-27.5 sm:w-108.25 sm:h-36.75'
             />
-            <div className='flex flex-col gap-4 items-center'>
-              <p className='mb-1 text-[#DDCCAA] font-bold'>Replace photo</p>
-              <div className='flex flex-row gap-2 items-center'>
+            <div className='flex flex-col gap-4 items-start lg:items-center'>
+              <p className='mb-1 text-[#DDCCAA] text-xs md:text-base font-bold'>
+                REPLACE PHOTO
+              </p>
+              <div className='hidden lg:flex flex-row gap-2 items-center'>
                 <i className='bi bi-camera text-2xl pt-1'></i>
                 <p className='text-xl'>Drag & drop your image here or</p>
               </div>
               <button
-                className='p-2.5 bg-[#9747FF66] rounded-xs w-fit'
+                className='text-sm md:text-base px-2.5 py-1.25 sm:py-2.5 bg-[#9747FF66] rounded-xs w-fit'
                 type='button'
                 onClick={triggerFileInput}
               >
@@ -45,10 +47,13 @@ const ImageUpload: FC<ImageUploadProps> = ({
             </div>
           </>
         ) : (
-          <div className='flex flex-row gap-4 items-center'>
-            <div className='flex flex-row gap-2 items-center'>
+          <div className='w-full flex flex-row gap-4 items-center justify-between sm:justify-start'>
+            <div className='flex flex-row gap-3 sm:gap-2 items-center'>
               <i className='bi bi-camera text-2xl pt-1'></i>
-              <p className='text-xl'>Drag & drop your image here or</p>
+              <p className='hidden sm:block text-xl'>
+                Drag & drop your image here or
+              </p>
+              <p className='sm:hidden'>upload image</p>
             </div>
             <button
               className='p-2.5 bg-[#9747FF66] rounded-xs'

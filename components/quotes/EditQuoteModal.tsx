@@ -25,8 +25,8 @@ const EditQuoteModal: FC<{
   return (
     <>
       <div className='fixed inset-0 bg-black/50 z-30' onClick={props.onClose} />
-      <div className='fixed flex justify-center items-start z-40 left-1/2 -translate-x-1/2 overflow-y-auto max-h-screen'>
-        <div className='w-240 bg-[#11101A] rounded-xl py-8 mb-40 animate-fade-up animate-once animate-duration-300'>
+      <div className='fixed flex justify-center items-start z-40 left-1/2 top-0 lg:top-auto -translate-x-1/2 overflow-y-auto max-h-screen hide-scroll'>
+        <div className='w-screen min-h-screen h-full lg:h-fit lg:min-h-0 lg:w-240 bg-[#11101A] rounded-xl py-8 lg:mb-40 animate-fade-up animate-once animate-duration-300'>
           <div className='flex flex-row justify-between items-center px-8 mb-6'>
             <button
               className='flex flex-row gap-2 items-center'
@@ -36,9 +36,9 @@ const EditQuoteModal: FC<{
               }}
             >
               <i className='bi bi-trash3 text-xl'></i>
-              <p>Delete</p>
+              <p className='hidden md:block'>Delete</p>
             </button>
-            <h1 className='text-2xl font-medium'>Edit Quote</h1>
+            <h1 className='text-xl md:text-2xl font-medium'>Edit Quote</h1>
             <button onClick={props.onClose}>
               <i className='bi bi-x text-[2rem] text-[#CED4DA]'></i>
             </button>
@@ -51,7 +51,7 @@ const EditQuoteModal: FC<{
                 alt='user avatar'
                 width={60}
                 height={60}
-                className='rounded-full'
+                className='rounded-full w-10 h-10 md:w-15 md:h-15'
               />
               <p>{user?.name}</p>
             </div>

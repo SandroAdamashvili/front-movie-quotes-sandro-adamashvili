@@ -4,7 +4,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 
 export const useResetPassword = (
   setAuthModal: Dispatch<SetStateAction<AuthModalType>>,
@@ -34,11 +34,13 @@ export const useResetPassword = (
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     formState: { errors },
   } = useForm<{ password: string; password_confirmation: string }>({
     mode: 'onChange',
   });
+
+  const passwordValue = useWatch({ control, name: 'password' });
 
   const { mutate, isPending } = useMutation({
     mutationFn: resetPassword,
@@ -65,5 +67,14 @@ export const useResetPassword = (
     });
   };
 
-  return { register, handleSubmit, errors, watch, onSubmit, isPending, t, v };
+  return {
+    register,
+    handleSubmit,
+    errors,
+    passwordValue,
+    onSubmit,
+    isPending,
+    t,
+    v,
+  };
 };

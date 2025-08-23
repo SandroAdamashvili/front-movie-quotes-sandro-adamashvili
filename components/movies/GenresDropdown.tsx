@@ -1,45 +1,21 @@
-import { QUERY_KEYS } from '@/config/queryKeys';
-import { getGenres } from '@/services/http';
-import { useQuery } from '@tanstack/react-query';
+import { useGenresDropdown } from '@/hooks/movies/useGenresDropdown';
+import { GenresDropdownProps } from '@/types/props';
 import { FC } from 'react';
-import { UseFormSetValue, UseFormWatch } from 'react-hook-form';
 
-type GenresDropdownProps = {
-  setValue: UseFormSetValue<any>;
-  watch: UseFormWatch<any>;
-};
-
-const GenresDropdown: FC<GenresDropdownProps> = ({ setValue, watch }) => {
-  const { data: genres } = useQuery({
-    queryKey: QUERY_KEYS.genres,
-    queryFn: getGenres,
-  });
-
-  const genresSelected = watch('genres') || [];
-
-  const selectGenre = (genre: string) => {
-    if (!genresSelected.includes(genre)) {
-      setValue('genres', [...genresSelected, genre]);
-    }
-  };
-
-  const removeGenre = (genre: string) => {
-    setValue(
-      'genres',
-      genresSelected.filter((item: string) => item !== genre),
-    );
-  };
+const GenresDropdown: FC<GenresDropdownProps> = ({ setValue, control }) => {
+  const { genres, genresSelected, dropdownOpen, selectGenre, removeGenre } =
+    useGenresDropdown(setValue, control);
 
   return (
     <div className='w-full relative z-10'>
       <div
         className='w-full border border-[#6C757D] px-4 py-2.25 rounded-[0.3rem] flex flex-row items-center hover:cursor-pointer'
-        onClick={() => setValue('dropdownOpen', !watch('dropdownOpen'))}
+        onClick={() => setValue('dropdownOpen', !dropdownOpen)}
       >
         {genresSelected.length === 0 ? (
-          <p className='text-xl w-full'>ჟანრი/genre</p>
+          <p className='md:text-xl w-full'>ჟანრი/genre</p>
         ) : (
-          <div className='flex flex-row gap-1 w-full overflow-x-hidden'>
+          <div className='flex flex-row gap-1 w-full overflow-x-scroll hide-scroll'>
             {genresSelected.map((genre: string) => (
               <div
                 key={genre}
@@ -57,12 +33,12 @@ const GenresDropdown: FC<GenresDropdownProps> = ({ setValue, watch }) => {
         )}
         <i
           className={`bi ${
-            watch('dropdownOpen') ? 'bi-caret-up-fill' : 'bi-caret-down-fill'
+            dropdownOpen ? 'bi-caret-up-fill' : 'bi-caret-down-fill'
           } text-xl text-[#6C757D] ml-auto`}
         ></i>
       </div>
 
-      {watch('dropdownOpen') && (
+      {dropdownOpen && (
         <div className='absolute w-full top-14 bg-[#11101A] left-0 border border-[#6C757D] rounded-sm'>
           {genres &&
             genres.map(

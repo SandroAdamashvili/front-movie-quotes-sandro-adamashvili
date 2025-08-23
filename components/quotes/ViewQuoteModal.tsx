@@ -11,8 +11,8 @@ const ViewQuoteModal: FC<ViewQuoteModalProps> = (props) => {
   return (
     <>
       <div className='fixed inset-0 bg-black/50 z-30' onClick={props.onClose} />
-      <div className='fixed flex justify-center items-start z-40 left-1/2 -translate-x-1/2 overflow-y-auto max-h-screen hide-scroll'>
-        <div className='w-240 bg-[#11101A] rounded-xl py-8 mb-40 animate-fade-up animate-once animate-duration-300'>
+      <div className='fixed flex justify-center items-start z-40 left-1/2 top-0 lg:top-auto -translate-x-1/2 overflow-y-auto max-h-screen hide-scroll'>
+        <div className='w-screen lg:w-240 bg-[#11101A] rounded-xl py-8 mb-0 lg:mb-40 animate-fade-up animate-once animate-duration-300'>
           <div className='flex flex-row justify-between items-center px-8 mb-6'>
             <div className='flex flex-row gap-6.25 items-center text-xl'>
               <button
@@ -32,7 +32,7 @@ const ViewQuoteModal: FC<ViewQuoteModalProps> = (props) => {
                 <i className='bi bi-trash3 pt-1'></i>
               </button>
             </div>
-            <h1 className='text-2xl font-medium'>View Quote</h1>
+            <h1 className='hidden sm:block text-2xl font-medium'>View Quote</h1>
             <button onClick={props.onClose}>
               <i className='bi bi-x text-[2rem] text-[#CED4DA]'></i>
             </button>
@@ -46,22 +46,22 @@ const ViewQuoteModal: FC<ViewQuoteModalProps> = (props) => {
                   alt='user avatar'
                   width={60}
                   height={60}
-                  className='rounded-full'
+                  className='rounded-full w-10 h-10 md:w-15 md:h-15'
                 />
               )}
               <p>{user?.name}</p>
             </div>
-            <div className='flex flex-row gap-4 items-center pl-3.25 pr-5 py-2.25 border border-[#6C757DB2] rounded-sm mb-4'>
-              <p className='w-full text-2xl italic text-wrap break-words'>
+            <div className='h-21.5 md:h-auto flex flex-row gap-4 items-start md:items-center pl-3.25 pr-5 py-2.25 border border-[#6C757DB2] rounded-sm mb-4'>
+              <p className='w-full md:text-2xl italic text-wrap break-words'>
                 {quote?.text.en}
               </p>
-              <p className='text-xl text-[#6C757D]'>Eng</p>
+              <p className='md:text-xl text-[#6C757D]'>Eng</p>
             </div>
-            <div className='flex flex-row gap-4 items-center pl-3.25 pr-5 py-2.25 border border-[#6C757DB2] rounded-sm mb-8'>
-              <p className='w-full text-2xl italic text-wrap break-words'>
+            <div className='h-21.5 md:h-auto flex flex-row gap-4 items-start md:items-center pl-3.25 pr-5 py-2.25 border border-[#6C757DB2] rounded-sm mb-8'>
+              <p className='w-full md:text-2xl italic text-wrap break-words'>
                 {quote?.text.ka}
               </p>
-              <p className='text-xl text-[#6C757D]'>ქარ</p>
+              <p className='md:text-xl text-[#6C757D]'>ქარ</p>
             </div>
             {quote && (
               <Image
@@ -69,7 +69,7 @@ const ViewQuoteModal: FC<ViewQuoteModalProps> = (props) => {
                 alt='quote image'
                 width={897}
                 height={513}
-                className='rounded-[0.625rem] mb-8 w-224.25 h-128.25 object-cover'
+                className='rounded-[0.625rem] mb-8 w-224.25 h-75 sm:h-128.25 object-cover'
               />
             )}
             <div className='mb-11'>

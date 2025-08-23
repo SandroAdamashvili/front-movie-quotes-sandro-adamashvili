@@ -23,21 +23,25 @@ const QuoteImageUpload: FC<ImageUploadProps> = ({
               alt='image'
               width={897}
               height={513}
-              className='object-cover w-224.25 h-128.25'
+              className='object-cover w-224.25 h-75 sm:h-128.25'
             />
             <button
               className='flex flex-col gap-2 items-center px-4 pt-4.5 pb-3.5 bg-[#191725]/80 rounded-[0.625rem] absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2'
               onClick={triggerFileInput}
+              type='button'
             >
               <i className='bi bi-camera text-xl'></i>
               <p>Change Photo</p>
             </button>
           </div>
         ) : (
-          <div className='flex flex-row gap-4 items-center border border-[#6C757D] rounded-[0.3rem] p-4'>
-            <div className='flex flex-row gap-2 items-center'>
+          <div className='flex flex-row gap-4 items-center justify-between sm:justify-start border border-[#6C757D] rounded-[0.3rem] p-4'>
+            <div className='flex flex-row gap-3 sm:gap-2 items-center'>
               <i className='bi bi-camera text-2xl pt-1'></i>
-              <p className='text-xl'>Drag & drop your image here or</p>
+              <p className='hidden sm:block text-xl'>
+                Drag & drop your image here or
+              </p>
+              <p className='sm:hidden'>upload image</p>
             </div>
             <button
               className='p-2.5 bg-[#9747FF66] rounded-xs'

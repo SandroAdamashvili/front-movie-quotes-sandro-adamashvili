@@ -1,22 +1,26 @@
 import { TextInputProps } from '@/types/props';
 import { FC } from 'react';
+import { useWatch } from 'react-hook-form';
 
 const TextInput: FC<TextInputProps> = ({
   placeholder,
   label,
   lang,
   errorName,
-  inputValue,
+  inputName,
+  control,
   isTextarea = false,
   value,
   ...props
 }) => {
+  const inputValue = useWatch({ control, name: inputName });
+
   return (
     <div className='relative'>
       <div
-        className={`w-full border border-[#6C757D] ${errorName && 'border-[#DC3545]'} px-4 py-2.25 rounded-[0.3rem] flex flex-row items-start`}
+        className={`w-full border border-[#6C757D] ${errorName && 'border-[#DC3545]'} px-4 py-2.25 rounded-[0.3rem] flex md:flex-row ${isTextarea ? 'items-start h-21.5 flex-col gap-1' : 'items-center h-12 flex-row'}`}
       >
-        {inputValue && (
+        {(inputValue || value) && (
           <p className='mr-2 text-[#6C757D] font-medium text-nowrap animate-fade animate-once animate-duration-500'>
             {label}
           </p>
@@ -25,7 +29,7 @@ const TextInput: FC<TextInputProps> = ({
           <textarea
             placeholder={placeholder}
             defaultValue={value}
-            className='w-full text-xl resize-none placeholder:text-white focus:placeholder-transparent focus:outline-none'
+            className='w-full h-full md:text-xl px-1 md:px-0 resize-none placeholder:text-white focus:placeholder-transparent focus:outline-none'
             {...props}
           />
         ) : (
@@ -33,11 +37,17 @@ const TextInput: FC<TextInputProps> = ({
             type='text'
             placeholder={placeholder}
             defaultValue={value}
-            className='movie-input w-full text-xl placeholder:text-white focus:placeholder-transparent focus:outline-none'
+            className='movie-input w-full md:text-xl placeholder:text-white focus:placeholder-transparent focus:outline-none'
             {...props}
           />
         )}
-        {lang && <p className='text-xl text-[#6C757D] pl-8.5'>{lang}</p>}
+        {lang && (
+          <p
+            className={`md:text-xl text-[#6C757D] pl-2 md:pl-8.5 md:static ${isTextarea && 'absolute right-4'}`}
+          >
+            {lang}
+          </p>
+        )}
       </div>
       {errorName && (
         <p className='absolute -bottom-4.5 text-xs text-[#DC3545]'>

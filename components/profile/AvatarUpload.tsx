@@ -16,7 +16,7 @@ const AvatarUpload: FC<AvatarUploadProps> = (props) => {
         alt='user avatar'
         width={188}
         height={188}
-        className='h-47 rounded-full absolute bottom-7'
+        className='h-47 rounded-full lg:absolute bottom-7 object-cover'
       />
       <input
         type='file'

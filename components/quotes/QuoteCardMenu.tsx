@@ -13,7 +13,7 @@ const QuoteCardMenu: FC<{
   };
 
   return (
-    <div className='absolute top-8 left-0 w-62 px-10 py-8 bg-[#24222F] rounded-[0.625rem] flex flex-col gap-8'>
+    <div className='absolute bottom-10 top-auto right-0 left-auto md:top-8 md:bottom-auto 2xl:left-0 2xl:right-auto w-62 px-10 py-8 bg-[#24222F] rounded-[0.625rem] flex flex-col gap-8'>
       <button
         className='flex flex-row gap-4 items-center'
         onClick={() => handleOpenModal('view')}
