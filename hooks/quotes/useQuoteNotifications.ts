@@ -11,8 +11,10 @@ import { QUERY_KEYS } from '@/config/queryKeys';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import dayjs from 'dayjs';
 import { Notification } from '@/types/dataTypes';
+import { useTranslations } from 'next-intl';
 
 export const useQuoteNotifications = (id: string) => {
+  const t = useTranslations('common.notifications');
   const queryClient = useQueryClient();
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [quoteModal, setQuoteModal] = useState<QuoteModal>({
@@ -71,5 +73,6 @@ export const useQuoteNotifications = (id: string) => {
     markAllRead,
     notifications,
     handleQuoteModalClose,
+    t,
   };
 };

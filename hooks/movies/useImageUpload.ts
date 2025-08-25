@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { RefObject, useCallback } from 'react';
 
 export const useImageUpload = (
@@ -5,6 +6,7 @@ export const useImageUpload = (
   handleImageChange: (file?: File) => void,
   imageInputRef: RefObject<HTMLInputElement | null>,
 ) => {
+  const t = useTranslations('modals');
   const handleDrop = useCallback(
     (e: React.DragEvent<HTMLDivElement>) => {
       e.preventDefault();
@@ -27,5 +29,5 @@ export const useImageUpload = (
     imageInputRef.current?.click();
   };
 
-  return { handleDrop, handleDragOver, triggerFileInput };
+  return { handleDrop, handleDragOver, triggerFileInput, t };
 };

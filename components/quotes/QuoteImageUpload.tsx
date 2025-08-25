@@ -8,7 +8,7 @@ const QuoteImageUpload: FC<ImageUploadProps> = ({
   handleImageChange,
   imageInputRef,
 }) => {
-  const { handleDragOver, handleDrop, triggerFileInput } = useImageUpload(
+  const { handleDragOver, handleDrop, triggerFileInput, t } = useImageUpload(
     handleImageChange,
     imageInputRef,
   );
@@ -31,24 +31,22 @@ const QuoteImageUpload: FC<ImageUploadProps> = ({
               type='button'
             >
               <i className='bi bi-camera text-xl'></i>
-              <p>Change Photo</p>
+              <p>{t('change_photo')}</p>
             </button>
           </div>
         ) : (
           <div className='flex flex-row gap-4 items-center justify-between sm:justify-start border border-[#6C757D] rounded-[0.3rem] p-4'>
             <div className='flex flex-row gap-3 sm:gap-2 items-center'>
               <i className='bi bi-camera text-2xl pt-1'></i>
-              <p className='hidden sm:block text-xl'>
-                Drag & drop your image here or
-              </p>
-              <p className='sm:hidden'>upload image</p>
+              <p className='hidden sm:block text-xl'>{t('drag_and_drop')}</p>
+              <p className='sm:hidden'>{t('upload_image')}</p>
             </div>
             <button
               className='p-2.5 bg-[#9747FF66] rounded-xs'
               type='button'
               onClick={triggerFileInput}
             >
-              Choose file
+              {t('choose_file')}
             </button>
           </div>
         )}

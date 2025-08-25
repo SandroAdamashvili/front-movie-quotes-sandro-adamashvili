@@ -8,7 +8,7 @@ const CommentsSection: FC<{ quote: Quote; user: User | null }> = ({
   quote,
   user,
 }) => {
-  const { register, handleSubmit, onSubmit, comments } = useComment(
+  const { register, handleSubmit, onSubmit, comments, t } = useComment(
     quote,
     user,
   );
@@ -59,7 +59,7 @@ const CommentsSection: FC<{ quote: Quote; user: User | null }> = ({
           onSubmit={handleSubmit(onSubmit)}
         >
           <input
-            placeholder='Write a comment'
+            placeholder={t('write_comment')}
             className='w-full sm:text-xl focus:outline-none'
             {...register('text', { required: true })}
           />

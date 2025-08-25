@@ -20,6 +20,8 @@ const EditQuoteModal: FC<{
     imageInputRef,
     handleImageChange,
     onSubmit,
+    t,
+    v,
   } = useEditQuote(props.id, props.onClose);
 
   return (
@@ -36,9 +38,11 @@ const EditQuoteModal: FC<{
               }}
             >
               <i className='bi bi-trash3 text-xl'></i>
-              <p className='hidden md:block'>Delete</p>
+              <p className='hidden md:block'>{t('delete')}</p>
             </button>
-            <h1 className='text-xl md:text-2xl font-medium'>Edit Quote</h1>
+            <h1 className='text-xl md:text-2xl font-medium'>
+              {t('edit_quote')}
+            </h1>
             <button onClick={props.onClose}>
               <i className='bi bi-x text-[2rem] text-[#CED4DA]'></i>
             </button>
@@ -62,11 +66,11 @@ const EditQuoteModal: FC<{
                 errorName={errors.quote_eng}
                 value={quote?.text.en}
                 {...register('quote_eng', {
-                  required: 'Quote in English is required',
+                  required: v('required_quote_eng'),
                   pattern: {
                     value:
                       /^[A-Za-z0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
-                    message: 'Please enter only English letters',
+                    message: v('english_letters_only'),
                   },
                 })}
               />
@@ -76,11 +80,11 @@ const EditQuoteModal: FC<{
                 errorName={errors.quote_geo}
                 value={quote?.text.ka}
                 {...register('quote_geo', {
-                  required: 'Quote in Georgian is required',
+                  required: v('required_quote_geo'),
                   pattern: {
                     value:
                       /^[\u10A0-\u10FF0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
-                    message: 'Please enter only Georgian letters',
+                    message: v('georgian_letters_only'),
                   },
                 })}
               />
@@ -93,7 +97,7 @@ const EditQuoteModal: FC<{
               </div>
 
               <div className='mt-15'>
-                <MainButton btnText='Save changes' />
+                <MainButton btnText={t('save_changes')} />
               </div>
             </form>
           </div>

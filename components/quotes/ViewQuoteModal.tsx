@@ -6,7 +6,7 @@ import { useViewQuote } from '@/hooks/quotes/useViewQuote';
 import CommentsSection from './CommentsSection';
 
 const ViewQuoteModal: FC<ViewQuoteModalProps> = (props) => {
-  const { user, handleDeleteQuote, quote } = useViewQuote(props.id);
+  const { user, handleDeleteQuote, quote, t } = useViewQuote(props.id);
 
   return (
     <>
@@ -32,7 +32,9 @@ const ViewQuoteModal: FC<ViewQuoteModalProps> = (props) => {
                 <i className='bi bi-trash3 pt-1'></i>
               </button>
             </div>
-            <h1 className='hidden sm:block text-2xl font-medium'>View Quote</h1>
+            <h1 className='hidden sm:block text-2xl font-medium'>
+              {t('view_quote')}
+            </h1>
             <button onClick={props.onClose}>
               <i className='bi bi-x text-[2rem] text-[#CED4DA]'></i>
             </button>

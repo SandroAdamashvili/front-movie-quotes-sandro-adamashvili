@@ -1,11 +1,13 @@
 import { useDeleteQuote } from '@/hooks/quotes/useDeleteQuote';
 import { QuoteModal } from '@/types/props';
+import { useTranslations } from 'next-intl';
 import { Dispatch, FC, SetStateAction } from 'react';
 
 const QuoteCardMenu: FC<{
   id: string;
   setQuoteModal: Dispatch<SetStateAction<QuoteModal>>;
 }> = (props) => {
+  const t = useTranslations('movie-detail');
   const { handleDeleteQuote } = useDeleteQuote();
 
   const handleOpenModal = (modal: 'view' | 'edit' | null) => {
@@ -19,21 +21,21 @@ const QuoteCardMenu: FC<{
         onClick={() => handleOpenModal('view')}
       >
         <i className='bi bi-eye text-xl pt-0.5'></i>
-        <p>View Quote</p>
+        <p>{t('view_quote')}</p>
       </button>
       <button
         className='flex flex-row gap-4 items-center'
         onClick={() => handleOpenModal('edit')}
       >
         <i className='bi bi-pencil text-xl pt-0.5'></i>
-        <p>Edit</p>
+        <p>{t('edit')}</p>
       </button>
       <button
         className='flex flex-row gap-4 items-center'
         onClick={() => handleDeleteQuote(props.id)}
       >
         <i className='bi bi-trash3 text-xl pt-0.5'></i>
-        <p>Delete</p>
+        <p>{t('delete')}</p>
       </button>
     </div>
   );

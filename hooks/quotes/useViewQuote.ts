@@ -3,8 +3,10 @@ import { useDeleteQuote } from './useDeleteQuote';
 import { useQuery } from '@tanstack/react-query';
 import { viewQuote } from '@/services/http';
 import { QUERY_KEYS } from '@/config/queryKeys';
+import { useTranslations } from 'next-intl';
 
 export const useViewQuote = (id: string) => {
+  const t = useTranslations('modals');
   const { user } = useUser();
   const { handleDeleteQuote } = useDeleteQuote();
 
@@ -13,5 +15,5 @@ export const useViewQuote = (id: string) => {
     queryFn: () => viewQuote(id),
   });
 
-  return { user, handleDeleteQuote, quote };
+  return { user, handleDeleteQuote, quote, t };
 };

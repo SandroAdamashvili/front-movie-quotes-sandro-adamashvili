@@ -2,12 +2,14 @@ import { QUERY_KEYS } from '@/config/queryKeys';
 import { getMovies } from '@/services/http';
 import { Movie } from '@/types/dataTypes';
 import { useQuery } from '@tanstack/react-query';
+import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { Dispatch, FC, SetStateAction, useState } from 'react';
 
 const AddQuoteMovies: FC<{
   setMovie: Dispatch<SetStateAction<Movie | null>>;
 }> = (props) => {
+  const t = useTranslations('modals');
   const { locale } = useRouter();
   const [movieSelectOpen, setMovieSelectOpen] = useState(false);
 
@@ -23,7 +25,7 @@ const AddQuoteMovies: FC<{
     >
       <div className='flex-1 flex flex-row gap-3 items-center'>
         <i className='bi bi-camera-reels text-2xl sm:text-[2rem]'></i>
-        <p className='sm:text-2xl'>Choose movie</p>
+        <p className='sm:text-2xl'>{t('choose_movie')}</p>
       </div>
       <i
         className={`bi ${movieSelectOpen ? 'bi-caret-up-fill' : 'bi-caret-down-fill'} text-xl sm:text-2xl`}

@@ -5,8 +5,11 @@ import { AddMovieInputs } from '@/types/formTypes';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { addMovie } from '@/services/http';
 import { QUERY_KEYS } from '@/config/queryKeys';
+import { useTranslations } from 'next-intl';
 
 export const useAddMovie = (onClose: () => void) => {
+  const t = useTranslations('modals');
+  const v = useTranslations('validations.movie');
   const { user } = useUser();
   const queryClient = useQueryClient();
   const {
@@ -79,5 +82,7 @@ export const useAddMovie = (onClose: () => void) => {
     handleImageChange,
     onSubmit,
     imageInputRef,
+    t,
+    v,
   };
 };

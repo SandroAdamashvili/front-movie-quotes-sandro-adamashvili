@@ -20,6 +20,7 @@ const Movies: FC = () => {
     setSearchValue,
     data,
     isLoading,
+    t,
   } = useMovieList();
 
   return (
@@ -33,9 +34,9 @@ const Movies: FC = () => {
           )}
           <div className='mb-8.5 mt-5 lg:mt-0 lg:mb-14 flex flex-row items-start md:items-center justify-between w-full'>
             <span className='text-2xl font-medium md:block flex flex-col gap-1.75'>
-              My list of movies{' '}
+              {t('my_list_of_movies')}{' '}
               <span className='text-base md:text-2xl'>
-                (Total {data.movie_count})
+                ({t('total')} {data.movie_count})
               </span>
             </span>
             <div className='flex flex-row gap-8 items-center'>
@@ -53,7 +54,7 @@ const Movies: FC = () => {
                 onClick={() => setAddMovieModalOpen(true)}
               >
                 <i className='bi bi-plus-square'></i>
-                <p className='md:text-xl'>Add movie</p>
+                <p className='md:text-xl'>{t('add_movie')}</p>
               </button>
             </div>
           </div>

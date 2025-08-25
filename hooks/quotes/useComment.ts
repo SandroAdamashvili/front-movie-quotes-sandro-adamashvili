@@ -5,10 +5,12 @@ import { Comment, Quote } from '@/types/dataTypes';
 import { CommentType } from '@/types/formTypes';
 import { useEchoPublic } from '@laravel/echo-react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
 export const useComment = (quote: Quote, user: User | null) => {
+  const t = useTranslations('modals');
   const queryClient = useQueryClient();
   const { register, handleSubmit, reset } = useForm<CommentType>();
   const [comments, setComments] = useState<Comment[]>([]);
@@ -41,5 +43,5 @@ export const useComment = (quote: Quote, user: User | null) => {
     }
   });
 
-  return { register, handleSubmit, onSubmit, comments };
+  return { register, handleSubmit, onSubmit, comments, t };
 };

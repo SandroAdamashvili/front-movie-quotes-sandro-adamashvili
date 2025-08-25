@@ -16,6 +16,7 @@ const QuoteNotifications: FC<{ id: string }> = (props) => {
     markAllRead,
     notifications,
     handleQuoteModalClose,
+    t,
   } = useQuoteNotifications(props.id);
 
   return (
@@ -62,7 +63,7 @@ const QuoteNotifications: FC<{ id: string }> = (props) => {
             <div className='w-0 h-0 border-l-25 border-r-25 border-b-47 border-transparent border-b-black absolute right-31 md:right-42 lg:right-54 -top-6'></div>
             <div className='flex flex-row justify-between items-center'>
               <h1 className='text-xl sm:text-[2rem] font-medium'>
-                Notifications
+                {t('notifications')}
               </h1>
               <button
                 className='sm:text-xl text-sm underline'
@@ -109,14 +110,12 @@ const QuoteNotifications: FC<{ id: string }> = (props) => {
                       {notification.type === 'like' ? (
                         <span className='flex flex-row gap-3 items-center'>
                           <i className='bi bi-heart-fill text-[#F3426C] text-2xl pt-1'></i>
-                          <p className='md:text-xl'>Reacted to your quote</p>
+                          <p className='md:text-xl'>{t('like')}</p>
                         </span>
                       ) : (
                         <span className='flex flex-row gap-3 items-center'>
                           <i className='bi bi-chat-quote text-2xl pt-1'></i>
-                          <p className='md:text-xl'>
-                            Commented to your movie quote
-                          </p>
+                          <p className='md:text-xl'>{t('comment')}</p>
                         </span>
                       )}
                       <p className='sm:hidden text-nowrap mt-2'>

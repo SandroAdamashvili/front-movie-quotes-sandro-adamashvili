@@ -20,6 +20,8 @@ const AddQuoteModal: FC<{ onClose: () => void; movie?: Movie }> = (props) => {
     handleSubmit,
     handleImageChange,
     onSubmit,
+    t,
+    v,
   } = useAddQuote(props.onClose, movie?.id);
 
   return (
@@ -28,7 +30,9 @@ const AddQuoteModal: FC<{ onClose: () => void; movie?: Movie }> = (props) => {
       <div className='fixed flex justify-center items-start z-40 left-1/2 top-0 -translate-x-1/2 overflow-y-auto max-h-screen hide-scroll'>
         <div className='w-screen min-h-screen h-full lg:h-fit lg:min-h-0 lg:w-240 bg-[#11101A] rounded-xl py-8 lg:mb-40 animate-fade-up animate-once animate-duration-300'>
           <div className='flex flex-row justify-center px-8 mb-6 relative'>
-            <h1 className='text-xl md:text-2xl font-medium'>Add Quote</h1>
+            <h1 className='text-xl md:text-2xl font-medium'>
+              {t('add_quote')}
+            </h1>
             <button onClick={props.onClose} className='absolute right-8'>
               <i className='bi bi-x text-2xl md:text-[2rem] text-[#CED4DA]'></i>
             </button>
@@ -61,9 +65,9 @@ const AddQuoteModal: FC<{ onClose: () => void; movie?: Movie }> = (props) => {
                   <div className='hidden sm:block'>
                     <MovieGenres movie={movie} />
                   </div>
-                  <div className='flex flex-row gap-2.5 items-center text-lg leading-[150%]'>
-                    <p className='text-[#CED4DA] font-bold'>Director:</p>
-                    <p className='font-medium'>{movie.director}</p>
+                  <div className='flex flex-row gap-2.5 items-center md:text-lg leading-[150%]'>
+                    <p className='text-[#CED4DA] font-bold'>{t('director')}:</p>
+                    <p className='font-medium break-all'>{movie.director}</p>
                   </div>
                   <div className='sm:hidden mt-2'>
                     <MovieGenres movie={movie} />
@@ -84,11 +88,11 @@ const AddQuoteModal: FC<{ onClose: () => void; movie?: Movie }> = (props) => {
                 lang='Eng'
                 errorName={errors.quote_eng}
                 {...register('quote_eng', {
-                  required: 'Quote in English is required',
+                  required: v('required_quote_eng'),
                   pattern: {
                     value:
                       /^[A-Za-z0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
-                    message: 'Please enter only English letters',
+                    message: v('english_letters_only'),
                   },
                 })}
               />
@@ -97,11 +101,11 @@ const AddQuoteModal: FC<{ onClose: () => void; movie?: Movie }> = (props) => {
                 lang='ქარ'
                 errorName={errors.quote_geo}
                 {...register('quote_geo', {
-                  required: 'Quote in Georgian is required',
+                  required: v('required_quote_geo'),
                   pattern: {
                     value:
                       /^[\u10A0-\u10FF0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
-                    message: 'Please enter only Georgian letters',
+                    message: v('georgian_letters_only'),
                   },
                 })}
               />
@@ -115,7 +119,7 @@ const AddQuoteModal: FC<{ onClose: () => void; movie?: Movie }> = (props) => {
               {!props.movie && <AddQuoteMovies setMovie={setMovie} />}
 
               <div className='mt-8 sm:mt-15'>
-                <MainButton btnText='Add quote' />
+                <MainButton btnText={t('add_quote_btn')} />
               </div>
             </form>
           </div>
