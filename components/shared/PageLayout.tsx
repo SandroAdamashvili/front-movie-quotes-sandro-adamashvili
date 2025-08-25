@@ -77,7 +77,7 @@ const PageLayout: FC<PageLayoutProps> = (props) => {
               className='lg:hidden mt-auto leading-[150%] py-1.75 px-3.75 border border-white rounded-sm'
               onClick={logoutUser}
             >
-              logout
+              {t('logout')}
             </button>
           )}
         </div>

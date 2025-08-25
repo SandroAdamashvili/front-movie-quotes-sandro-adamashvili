@@ -18,6 +18,8 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
     handleImageChange,
     onSubmit,
     imageInputRef,
+    t,
+    v,
   } = useAddMovie(props.onClose);
 
   return (
@@ -30,7 +32,7 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
             onClick={props.onClose}
           ></i>
           <h1 className='text-center text-xl md:text-2xl font-medium mb-6'>
-            Add Movie
+            {t('add_movie')}
           </h1>
           <div className='border-t border-[#EFEFEF33] w-full' />
           <div className='px-9 mt-7.5'>
@@ -56,11 +58,11 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
                 inputName='name_eng'
                 control={control}
                 {...register('name_eng', {
-                  required: 'Name in English is required',
+                  required: v('required_name_eng'),
                   pattern: {
                     value:
                       /^[A-Za-z0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
-                    message: 'Please enter only English letters',
+                    message: v('english_letters_only'),
                   },
                 })}
               />
@@ -72,11 +74,11 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
                 inputName='name_geo'
                 control={control}
                 {...register('name_geo', {
-                  required: 'Name in Georgian is required',
+                  required: v('required_name_geo'),
                   pattern: {
                     value:
                       /^[\u10A0-\u10FF0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
-                    message: 'Please enter only Georgian letters',
+                    message: v('georgian_letters_only'),
                   },
                 })}
               />
@@ -88,10 +90,10 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
                 control={control}
                 errorName={errors.release_year}
                 {...register('release_year', {
-                  required: 'Year is required',
+                  required: v('required_year'),
                   pattern: {
                     value: /^\d{4}$/,
-                    message: 'Please enter valid year',
+                    message: v('valid_year'),
                   },
                 })}
               />
@@ -103,11 +105,11 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
                 inputName='director_eng'
                 control={control}
                 {...register('director_eng', {
-                  required: 'Director in English is required',
+                  required: v('required_director_eng'),
                   pattern: {
                     value:
                       /^[A-Za-z0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
-                    message: 'Please enter only English letters',
+                    message: v('english_letters_only'),
                   },
                 })}
               />
@@ -119,11 +121,11 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
                 inputName='director_geo'
                 control={control}
                 {...register('director_geo', {
-                  required: 'Director in Georgian is required',
+                  required: v('required_director_geo'),
                   pattern: {
                     value:
                       /^[\u10A0-\u10FF0-9\s!@#$%^&*()_+\-=\[\]{};':"„\\|,.<>\/?`~]*$/,
-                    message: 'Please enter only Georgian letters',
+                    message: v('georgian_letters_only'),
                   },
                 })}
               />
@@ -136,11 +138,11 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
                 inputName='description_eng'
                 control={control}
                 {...register('description_eng', {
-                  required: 'Description in English is required',
+                  required: v('required_desc_eng'),
                   pattern: {
                     value:
                       /^[A-Za-z0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
-                    message: 'Please enter only English letters',
+                    message: v('english_letters_only'),
                   },
                 })}
               />
@@ -153,11 +155,11 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
                 inputName='description_geo'
                 control={control}
                 {...register('description_geo', {
-                  required: 'Description in Georgian is required',
+                  required: v('required_desc_geo'),
                   pattern: {
                     value:
                       /^[\u10A0-\u10FF0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
-                    message: 'Please enter only Georgian letters',
+                    message: v('georgian_letters_only'),
                   },
                 })}
               />
@@ -166,7 +168,7 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
                 imageInputRef={imageInputRef}
                 handleImageChange={handleImageChange}
               />
-              <MainButton btnText='Add movie' />
+              <MainButton btnText={t('add_movie_btn')} />
             </form>
           </div>
         </div>

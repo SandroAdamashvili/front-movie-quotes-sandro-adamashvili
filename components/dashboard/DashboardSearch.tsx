@@ -1,7 +1,9 @@
 import { DashboardSearchProps } from '@/types/props';
+import { useTranslations } from 'next-intl';
 import { ChangeEvent, FC, useRef } from 'react';
 
 const DashboardSearch: FC<DashboardSearchProps> = (props) => {
+  const t = useTranslations('news-feed');
   const typingTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const onMobileSearchChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -25,7 +27,7 @@ const DashboardSearch: FC<DashboardSearchProps> = (props) => {
             <i className='bi bi-search'></i>
             <input
               type='text'
-              placeholder='Enter @ to search movies, Enter # to search quotes'
+              placeholder={t('search_placeholder')}
               value={props.searchValue}
               onChange={(e) => props.setSearchValue(e.target.value)}
               className='w-full focus:outline-none'
@@ -50,7 +52,7 @@ const DashboardSearch: FC<DashboardSearchProps> = (props) => {
 
               <input
                 type='text'
-                placeholder='Search'
+                placeholder={t('search')}
                 value={props.searchValue}
                 onChange={(e) => onMobileSearchChange(e)}
                 className='w-full focus:outline-none text-white placeholder:text-white text-base'
@@ -60,10 +62,14 @@ const DashboardSearch: FC<DashboardSearchProps> = (props) => {
             <div className='w-full border-b border-[#EFEFEF4D]' />
             <div className='pt-6.5 pl-18.5 flex flex-col gap-5.5'>
               <p className='text-[#969599]'>
-                Enter <span className='text-white'>@</span> to search movies
+                {t('search_movies').split('@')[0]}{' '}
+                <span className='text-white'>@</span>
+                {t('search_movies').split('@')[1]}
               </p>
               <p className='text-[#969599]'>
-                Enter <span className='text-white'>#</span> to search quotes
+                {t('search_quotes').split('#')[0]}{' '}
+                <span className='text-white'>#</span>
+                {t('search_quotes').split('#')[1]}
               </p>
             </div>
           </div>
@@ -74,7 +80,7 @@ const DashboardSearch: FC<DashboardSearchProps> = (props) => {
           onClick={() => props.setSearchOpen(true)}
         >
           <i className='bi bi-search pt-1 lg:pt-0'></i>
-          <p className='hidden lg:block'>Search by</p>
+          <p className='hidden lg:block'>{t('search_by')}</p>
         </button>
       )}
     </>

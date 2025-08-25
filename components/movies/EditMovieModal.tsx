@@ -21,6 +21,8 @@ const EditMovieModal: FC<{
     handleImageChange,
     onSubmit,
     imageInputRef,
+    t,
+    v,
   } = useEditMovie(onClose, movie);
 
   return (
@@ -32,7 +34,9 @@ const EditMovieModal: FC<{
             className='bi bi-x absolute right-9 top-9 text-[2rem]'
             onClick={onClose}
           ></i>
-          <h1 className='text-center text-2xl font-medium mb-6'>Edit Movie</h1>
+          <h1 className='text-center text-2xl font-medium mb-6'>
+            {t('edit_movie')}
+          </h1>
           <div className='border-t border-[#EFEFEF33] w-full' />
           <div className='px-9 mt-7.5'>
             <div className='flex flex-row gap-4 items-center text-xl mb-7'>
@@ -58,11 +62,11 @@ const EditMovieModal: FC<{
                 control={control}
                 value={movie.title.en}
                 {...register('name_eng', {
-                  required: 'Name in English is required',
+                  required: v('required_name_eng'),
                   pattern: {
                     value:
                       /^[A-Za-z0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
-                    message: 'Please enter only English letters',
+                    message: v('english_letters_only'),
                   },
                 })}
               />
@@ -75,11 +79,11 @@ const EditMovieModal: FC<{
                 control={control}
                 value={movie.title.ka}
                 {...register('name_geo', {
-                  required: 'Name in Georgian is required',
+                  required: v('required_name_geo'),
                   pattern: {
                     value:
                       /^[\u10A0-\u10FF0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
-                    message: 'Please enter only Georgian letters',
+                    message: v('georgian_letters_only'),
                   },
                 })}
               />
@@ -92,10 +96,10 @@ const EditMovieModal: FC<{
                 errorName={errors.release_year}
                 value={`${movie.release_year}`}
                 {...register('release_year', {
-                  required: 'Year is required',
+                  required: v('required_year'),
                   pattern: {
                     value: /^\d{4}$/,
-                    message: 'Please enter valid year',
+                    message: v('valid_year'),
                   },
                 })}
               />
@@ -108,11 +112,11 @@ const EditMovieModal: FC<{
                 control={control}
                 value={movie.director.en}
                 {...register('director_eng', {
-                  required: 'Director in English is required',
+                  required: v('required_director_eng'),
                   pattern: {
                     value:
                       /^[A-Za-z0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
-                    message: 'Please enter only English letters',
+                    message: v('english_letters_only'),
                   },
                 })}
               />
@@ -125,11 +129,11 @@ const EditMovieModal: FC<{
                 control={control}
                 value={movie.director.ka}
                 {...register('director_geo', {
-                  required: 'Director in Georgian is required',
+                  required: v('required_director_geo'),
                   pattern: {
                     value:
                       /^[\u10A0-\u10FF0-9\s!@#$%^&*()_+\-=\[\]{};':"„\\|,.<>\/?`~]*$/,
-                    message: 'Please enter only Georgian letters',
+                    message: v('georgian_letters_only'),
                   },
                 })}
               />
@@ -143,11 +147,11 @@ const EditMovieModal: FC<{
                 control={control}
                 value={movie.description.en}
                 {...register('description_eng', {
-                  required: 'Description in English is required',
+                  required: v('required_desc_eng'),
                   pattern: {
                     value:
                       /^[A-Za-z0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
-                    message: 'Please enter only English letters',
+                    message: v('english_letters_only'),
                   },
                 })}
               />
@@ -161,11 +165,11 @@ const EditMovieModal: FC<{
                 control={control}
                 value={movie.description.ka}
                 {...register('description_geo', {
-                  required: 'Description in Georgian is required',
+                  required: v('required_desc_geo'),
                   pattern: {
                     value:
                       /^[\u10A0-\u10FF0-9\s!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]*$/,
-                    message: 'Please enter only Georgian letters',
+                    message: v('georgian_letters_only'),
                   },
                 })}
               />
@@ -174,7 +178,7 @@ const EditMovieModal: FC<{
                 imageInputRef={imageInputRef}
                 handleImageChange={handleImageChange}
               />
-              <MainButton btnText='Save changes' />
+              <MainButton btnText={t('save_changes')} />
             </form>
           </div>
         </div>

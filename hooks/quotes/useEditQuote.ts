@@ -6,8 +6,11 @@ import { updateQuote, viewQuote } from '@/services/http';
 import { useUser } from '@/store/UserContext';
 import { useDeleteQuote } from '@/hooks/quotes/useDeleteQuote';
 import { QUERY_KEYS } from '@/config/queryKeys';
+import { useTranslations } from 'next-intl';
 
 export const useEditQuote = (id: string, onClose: () => void) => {
+  const t = useTranslations('modals');
+  const v = useTranslations('validations.quote');
   const { user } = useUser();
   const { handleDeleteQuote } = useDeleteQuote();
   const queryClient = useQueryClient();
@@ -80,5 +83,7 @@ export const useEditQuote = (id: string, onClose: () => void) => {
     imageInputRef,
     handleImageChange,
     onSubmit,
+    t,
+    v,
   };
 };

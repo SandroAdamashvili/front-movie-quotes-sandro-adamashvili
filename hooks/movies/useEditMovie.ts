@@ -6,8 +6,11 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { updateMovie } from '@/services/http';
 import { useRouter } from 'next/router';
 import { QUERY_KEYS } from '@/config/queryKeys';
+import { useTranslations } from 'next-intl';
 
 export const useEditMovie = (onClose: () => void, movie: any) => {
+  const t = useTranslations('modals');
+  const v = useTranslations('validations.movie');
   const { user } = useUser();
   const router = useRouter();
   const { id } = router.query;
@@ -87,5 +90,7 @@ export const useEditMovie = (onClose: () => void, movie: any) => {
     onSubmit,
     imageInputRef,
     movie,
+    t,
+    v,
   };
 };

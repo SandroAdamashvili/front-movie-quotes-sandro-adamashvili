@@ -5,8 +5,11 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { addQuote } from '@/services/http';
 import { AddQuoteInputs } from '@/types/formTypes';
 import { QUERY_KEYS } from '@/config/queryKeys';
+import { useTranslations } from 'next-intl';
 
 export const useAddQuote = (onClose: () => void, id?: string) => {
+  const t = useTranslations('modals');
+  const v = useTranslations('validations.quote');
   const { user } = useUser();
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -71,5 +74,7 @@ export const useAddQuote = (onClose: () => void, id?: string) => {
     handleSubmit,
     handleImageChange,
     onSubmit,
+    t,
+    v,
   };
 };

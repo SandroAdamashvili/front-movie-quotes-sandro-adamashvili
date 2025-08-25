@@ -1,7 +1,10 @@
 import { MovieSearchProps } from '@/types/props';
+import { useTranslations } from 'next-intl';
 import { FC } from 'react';
 
 const MovieSearch: FC<MovieSearchProps> = (props) => {
+  const t = useTranslations('movies');
+
   return (
     <>
       {props.searchOpen ? (
@@ -9,7 +12,7 @@ const MovieSearch: FC<MovieSearchProps> = (props) => {
           <i className='bi bi-search'></i>
           <input
             type='text'
-            placeholder='Search'
+            placeholder={t('search')}
             value={props.searchValue}
             className='w-full bg-transparent outline-none text-xl'
             onChange={(e) => props.setSearchValue(e.target.value)}
@@ -27,7 +30,7 @@ const MovieSearch: FC<MovieSearchProps> = (props) => {
           onClick={() => props.setSearchOpen(true)}
         >
           <i className='bi bi-search text-sm'></i>
-          <p>Search</p>
+          <p>{t('search')}</p>
         </button>
       )}
     </>

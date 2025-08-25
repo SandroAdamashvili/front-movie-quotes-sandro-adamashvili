@@ -2,10 +2,12 @@ import { QUERY_KEYS } from '@/config/queryKeys';
 import { deleteMovie, getMovie, getMovieObj } from '@/services/http';
 import { QuoteModal } from '@/types/props';
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 
 export const useMovieDetail = () => {
+  const t = useTranslations('movie-detail');
   const router = useRouter();
   const { id } = router.query;
 
@@ -62,5 +64,6 @@ export const useMovieDetail = () => {
     handleQuoteModalClose,
     quoteMenuId,
     setQuoteMenuId,
+    t,
   };
 };

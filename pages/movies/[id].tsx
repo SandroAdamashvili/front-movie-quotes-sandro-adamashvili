@@ -26,6 +26,7 @@ const MovieDetailPage = () => {
     handleQuoteModalClose,
     quoteMenuId,
     setQuoteMenuId,
+    t,
   } = useMovieDetail();
 
   const movie = data?.movie;
@@ -59,7 +60,7 @@ const MovieDetailPage = () => {
           />
         )}
         <h1 className='hidden lg:block text-2xl font-medium mb-8.25'>
-          Movie description
+          {t('movie_description')}
         </h1>
         <div className='px-8.75 lg:px-0 w-full flex flex-col 2xl:flex-row gap-6 lg:gap-5.25'>
           <Image
@@ -89,7 +90,9 @@ const MovieDetailPage = () => {
             </div>
             <MovieGenres movie={movie} />
             <div className='flex flex-row gap-2.5 items-center my-5'>
-              <p className='text-lg text-[#CED4DA] font-bold'>Director:</p>
+              <p className='text-lg text-[#CED4DA] font-bold'>
+                {t('director')}:
+              </p>
               <p className='text-lg font-medium break-all'>{movie.director}</p>
             </div>
             <p className='text-[#CED4DA] md:text-lg break-words'>
@@ -100,7 +103,7 @@ const MovieDetailPage = () => {
               onClick={() => setQuoteModal({ modal: 'add' })}
             >
               <i className='bi bi-plus-square'></i>
-              <p className='text-xl'>Add quote</p>
+              <p className='text-xl'>{t('add_quote')}</p>
             </button>
             <div className='md:hidden w-full border-t border-[#6C757D]' />
           </div>
@@ -108,9 +111,9 @@ const MovieDetailPage = () => {
         <div className='flex flex-col gap-15'>
           <div className='px-8.75 lg:px-0 flex flex-row gap-4 mt-10 items-center'>
             <span className='text-2xl md:block flex flex-col'>
-              Quotes{' '}
+              {t('quotes')}{' '}
               <span className='text-base md:text-2xl'>
-                (total {movie.quotes_count})
+                ({t('total')} {movie.quotes_count})
               </span>
             </span>
             <span className='hidden md:block border-r border-[#6C757D] h-6.5' />
@@ -119,7 +122,7 @@ const MovieDetailPage = () => {
               onClick={() => setQuoteModal({ modal: 'add' })}
             >
               <i className='bi bi-plus-square'></i>
-              <p className='text-xl'>Add quote</p>
+              <p className='text-xl'>{t('add_quote')}</p>
             </button>
           </div>
           <ol className='px-0 md:px-8.75 lg:px-0 flex flex-col gap-10'>
