@@ -24,10 +24,10 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
     enabled: !queryClient.getQueryData(QUERY_KEYS.user),
   });
 
-  const logoutUser = () => {
-    logout();
-    queryClient.removeQueries({ queryKey: QUERY_KEYS.user });
+  const logoutUser = async () => {
+    await logout();
     router.push('/');
+    queryClient.removeQueries({ queryKey: QUERY_KEYS.user });
   };
 
   return (
