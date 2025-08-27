@@ -18,6 +18,7 @@ const EditQuoteModal: FC<{
     handleSubmit,
     imagePreview,
     imageInputRef,
+    imageError,
     handleImageChange,
     onSubmit,
     t,
@@ -93,6 +94,7 @@ const EditQuoteModal: FC<{
                   handleImageChange={handleImageChange}
                   imageInputRef={imageInputRef}
                   imagePreview={imagePreview}
+                  imageError={imageError}
                 />
               </div>
 

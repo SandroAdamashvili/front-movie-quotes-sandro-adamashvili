@@ -21,7 +21,9 @@ export const useEditProfile = () => {
     user?.avatar || null,
   );
   const avatarInputRef = useRef<HTMLInputElement | null>(null);
+  const [avatarError, setAvatarError] = useState('');
   const t = useTranslations('profile');
+  const v = useTranslations('validations.profile');
 
   const {
     register,
@@ -67,6 +69,20 @@ export const useEditProfile = () => {
     onError: (error) => console.log('user update failed:', error),
   });
 
+  const handleAvatarChange = () => {
+    const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+    const file = avatarInputRef.current?.files?.[0];
+    if (file) {
+      if (file?.size > 2 * 1024 * 1024) {
+        setAvatarError(v('smaller_than_2mb'));
+      } else if (!ALLOWED_TYPES.includes(file.type)) {
+        setAvatarError(v('invalid_file_type'));
+      } else {
+        setAvatarPreview(URL.createObjectURL(file));
+      }
+    }
+  };
+
   const onSubmit = (data: ProfileInputs) => {
     const formData = new FormData();
     if (data.name) formData.append('name', data.name);
@@ -79,13 +95,6 @@ export const useEditProfile = () => {
     }
 
     mutate(formData);
-  };
-
-  const handleAvatarChange = () => {
-    const file = avatarInputRef.current?.files?.[0];
-    if (file) {
-      setAvatarPreview(URL.createObjectURL(file));
-    }
   };
 
   const handleCancel = () => {
@@ -111,6 +120,7 @@ export const useEditProfile = () => {
     onSubmit,
     avatarPreview,
     avatarInputRef,
+    avatarError,
     handleAvatarChange,
     isEditingName,
     isEditingPassword,

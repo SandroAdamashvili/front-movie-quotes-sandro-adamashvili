@@ -16,7 +16,7 @@ const Header: FC<HeaderProps> = ({
   searchValue,
   setSearchValue,
 }) => {
-  const { user, logoutUser, isLoading } = useUser();
+  const { user, isVerified, logoutUser, isLoading } = useUser();
   const [langModalOpen, setLangModalOpen] = useState(false);
   const t = useTranslations('common');
   const router = useRouter();
@@ -92,7 +92,7 @@ const Header: FC<HeaderProps> = ({
             </>
           )}
         </div>
-        {!user && (
+        {!isVerified && (
           <>
             <span className='md:w-27.25 w-20'>
               <button
@@ -110,10 +110,10 @@ const Header: FC<HeaderProps> = ({
             </button>
           </>
         )}
-        {user && (
+        {isVerified && (
           <button
             className='hidden lg:block leading-[150%] py-1.75 px-3.75 border border-white rounded-sm'
-            onClick={logoutUser}
+            onClick={() => logoutUser()}
           >
             {t('logout')}
           </button>

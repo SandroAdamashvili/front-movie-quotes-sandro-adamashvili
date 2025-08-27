@@ -40,12 +40,20 @@ export const useAddMovie = (onClose: () => void) => {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const imageInputRef = useRef<HTMLInputElement | null>(null);
+  const [imageError, setImageError] = useState('');
 
   const handleImageChange = (file?: File) => {
+    const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
     const selectedFile = file ?? imageInputRef.current?.files?.[0] ?? null;
     if (selectedFile) {
-      setImageFile(selectedFile);
-      setImagePreview(URL.createObjectURL(selectedFile));
+      if (selectedFile?.size > 2 * 1024 * 1024) {
+        setImageError(v('smaller_than_2mb'));
+      } else if (!ALLOWED_TYPES.includes(selectedFile.type)) {
+        setImageError(v('invalid_file_type'));
+      } else {
+        setImageFile(selectedFile);
+        setImagePreview(URL.createObjectURL(selectedFile));
+      }
     }
   };
 
@@ -64,6 +72,11 @@ export const useAddMovie = (onClose: () => void) => {
       formData.append('genres[]', genre);
     });
 
+    if (!imageFile) {
+      setImageError(v('required_image'));
+      return;
+    }
+
     if (imageFile) {
       formData.append('poster', imageFile);
     }
@@ -79,6 +92,7 @@ export const useAddMovie = (onClose: () => void) => {
     errors,
     handleSubmit,
     imagePreview,
+    imageError,
     handleImageChange,
     onSubmit,
     imageInputRef,

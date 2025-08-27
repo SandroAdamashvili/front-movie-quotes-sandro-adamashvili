@@ -77,7 +77,7 @@ const QuoteNotifications: FC<{ id: string }> = (props) => {
                 notifications.map((notification: Notification) => (
                   <div
                     key={notification.id}
-                    className='flex flex-row gap-6 items-start sm:items-center pl-6 pr-5 py-4.5 border border-[#6C757D80]'
+                    className='flex flex-row gap-6 items-start sm:items-center pl-6 pr-5 py-4.5 border border-[#6C757D80] hover:cursor-pointer'
                     onClick={() => {
                       setQuoteModal({
                         modal: 'view',

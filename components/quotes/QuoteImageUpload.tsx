@@ -7,6 +7,7 @@ const QuoteImageUpload: FC<ImageUploadProps> = ({
   imagePreview,
   handleImageChange,
   imageInputRef,
+  imageError,
 }) => {
   const { handleDragOver, handleDrop, triggerFileInput, t } = useImageUpload(
     handleImageChange,
@@ -15,7 +16,11 @@ const QuoteImageUpload: FC<ImageUploadProps> = ({
 
   return (
     <>
-      <div className='w-full' onDrop={handleDrop} onDragOver={handleDragOver}>
+      <div
+        className='w-full relative'
+        onDrop={handleDrop}
+        onDragOver={handleDragOver}
+      >
         {imagePreview ? (
           <div className='relative'>
             <Image
@@ -50,6 +55,9 @@ const QuoteImageUpload: FC<ImageUploadProps> = ({
             </button>
           </div>
         )}
+        <p className='absolute -bottom-5 text-sm text-[#DC3545]'>
+          {imageError}
+        </p>
         <input
           type='file'
           className='hidden'

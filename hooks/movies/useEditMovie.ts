@@ -44,12 +44,20 @@ export const useEditMovie = (onClose: () => void, movie: any) => {
   const [imagePreview, setImagePreview] = useState<string | null>(movie.poster);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const imageInputRef = useRef<HTMLInputElement | null>(null);
+  const [imageError, setImageError] = useState('');
 
   const handleImageChange = (file?: File) => {
+    const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
     const selectedFile = file ?? imageInputRef.current?.files?.[0] ?? null;
     if (selectedFile) {
-      setImageFile(selectedFile);
-      setImagePreview(URL.createObjectURL(selectedFile));
+      if (selectedFile?.size > 2 * 1024 * 1024) {
+        setImageError(v('smaller_than_2mb'));
+      } else if (!ALLOWED_TYPES.includes(selectedFile.type)) {
+        setImageError(v('invalid_file_type'));
+      } else {
+        setImageFile(selectedFile);
+        setImagePreview(URL.createObjectURL(selectedFile));
+      }
     }
   };
 
@@ -67,6 +75,11 @@ export const useEditMovie = (onClose: () => void, movie: any) => {
     data.genres.forEach((genre) => {
       formData.append('genres[]', genre);
     });
+
+    if (!imageFile) {
+      setImageError(v('required_image'));
+      return;
+    }
 
     if (imageFile) {
       formData.append('poster', imageFile);
@@ -86,6 +99,7 @@ export const useEditMovie = (onClose: () => void, movie: any) => {
     errors,
     handleSubmit,
     imagePreview,
+    imageError,
     handleImageChange,
     onSubmit,
     imageInputRef,

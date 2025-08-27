@@ -15,6 +15,7 @@ const AddQuoteModal: FC<{ onClose: () => void; movie?: Movie }> = (props) => {
     user,
     imagePreview,
     imageInputRef,
+    imageError,
     register,
     errors,
     handleSubmit,
@@ -27,7 +28,7 @@ const AddQuoteModal: FC<{ onClose: () => void; movie?: Movie }> = (props) => {
   return (
     <>
       <div className='fixed inset-0 bg-black/50 z-30' onClick={props.onClose} />
-      <div className='fixed flex justify-center items-start z-40 left-1/2 top-0 -translate-x-1/2 overflow-y-auto max-h-screen hide-scroll'>
+      <div className='fixed flex justify-center items-start z-40 left-1/2 top-0 lg:top-auto -translate-x-1/2 overflow-y-auto max-h-screen hide-scroll'>
         <div className='w-screen min-h-screen h-full lg:h-fit lg:min-h-0 lg:w-240 bg-[#11101A] rounded-xl py-8 lg:mb-40 animate-fade-up animate-once animate-duration-300'>
           <div className='flex flex-row justify-center px-8 mb-6 relative'>
             <h1 className='text-xl md:text-2xl font-medium'>
@@ -81,6 +82,7 @@ const AddQuoteModal: FC<{ onClose: () => void; movie?: Movie }> = (props) => {
                   handleImageChange={handleImageChange}
                   imageInputRef={imageInputRef}
                   imagePreview={imagePreview}
+                  imageError={imageError}
                 />
               </div>
               <QuoteTextInput
@@ -114,6 +116,7 @@ const AddQuoteModal: FC<{ onClose: () => void; movie?: Movie }> = (props) => {
                   handleImageChange={handleImageChange}
                   imageInputRef={imageInputRef}
                   imagePreview={imagePreview}
+                  imageError={imageError}
                 />
               </div>
               {!props.movie && <AddQuoteMovies setMovie={setMovie} />}

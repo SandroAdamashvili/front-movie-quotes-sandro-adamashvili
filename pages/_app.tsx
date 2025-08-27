@@ -21,8 +21,8 @@ export default function App({ Component, pageProps }: AppProps) {
       return {
         authorize: (socketId, callback) => {
           authorizeChannel(socketId, channel.name)
-            .then((response) => {
-              callback(null, response.data);
+            .then((data) => {
+              callback(null, data);
             })
             .catch((error) => {
               callback(error, null);
