@@ -1,15 +1,15 @@
+import { QUERY_KEYS } from '@/config/queryKeys';
 import { login } from '@/services/http';
-import { useUser } from '@/store/UserContext';
 import { LogInInputs } from '@/types/formTypes';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { useForm } from 'react-hook-form';
 
 export const useLogin = () => {
+  const queryClient = useQueryClient();
   const router = useRouter();
-  const { refetchUser } = useUser();
   const t = useTranslations('landing.login');
   const v = useTranslations('validations');
 
@@ -24,8 +24,8 @@ export const useLogin = () => {
 
   const { mutate, isPending } = useMutation({
     mutationFn: login,
-    onSuccess: () => {
-      refetchUser();
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: QUERY_KEYS.user });
       router.push('/dashboard');
     },
     onError: (error: AxiosError<any>) => {

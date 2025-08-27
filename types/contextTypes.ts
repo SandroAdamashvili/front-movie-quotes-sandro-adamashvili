@@ -16,4 +16,5 @@ export type UserContextType = {
   refetchUser: () => void;
   // eslint-disable-next-line @/no-unused-vars
   logoutUser: (redirect?: boolean) => Promise<void>;
+  isUserFetched: boolean;
 };

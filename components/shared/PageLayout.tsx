@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import Header from './Header';
 import Image from 'next/image';
 import { useUser } from '@/store/UserContext';
@@ -9,9 +9,15 @@ import { PageLayoutProps } from '@/types/props';
 
 const PageLayout: FC<PageLayoutProps> = (props) => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { user, logoutUser } = useUser();
+  const { user, logoutUser, isVerified, isUserFetched } = useUser();
   const router = useRouter();
   const t = useTranslations('common');
+
+  useEffect(() => {
+    if (isUserFetched && !isVerified) {
+      router.replace('/403');
+    }
+  }, [router, isVerified, isUserFetched]);
 
   const closeMenu = () => {
     setMenuOpen(false);
