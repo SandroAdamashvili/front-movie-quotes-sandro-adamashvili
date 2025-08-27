@@ -73,6 +73,7 @@ export type AvatarUploadProps = {
   avatarPreview: string | null;
   user: User | null;
   handleAvatarChange: () => void;
+  avatarError: string;
 };
 
 export type TextInputProps = {
@@ -111,6 +112,7 @@ export type ImageUploadProps = {
   // eslint-disable-next-line @/no-unused-vars
   handleImageChange: (file?: File) => void;
   imageInputRef: RefObject<HTMLInputElement | null>;
+  imageError: string;
 };
 
 export type QuoteModal = {

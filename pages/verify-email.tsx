@@ -33,6 +33,7 @@ const VerifyEmail = () => {
 
   useEffect(() => {
     if (query.isSuccess) {
+      logoutUser(false);
       router.push({
         pathname: '/',
         query: { verificationSuccess: 'true' },
@@ -50,9 +51,6 @@ const VerifyEmail = () => {
         pathname: '/',
         query: { verificationError: 'true' },
       });
-    }
-    if (query.isSuccess) {
-      logoutUser();
     }
   }, [query.isFetched, query.isSuccess, query.isError]);
 

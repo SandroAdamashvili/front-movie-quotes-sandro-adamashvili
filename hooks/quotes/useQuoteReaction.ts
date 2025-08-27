@@ -20,14 +20,12 @@ export const useQuoteReaction = (quote: Quote) => {
   });
 
   useEchoPublic(`quotes`, ['.QuoteLiked', '.QuoteCommented'], (event: any) => {
-    if (
-      event.quote_id === quote.id &&
-      event.likes_count !== undefined &&
-      event.user_id !== user?.id
-    ) {
+    if (event.quote_id !== quote.id) return;
+
+    if (event.likes_count !== undefined && event.user_id !== user?.id) {
       setLikesCount(event.likes_count);
     }
-    if (event.quote_id === quote.id && event.comments_count !== undefined) {
+    if (event.comments_count !== undefined) {
       setCommentsCount(event.comments_count);
     }
   });

@@ -28,7 +28,7 @@ const CommentsSection: FC<{ quote: Quote; user: User | null }> = ({
                   alt='comment user avatar'
                   width={52}
                   height={52}
-                  className='w-10 h-10 sm:w-13 sm:h-13 rounded-full'
+                  className='w-10 h-10 sm:w-13 sm:h-13 rounded-full shrink-0'
                 />
               )}
               <p className='font-medium block sm:hidden'>{comment.user.name}</p>
@@ -51,7 +51,7 @@ const CommentsSection: FC<{ quote: Quote; user: User | null }> = ({
             alt='user avatar'
             width={52}
             height={52}
-            className='w-10 h-10 sm:w-13 sm:h-13 rounded-full'
+            className='w-10 h-10 sm:w-13 sm:h-13 rounded-full shrink-0'
           />
         )}
         <form

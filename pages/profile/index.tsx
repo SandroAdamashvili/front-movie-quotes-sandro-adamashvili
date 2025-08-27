@@ -25,6 +25,7 @@ const Profile: FC = () => {
     onSubmit,
     avatarPreview,
     avatarInputRef,
+    avatarError,
     handleAvatarChange,
     isEditingName,
     isEditingPassword,
@@ -82,6 +83,7 @@ const Profile: FC = () => {
                 inputRef={avatarInputRef}
                 user={user}
                 handleAvatarChange={handleAvatarChange}
+                avatarError={avatarError}
               />
             </div>
 

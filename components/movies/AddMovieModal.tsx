@@ -15,6 +15,7 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
     errors,
     handleSubmit,
     imagePreview,
+    imageError,
     handleImageChange,
     onSubmit,
     imageInputRef,
@@ -95,6 +96,12 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
                     value: /^\d{4}$/,
                     message: v('valid_year'),
                   },
+                  validate: (value) => {
+                    const currentYear = new Date().getFullYear();
+                    return (
+                      parseInt(value, 10) <= currentYear || v('valid_year')
+                    );
+                  },
                 })}
               />
               <TextInput
@@ -167,6 +174,7 @@ const AddMovieModal: FC<{ onClose: () => void }> = (props) => {
                 imagePreview={imagePreview}
                 imageInputRef={imageInputRef}
                 handleImageChange={handleImageChange}
+                imageError={imageError}
               />
               <MainButton btnText={t('add_movie_btn')} />
             </form>

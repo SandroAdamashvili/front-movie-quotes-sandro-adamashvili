@@ -12,6 +12,12 @@ export const useDeleteQuote = () => {
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.justMovie,
       });
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.justQuotes,
+      });
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.justNotifications,
+      });
     },
     onError: (error) => console.log('deletion failed:', error),
   });

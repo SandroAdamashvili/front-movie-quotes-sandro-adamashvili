@@ -26,7 +26,12 @@ const AvatarUpload: FC<AvatarUploadProps> = (props) => {
         accept='image/*'
         onChange={props.handleAvatarChange}
       />
-      <p className='text-nowrap'>{t('upload_photo')}</p>
+      <div className='relative'>
+        <p className='text-nowrap text-center'>{t('upload_photo')}</p>
+        <p className='absolute left-0 -bottom-8 text-xs text-[#DC3545] text-center'>
+          {props.avatarError}
+        </p>
+      </div>
     </div>
   );
 };

@@ -21,7 +21,10 @@ export async function middleware(req: NextRequest) {
       },
       cache: 'no-store',
     });
-    isLoggedIn = res.ok;
+    if (res.ok) {
+      const user = await res.json();
+      isLoggedIn = !!user?.email_verified_at;
+    }
   } catch {
     isLoggedIn = false;
   }

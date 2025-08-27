@@ -18,6 +18,7 @@ const EditMovieModal: FC<{
     errors,
     handleSubmit,
     imagePreview,
+    imageError,
     handleImageChange,
     onSubmit,
     imageInputRef,
@@ -101,6 +102,12 @@ const EditMovieModal: FC<{
                     value: /^\d{4}$/,
                     message: v('valid_year'),
                   },
+                  validate: (value) => {
+                    const currentYear = new Date().getFullYear();
+                    return (
+                      parseInt(value, 10) <= currentYear || v('valid_year')
+                    );
+                  },
                 })}
               />
               <TextInput
@@ -177,6 +184,7 @@ const EditMovieModal: FC<{
                 imagePreview={imagePreview}
                 imageInputRef={imageInputRef}
                 handleImageChange={handleImageChange}
+                imageError={imageError}
               />
               <MainButton btnText={t('save_changes')} />
             </form>

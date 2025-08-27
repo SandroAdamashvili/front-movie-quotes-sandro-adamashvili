@@ -6,7 +6,7 @@ import { CommentType } from '@/types/formTypes';
 import { useEchoPublic } from '@laravel/echo-react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
 export const useComment = (quote: Quote, user: User | null) => {
@@ -35,13 +35,22 @@ export const useComment = (quote: Quote, user: User | null) => {
     }
   }, [quote?.comments]);
 
-  useEchoPublic(`quotes`, '.QuoteCommented', (event: any) => {
-    if (event.quote_id === quote.id && event.comments_count !== undefined) {
-      if (event.comment.user.id !== user?.id) {
-        setComments((prev) => [...prev, event.comment]);
-      }
-    }
-  });
+  const handleCommented = useCallback(
+    (event: any) => {
+      if (event.quote_id !== quote.id) return;
+
+      if (event.comment.user.id === user?.id) return;
+
+      setComments((prev) => {
+        const exists = prev.some((c) => c.id === event.comment.id);
+        if (exists) return prev;
+        return [...prev, event.comment];
+      });
+    },
+    [quote?.id, user?.id],
+  );
+
+  useEchoPublic(`quotes`, '.QuoteCommented', handleCommented);
 
   return { register, handleSubmit, onSubmit, comments, t };
 };

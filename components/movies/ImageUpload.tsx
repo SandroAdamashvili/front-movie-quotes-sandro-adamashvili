@@ -7,6 +7,7 @@ const ImageUpload: FC<ImageUploadProps> = ({
   imagePreview,
   handleImageChange,
   imageInputRef,
+  imageError,
 }) => {
   const { handleDragOver, handleDrop, triggerFileInput, t } = useImageUpload(
     handleImageChange,
@@ -16,7 +17,7 @@ const ImageUpload: FC<ImageUploadProps> = ({
   return (
     <>
       <div
-        className='w-full border border-[#6C757D] rounded-[0.3rem] p-4 flex items-center gap-4 md:gap-17.5'
+        className='w-full border border-[#6C757D] rounded-[0.3rem] p-4 flex items-center gap-4 md:gap-17.5 relative'
         onDrop={handleDrop}
         onDragOver={handleDragOver}
       >
@@ -62,6 +63,9 @@ const ImageUpload: FC<ImageUploadProps> = ({
             </button>
           </div>
         )}
+        <p className='absolute left-0 -bottom-5 text-sm text-[#DC3545]'>
+          {imageError}
+        </p>
         <input
           type='file'
           className='hidden'
