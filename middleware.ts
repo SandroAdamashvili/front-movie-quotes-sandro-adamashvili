@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL!;
-const FRONTEND_ORIGIN = 'http://localhost:3000';
+const FRONTEND_ORIGIN =
+  process.env.NEXT_PUBLIC_FRONTEND_ORIGIN || 'http://localhost:3000';
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
