@@ -16,6 +16,7 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
     data: user,
     isLoading,
     refetch,
+    isFetched,
   } = useQuery({
     queryKey: QUERY_KEYS.user,
     queryFn: getUser,
@@ -38,9 +39,10 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
       value={{
         user: user || null,
         isLoading,
-        isVerified: !!user?.email_verified_at,
+        isVerified: user?.email_verified_at,
         refetchUser: refetch,
         logoutUser,
+        isUserFetched: isFetched,
       }}
     >
       {isLoading && <Loader />}

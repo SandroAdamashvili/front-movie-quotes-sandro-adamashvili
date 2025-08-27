@@ -7,10 +7,10 @@ import { useUser } from '@/store/UserContext';
 
 const Custom403: FC = () => {
   const router = useRouter();
-  const { user } = useUser();
+  const { isVerified } = useUser();
 
   const handleGoBack = () => {
-    if (user) {
+    if (isVerified) {
       router.push('/dashboard');
     } else {
       router.push('/');
