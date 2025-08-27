@@ -1,3 +1,4 @@
+import Router from 'next/router';
 import { api } from './axios';
 
 const getCSRF = () => api.get('/sanctum/csrf-cookie');
@@ -108,12 +109,16 @@ export const addMovie = async (data: FormData) => {
 };
 
 export const getMovie = async (id: string, locale: string) => {
-  const response = await api.get(`/api/movies/${id}`, {
-    headers: {
-      'X-Locale': locale,
-    },
-  });
-  return response.data;
+  try {
+    const response = await api.get(`/api/movies/${id}`, {
+      headers: {
+        'X-Locale': locale,
+      },
+    });
+    return response.data;
+  } catch (e: any) {
+    if (e.response.status === 403) Router.replace('/403');
+  }
 };
 
 export const deleteMovie = async (id: string) => {
