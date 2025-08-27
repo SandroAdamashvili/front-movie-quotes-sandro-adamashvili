@@ -3,13 +3,15 @@ import { FC } from 'react';
 import Gendalf from '@/public/assets/gendalf.svg';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
+import { useUser } from '@/store/UserContext';
 
 const Custom403: FC = () => {
   const router = useRouter();
+  const { user } = useUser();
 
   const handleGoBack = () => {
-    if (window.history.length > 1) {
-      router.back();
+    if (user) {
+      router.push('/dashboard');
     } else {
       router.push('/');
     }

@@ -31,7 +31,7 @@ export async function middleware(req: NextRequest) {
   }
 
   if (pathname === '/' && isLoggedIn) {
-    return NextResponse.rewrite(new URL('/403', req.url));
+    return NextResponse.rewrite(new URL('/dashboard', req.url));
   }
 
   if (pathname !== '/' && !isLoggedIn) {
@@ -42,5 +42,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/movies/:path*', '/quotes/:path*', '/'],
+  matcher: ['/dashboard/:path*', '/profile/:path*', '/movies/:path*', '/'],
 };
