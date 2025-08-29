@@ -94,7 +94,7 @@ const Header: FC<HeaderProps> = ({
         </div>
         {!isVerified && (
           <>
-            <span className='md:w-27.25 w-20'>
+            <span>
               <button
                 className='w-full leading-[150%] md:py-1.75 md:text-base text-sm py-1.25 md:px-4 px-3.5 bg-[#E31221] rounded-sm text-nowrap'
                 onClick={() => setAuthModal?.('signup')}
