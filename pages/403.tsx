@@ -4,8 +4,12 @@ import Gendalf from '@/public/assets/gendalf.svg';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { useUser } from '@/store/UserContext';
+import { GetStaticPropsContext } from 'next';
+import { loadMessages } from '@/services/http';
+import { useTranslations } from 'next-intl';
 
 const Custom403: FC = () => {
+  const t = useTranslations('common');
   const router = useRouter();
   const { isVerified } = useUser();
 
@@ -23,14 +27,17 @@ const Custom403: FC = () => {
       <h1 className='text-2xl sm:text-5xl font-bold mb-4'>
         You shall not pass!
       </h1>
-      <p className='mb-8 sm:mb-12 sm:text-2xl'>
-        Sorry, but you don&apos;t have permission to access this page
-      </p>
+      <p className='mb-8 sm:mb-12 sm:text-2xl'>{t('error_403')}</p>
       <span>
-        <MainButton btnText='Return back' onClick={handleGoBack} />
+        <MainButton btnText={t('return_home')} onClick={handleGoBack} />
       </span>
     </div>
   );
 };
 
 export default Custom403;
+
+export async function getStaticProps({ locale }: GetStaticPropsContext) {
+  const messages = await loadMessages(locale!);
+  return { props: { messages } };
+}
