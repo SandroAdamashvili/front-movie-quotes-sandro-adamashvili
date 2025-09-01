@@ -26,13 +26,16 @@ export const useEditQuote = (id: string, onClose: () => void) => {
   const { mutate } = useMutation({
     mutationFn: (formData: FormData) => updateQuote(id, formData),
     onSuccess: () => {
-      console.log('successfully added');
+      console.log('successfully updated');
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.justMovie,
       });
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.justQuote,
+      });
       onClose();
     },
-    onError: (e) => console.log('failed to add', e),
+    onError: (e) => console.log('failed to update', e),
   });
 
   const { data: quote } = useQuery({
@@ -54,16 +57,28 @@ export const useEditQuote = (id: string, onClose: () => void) => {
   const handleImageChange = (file?: File) => {
     const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
     const selectedFile = file ?? imageInputRef.current?.files?.[0] ?? null;
-    if (selectedFile) {
-      if (selectedFile?.size > 2 * 1024 * 1024) {
-        setImageError(v('smaller_than_2mb'));
-      } else if (!ALLOWED_TYPES.includes(selectedFile.type)) {
-        setImageError(v('invalid_file_type'));
-      } else {
-        setImageFile(selectedFile);
-        setImagePreview(URL.createObjectURL(selectedFile));
-      }
+    if (!selectedFile) return;
+
+    if (imageInputRef.current) {
+      imageInputRef.current.value = '';
     }
+
+    if (selectedFile?.size > 2 * 1024 * 1024) {
+      setImageError(v('smaller_than_2mb'));
+      setImageFile(null);
+      setImagePreview(null);
+      return;
+    }
+    if (!ALLOWED_TYPES.includes(selectedFile.type)) {
+      setImageError(v('invalid_file_type'));
+      setImageFile(null);
+      setImagePreview(null);
+      return;
+    }
+
+    setImageError('');
+    setImageFile(selectedFile);
+    setImagePreview(URL.createObjectURL(selectedFile));
   };
 
   const onSubmit = (data: AddQuoteInputs) => {
@@ -72,11 +87,6 @@ export const useEditQuote = (id: string, onClose: () => void) => {
     formData.append('text[en]', data.quote_eng);
     formData.append('text[ka]', data.quote_geo);
     formData.append('movie_id', quote.movie_id);
-
-    if (!imageFile) {
-      setImageError(v('required_image'));
-      return;
-    }
 
     if (imageFile) {
       formData.append('image', imageFile);

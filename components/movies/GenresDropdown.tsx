@@ -2,14 +2,18 @@ import { useGenresDropdown } from '@/hooks/movies/useGenresDropdown';
 import { GenresDropdownProps } from '@/types/props';
 import { FC } from 'react';
 
-const GenresDropdown: FC<GenresDropdownProps> = ({ setValue, control }) => {
+const GenresDropdown: FC<GenresDropdownProps> = ({
+  setValue,
+  control,
+  errorMessage,
+}) => {
   const { genres, genresSelected, dropdownOpen, selectGenre, removeGenre } =
     useGenresDropdown(setValue, control);
 
   return (
     <div className='w-full relative z-10'>
       <div
-        className='w-full border border-[#6C757D] px-4 py-2.25 rounded-[0.3rem] flex flex-row items-center hover:cursor-pointer'
+        className={`w-full border ${errorMessage ? 'border-[#DC3545]' : 'border-[#6C757D]'} px-4 py-2.25 rounded-[0.3rem] flex flex-row items-center hover:cursor-pointer`}
         onClick={() => setValue('dropdownOpen', !dropdownOpen)}
       >
         {genresSelected.length === 0 ? (
@@ -37,6 +41,12 @@ const GenresDropdown: FC<GenresDropdownProps> = ({ setValue, control }) => {
           } text-xl text-[#6C757D] ml-auto`}
         ></i>
       </div>
+
+      {errorMessage && (
+        <p className='absolute -bottom-4.5 text-xs text-[#DC3545]'>
+          {errorMessage}
+        </p>
+      )}
 
       {dropdownOpen && (
         <div className='absolute w-full top-14 bg-[#11101A] left-0 border border-[#6C757D] rounded-sm'>

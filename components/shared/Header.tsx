@@ -75,7 +75,7 @@ const Header: FC<HeaderProps> = ({
                   setLangModalOpen(false);
                 }}
               />
-              <div className='absolute bg-[#181623] top-15 flex flex-col gap-4 w-40 md:-right-10 right-0 p-4 rounded-lg border border-white z-50'>
+              <div className='absolute bg-[#181623] top-15 flex flex-col gap-4 right-0 px-8 py-4 rounded-lg border border-white z-50'>
                 <p
                   className='cursor-pointer hover:font-medium w-full'
                   onClick={() => changeLocale('en')}

@@ -1,22 +1,13 @@
 import { DashboardSearchProps } from '@/types/props';
 import { useTranslations } from 'next-intl';
-import { ChangeEvent, FC, useRef } from 'react';
+import { ChangeEvent, FC } from 'react';
 
 const DashboardSearch: FC<DashboardSearchProps> = (props) => {
   const t = useTranslations('news-feed');
-  const typingTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const onMobileSearchChange = (e: ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     props.setSearchValue(value);
-
-    if (typingTimeout.current) {
-      clearTimeout(typingTimeout.current);
-    }
-
-    typingTimeout.current = setTimeout(() => {
-      props.setSearchOpen(false);
-    }, 600);
   };
 
   return (
@@ -44,9 +35,16 @@ const DashboardSearch: FC<DashboardSearchProps> = (props) => {
             </button>
           </div>
           <div className='border-b border-[#EFEFEF4D]' />
-          <div className='fixed lg:hidden top-0 left-0 w-screen h-screen bg-[#12101A] z-20'>
-            <div className='flex flex-row gap-4.5 items-center px-6 py-3.75 animate-fade-left animate-once animate-duration-300'>
-              <button onClick={() => props.setSearchOpen(false)}>
+          <div
+            className={`fixed lg:hidden top-0 left-0 w-screen ${props.searchValue.length > 0 ? 'bg-transparent h-fit' : 'bg-[#12101A] h-screen'} z-20`}
+          >
+            <div className='flex flex-row gap-4.5 items-center bg-[#12101A] px-6 py-4.5 animate-fade-left animate-once animate-duration-300'>
+              <button
+                onClick={() => {
+                  props.setSearchOpen(false);
+                  props.setSearchValue('');
+                }}
+              >
                 <i className='bi bi-arrow-left-short text-[2rem] pt-1'></i>
               </button>
 
@@ -60,7 +58,9 @@ const DashboardSearch: FC<DashboardSearchProps> = (props) => {
               />
             </div>
             <div className='w-full border-b border-[#EFEFEF4D]' />
-            <div className='pt-6.5 pl-18.5 flex flex-col gap-5.5'>
+            <div
+              className={`pt-6.5 pl-18.5 flex flex-col gap-5.5 ${props.searchValue.length > 0 && 'hidden'}`}
+            >
               <p className='text-[#969599]'>
                 {t('search_movies').split('@')[0]}{' '}
                 <span className='text-white'>@</span>

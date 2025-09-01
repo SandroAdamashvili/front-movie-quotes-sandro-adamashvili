@@ -88,7 +88,11 @@ const EditMovieModal: FC<{
                   },
                 })}
               />
-              <GenresDropdown setValue={setValue} control={control} />
+              <GenresDropdown
+                setValue={setValue}
+                control={control}
+                errorMessage={errors.genres?.message}
+              />
               <TextInput
                 placeholder='წელი/Year'
                 label='წელი/Year:'

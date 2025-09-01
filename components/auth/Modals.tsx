@@ -207,6 +207,23 @@ const Modals: FC<{
           />
         </AuthModal>
       )}
+      {authModal === 'reset-password-expired' && (
+        <AuthModal
+          title={t('reset_password_expired.title')}
+          paragraph={t('reset_password_expired.paragraph')}
+          isForm={false}
+          onClose={() => setAuthModal(null)}
+          image={
+            <Image src={ExpiredIcon} alt='expired icon' className='mb-4.5' />
+          }
+        >
+          <MainButton
+            btnText={t('reset_password_expired.button')}
+            isSmaller={true}
+            onClick={() => setAuthModal('forgot-password')}
+          />
+        </AuthModal>
+      )}
     </>
   );
 };

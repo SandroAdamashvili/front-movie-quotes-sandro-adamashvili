@@ -10,6 +10,7 @@ export type AuthModalType =
   | 'password-recover-email'
   | 'password-reset-success'
   | 'password-reset-failed'
+  | 'reset-password-expired'
   | 'account-exists'
   | null;
 

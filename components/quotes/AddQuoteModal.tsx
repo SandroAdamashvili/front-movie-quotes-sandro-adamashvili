@@ -57,7 +57,7 @@ const AddQuoteModal: FC<{ onClose: () => void; movie?: Movie }> = (props) => {
                   alt='movie poster'
                   width={290}
                   height={158}
-                  className='rounded-xl h-20.5 sm:h-39.5 object-cover'
+                  className='rounded-xl w-28 h-20.5 sm:w-72.5 sm:h-39.5 object-cover'
                 />
                 <div className='flex flex-col sm:gap-5'>
                   <h3 className='sm:text-2xl text-[#DDCCAA] font-medium'>
@@ -67,8 +67,12 @@ const AddQuoteModal: FC<{ onClose: () => void; movie?: Movie }> = (props) => {
                     <MovieGenres movie={movie} />
                   </div>
                   <div className='flex flex-row gap-2.5 items-center md:text-lg leading-[150%]'>
-                    <p className='text-[#CED4DA] font-bold'>{t('director')}:</p>
-                    <p className='font-medium break-all'>{movie.director}</p>
+                    <p className='break-all'>
+                      <span className='text-[#CED4DA] font-bold'>
+                        {t('director')}:
+                      </span>{' '}
+                      <span className='font-medium'>{movie.director}</span>
+                    </p>
                   </div>
                   <div className='sm:hidden mt-2'>
                     <MovieGenres movie={movie} />
