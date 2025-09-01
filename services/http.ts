@@ -65,6 +65,13 @@ export const resetPassword = async (data: {
   return await api.post('/api/reset-password', data);
 };
 
+export const validateResetLink = async (token: string, email: string) => {
+  const res = await api.get('/api/reset-password/validate', {
+    params: { token, email },
+  });
+  return res.data;
+};
+
 export const googleRedirect = async () => {
   const res = await api.get('/api/auth/google/redirect');
   return res.data.url;

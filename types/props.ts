@@ -98,6 +98,7 @@ export type TextInputProps = {
 export type GenresDropdownProps = {
   setValue: UseFormSetValue<any>;
   control: Control<any>;
+  errorMessage?: string;
 };
 
 export type MovieSearchProps = {
@@ -179,3 +180,9 @@ export type ProfileInputProps = {
   setIsEditing?: () => void;
   isEdited?: boolean;
 } & InputHTMLAttributes<HTMLInputElement>;
+
+export type QuoteCardMenuProps = {
+  id: string;
+  setQuoteModal: Dispatch<SetStateAction<QuoteModal>>;
+  onClose: () => void;
+};

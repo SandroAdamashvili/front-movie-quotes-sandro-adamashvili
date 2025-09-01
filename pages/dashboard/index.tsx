@@ -49,7 +49,7 @@ const Dashboard = () => {
         />
       )}
       <div className='w-full flex flex-col items-center'>
-        <div className='max-w-234.5 flex flex-col lg:gap-5.5'>
+        <div className='w-full lg:max-w-234.5 flex flex-col lg:gap-5.5'>
           <DashboardHeader
             searchOpen={searchOpen}
             setSearchOpen={setSearchOpen}

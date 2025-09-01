@@ -22,6 +22,7 @@ const QuoteCard: FC<QuoteCardProps> = (props) => {
           <QuoteCardMenu
             id={props.quote.id}
             setQuoteModal={props.setQuoteModal}
+            onClose={() => props.setQuoteMenuId(null)}
           />
         )}
       </div>

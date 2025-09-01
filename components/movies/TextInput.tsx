@@ -29,7 +29,7 @@ const TextInput: FC<TextInputProps> = ({
           <textarea
             placeholder={placeholder}
             defaultValue={value}
-            className='w-full h-full md:text-xl px-1 md:px-0 resize-none placeholder:text-white focus:placeholder-transparent focus:outline-none'
+            className='w-full h-full md:text-xl px-1 md:px-0 resize-none placeholder:text-white focus:placeholder-transparent focus:outline-none hide-scroll'
             {...props}
           />
         ) : (

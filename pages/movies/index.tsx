@@ -58,7 +58,7 @@ const Movies: FC = () => {
               </button>
             </div>
           </div>
-          <ol className='flex flex-row flex-wrap gap-10 justify-center'>
+          <ol className='flex flex-row flex-wrap gap-10 justify-start'>
             {data.movies.map((movie: Movie) => (
               <li
                 key={movie.id}

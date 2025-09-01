@@ -45,16 +45,28 @@ export const useAddQuote = (onClose: () => void, id?: string) => {
     const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
     const selectedFile = file ?? imageInputRef.current?.files?.[0] ?? null;
 
-    if (selectedFile) {
-      if (selectedFile?.size > 2 * 1024 * 1024) {
-        setImageError(v('smaller_than_2mb'));
-      } else if (!ALLOWED_TYPES.includes(selectedFile.type)) {
-        setImageError(v('invalid_file_type'));
-      } else {
-        setImageFile(selectedFile);
-        setImagePreview(URL.createObjectURL(selectedFile));
-      }
+    if (!selectedFile) return;
+
+    if (imageInputRef.current) {
+      imageInputRef.current.value = '';
     }
+
+    if (selectedFile?.size > 2 * 1024 * 1024) {
+      setImageError(v('smaller_than_2mb'));
+      setImageFile(null);
+      setImagePreview(null);
+      return;
+    }
+    if (!ALLOWED_TYPES.includes(selectedFile.type)) {
+      setImageError(v('invalid_file_type'));
+      setImageFile(null);
+      setImagePreview(null);
+      return;
+    }
+
+    setImageError('');
+    setImageFile(selectedFile);
+    setImagePreview(URL.createObjectURL(selectedFile));
   };
 
   const onSubmit = (data: AddQuoteInputs) => {

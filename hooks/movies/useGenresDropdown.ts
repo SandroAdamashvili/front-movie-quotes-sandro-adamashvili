@@ -18,7 +18,10 @@ export const useGenresDropdown = (
 
   const selectGenre = (genre: string) => {
     if (!genresSelected.includes(genre)) {
-      setValue('genres', [...genresSelected, genre]);
+      setValue('genres', [...genresSelected, genre], {
+        shouldValidate: true,
+        shouldDirty: true,
+      });
     }
   };
 
@@ -26,6 +29,10 @@ export const useGenresDropdown = (
     setValue(
       'genres',
       genresSelected.filter((item: string) => item !== genre),
+      {
+        shouldValidate: true,
+        shouldDirty: true,
+      },
     );
   };
 

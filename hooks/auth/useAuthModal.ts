@@ -17,6 +17,7 @@ export const useAuthModal = (
       verificationSuccess,
       verificationExpired,
       verificationError,
+      resetPasswordExpired,
       resetToken,
       email,
       error,
@@ -32,6 +33,8 @@ export const useAuthModal = (
       setAuthModal('reset-password');
     } else if (error === 'email_exists') {
       setAuthModal('account-exists');
+    } else if (resetPasswordExpired === 'true') {
+      setAuthModal('reset-password-expired');
     }
 
     if (Object.keys(router.query).length > 0) {

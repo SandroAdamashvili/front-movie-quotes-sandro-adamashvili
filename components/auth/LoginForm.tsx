@@ -28,9 +28,9 @@ const LoginForm: FC<{
           errorName={errors.email}
           {...register('email', {
             required: v('email.required'),
-            pattern: {
-              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-              message: v('email.invalid_email'),
+            minLength: {
+              value: 3,
+              message: v('email.min_length'),
             },
           })}
         />
